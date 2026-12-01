@@ -1,8 +1,7 @@
 # Mission Solo — Privacy Policy
 
-> **Before Play submission:** host this page at a public web address and fill in `{contact email}` and the date.
 
-*Last updated: {date}*
+*Last updated: December 1, 2026*
 
 Mission Solo is an app for running step-by-step workflows on your phone or tablet. This policy says what the app does
 with information. In short: **everything stays on your device. We do not collect, receive, sell or share your data.**
@@ -48,4 +47,4 @@ If this policy changes, the new version will be posted here with a new date.
 
 ## Contact
 
-Questions: {contact email}
+Questions: [TrajectoryPro.Mission.Suite@gmail.com](mailto:TrajectoryPro.Mission.Suite@gmail.com)
