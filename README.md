@@ -133,3 +133,7 @@ offers `require`, `fetch`, timers, files or network. See the script contract in
 
 - [BUILD_WITH_ANDROID_STUDIO.md](BUILD_WITH_ANDROID_STUDIO.md): build and install your own APK, step by step
 - [docs/release/PRIVACY_POLICY.md](docs/release/PRIVACY_POLICY.md): privacy policy
+
+## Contact
+
+Questions about Mission Solo: [TrajectoryPro.Mission.Suite@gmail.com](mailto:TrajectoryPro.Mission.Suite@gmail.com)
