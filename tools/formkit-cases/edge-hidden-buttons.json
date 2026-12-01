@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "sections": [
+    {
+      "id": "c1",
+      "role": "content",
+      "rows": [
+        {
+          "id": "r1",
+          "blocks": [
+            {
+              "id": "t1",
+              "type": "text",
+              "content": "Hidden buttons"
+            },
+            {
+              "id": "b-cont",
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "job": "continue",
+              "layout": {
+                "visible": {
+                  "base": true,
+                  "phone": false
+                }
+              }
+            },
+            {
+              "id": "b-yes",
+              "type": "button",
+              "label": "Yes",
+              "outputValue": "true",
+              "job": "yes",
+              "layout": {
+                "visible": {
+                  "base": true,
+                  "tablet": false,
+                  "phone": false
+                }
+              }
+            },
+            {
+              "id": "b-no",
+              "type": "button",
+              "label": "No",
+              "outputValue": "false",
+              "job": "no"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

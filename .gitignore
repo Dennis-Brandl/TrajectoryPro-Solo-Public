@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.kotlin/
+.superpowers/
+
+# Release signing (Plan 9): never commit
+keystore.properties
+*.jks
+*.keystore

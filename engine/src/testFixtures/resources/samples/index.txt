@@ -1,0 +1,12 @@
+Pizza_-_Counter_Order_Screen(1.0.0).WFmaster
+Pizza_-_Make_and_Cook(1.0.0).WFmaster
+Spaghetti_Bolognese_Dinner(1.0.0).WFmaster
+Test_Loops-Scripts-Resources(1.0.1).WFmaster
+Test_Of_User_Input_Elements(1.0.0).WFmaster
+Test_Sync_1(1.0.1).WFmaster
+Test_Sync_2(1.0.0).WFmaster
+Test_of_E-Signatures(1.0.0).WFmaster
+Test_of_ISA88_Recipe(1.0.0).WFmaster
+Test_of_Kitchen_Actions(1.0.0).WFmaster
+Test_of_Select_Branches(1.0.0).WFmaster
+Test_of_TRY_CATCH(1.0.1).WFmaster

@@ -1,0 +1,1001 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "a7f12227f503f957993745f1afa521cf",
+    "entities": [
+      {
+        "tableName": "workflow_instance",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `runtime_label` TEXT NOT NULL, `master_oid` TEXT NOT NULL, `master_name` TEXT NOT NULL, `master_version` TEXT NOT NULL, `master_state` TEXT NOT NULL, `status` TEXT NOT NULL, `triggered_by` TEXT NOT NULL, `spec_json` TEXT NOT NULL, `starting_params` TEXT, `property_store` TEXT NOT NULL, `engine_state` TEXT NOT NULL, `queued_at` INTEGER, `started_at` INTEGER, `ended_at` INTEGER, `updated_at` INTEGER NOT NULL, `schedule_item_run_id` TEXT, `schedule_label` TEXT, `final_state` TEXT, `created_at` INTEGER NOT NULL, `runtime_number` INTEGER NOT NULL, `cleanup_skip` TEXT, `created_by_instance_id` TEXT, `created_by_step_instance_id` TEXT, `created_by_step_started_at` INTEGER, `created_by_label` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runtimeLabel",
+            "columnName": "runtime_label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masterOid",
+            "columnName": "master_oid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masterName",
+            "columnName": "master_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masterVersion",
+            "columnName": "master_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masterState",
+            "columnName": "master_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "triggeredBy",
+            "columnName": "triggered_by",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "specJson",
+            "columnName": "spec_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startingParams",
+            "columnName": "starting_params",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "propertyStore",
+            "columnName": "property_store",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "engineState",
+            "columnName": "engine_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "queuedAt",
+            "columnName": "queued_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "started_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "endedAt",
+            "columnName": "ended_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scheduleItemRunId",
+            "columnName": "schedule_item_run_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "scheduleLabel",
+            "columnName": "schedule_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "finalState",
+            "columnName": "final_state",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runtimeNumber",
+            "columnName": "runtime_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cleanupSkip",
+            "columnName": "cleanup_skip",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdByInstanceId",
+            "columnName": "created_by_instance_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdByStepInstanceId",
+            "columnName": "created_by_step_instance_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdByStepStartedAt",
+            "columnName": "created_by_step_started_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "createdByLabel",
+            "columnName": "created_by_label",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_workflow_instance_runtime_label",
+            "unique": true,
+            "columnNames": [
+              "runtime_label"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_workflow_instance_runtime_label` ON `${TABLE_NAME}` (`runtime_label`)"
+          },
+          {
+            "name": "index_workflow_instance_status",
+            "unique": false,
+            "columnNames": [
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workflow_instance_status` ON `${TABLE_NAME}` (`status`)"
+          },
+          {
+            "name": "index_workflow_instance_status_ended_at",
+            "unique": false,
+            "columnNames": [
+              "status",
+              "ended_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workflow_instance_status_ended_at` ON `${TABLE_NAME}` (`status`, `ended_at`)"
+          }
+        ]
+      },
+      {
+        "tableName": "step_instance",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `instance_id` TEXT NOT NULL, `step_oid` TEXT NOT NULL, `context_path` TEXT NOT NULL, `state` TEXT NOT NULL, `started_at` INTEGER, `wake_at` INTEGER, `step_params` TEXT NOT NULL, `node_oid` TEXT NOT NULL, `step_type` TEXT NOT NULL, `error` TEXT, `completed_at` INTEGER, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `action_instance_id` TEXT, `action_server_uri` TEXT, `action_invoked_oid` TEXT, `seq` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "instanceId",
+            "columnName": "instance_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepOid",
+            "columnName": "step_oid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contextPath",
+            "columnName": "context_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "started_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "wakeAt",
+            "columnName": "wake_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "stepParams",
+            "columnName": "step_params",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nodeOid",
+            "columnName": "node_oid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepType",
+            "columnName": "step_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "error",
+            "columnName": "error",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "completedAt",
+            "columnName": "completed_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actionInstanceId",
+            "columnName": "action_instance_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "actionServerUri",
+            "columnName": "action_server_uri",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "actionInvokedOid",
+            "columnName": "action_invoked_oid",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "seq",
+            "columnName": "seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_step_instance_instance_id_step_oid",
+            "unique": true,
+            "columnNames": [
+              "instance_id",
+              "step_oid"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_step_instance_instance_id_step_oid` ON `${TABLE_NAME}` (`instance_id`, `step_oid`)"
+          },
+          {
+            "name": "index_step_instance_wake_at",
+            "unique": false,
+            "columnNames": [
+              "wake_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_step_instance_wake_at` ON `${TABLE_NAME}` (`wake_at`)"
+          },
+          {
+            "name": "index_step_instance_instance_id",
+            "unique": false,
+            "columnNames": [
+              "instance_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_step_instance_instance_id` ON `${TABLE_NAME}` (`instance_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "trace_entry",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `instance_id` TEXT NOT NULL, `step_oid` TEXT, `state` TEXT NOT NULL, `order_index` INTEGER NOT NULL, `error` TEXT, `after_action` INTEGER, `at_ms` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "instanceId",
+            "columnName": "instance_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepOid",
+            "columnName": "step_oid",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "orderIndex",
+            "columnName": "order_index",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "error",
+            "columnName": "error",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "afterAction",
+            "columnName": "after_action",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "atMs",
+            "columnName": "at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_trace_entry_instance_id_order_index_id",
+            "unique": false,
+            "columnNames": [
+              "instance_id",
+              "order_index",
+              "id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_trace_entry_instance_id_order_index_id` ON `${TABLE_NAME}` (`instance_id`, `order_index`, `id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "runtime_history",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`instance_id` TEXT NOT NULL, `final_state` TEXT NOT NULL, `starting_params` TEXT, `outputs` TEXT, `history_id` TEXT NOT NULL, `runtime_number` INTEGER NOT NULL, `runtime_label` TEXT NOT NULL, `master_name` TEXT NOT NULL, `master_oid` TEXT NOT NULL, `master_version` TEXT NOT NULL, `master_state` TEXT NOT NULL, `started_at` INTEGER, `finished_at` INTEGER NOT NULL, `trace` TEXT NOT NULL, `properties` TEXT, `step_params` TEXT, `step_names` TEXT, `created_by_instance_id` TEXT, `created_by_label` TEXT, `schedule_label` TEXT, `created_at` INTEGER NOT NULL, PRIMARY KEY(`instance_id`))",
+        "fields": [
+          {
+            "fieldPath": "instanceId",
+            "columnName": "instance_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "finalState",
+            "columnName": "final_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startingParams",
+            "columnName": "starting_params",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "outputs",
+            "columnName": "outputs",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "history_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runtimeNumber",
+            "columnName": "runtime_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runtimeLabel",
+            "columnName": "runtime_label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masterName",
+            "columnName": "master_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masterOid",
+            "columnName": "master_oid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masterVersion",
+            "columnName": "master_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "masterState",
+            "columnName": "master_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "started_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "finishedAt",
+            "columnName": "finished_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trace",
+            "columnName": "trace",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "properties",
+            "columnName": "properties",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stepParams",
+            "columnName": "step_params",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stepNames",
+            "columnName": "step_names",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdByInstanceId",
+            "columnName": "created_by_instance_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdByLabel",
+            "columnName": "created_by_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "scheduleLabel",
+            "columnName": "schedule_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "instance_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_runtime_history_runtime_label",
+            "unique": false,
+            "columnNames": [
+              "runtime_label"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_runtime_history_runtime_label` ON `${TABLE_NAME}` (`runtime_label`)"
+          }
+        ]
+      },
+      {
+        "tableName": "step_run",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `instance_id` TEXT NOT NULL, `runtime_label` TEXT NOT NULL, `step_instance_id` TEXT, `step_oid` TEXT NOT NULL, `step_name` TEXT NOT NULL, `step_type` TEXT NOT NULL, `run_number` INTEGER NOT NULL, `started_at` INTEGER, `finished_at` INTEGER NOT NULL, `result` TEXT NOT NULL, `error` TEXT, `input_parameters` TEXT, `output_parameters` TEXT, `performed_by_login_name` TEXT, `performed_by_kind` TEXT NOT NULL, `node_path` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "instanceId",
+            "columnName": "instance_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runtimeLabel",
+            "columnName": "runtime_label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepInstanceId",
+            "columnName": "step_instance_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stepOid",
+            "columnName": "step_oid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepName",
+            "columnName": "step_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepType",
+            "columnName": "step_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runNumber",
+            "columnName": "run_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "started_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "finishedAt",
+            "columnName": "finished_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "result",
+            "columnName": "result",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "error",
+            "columnName": "error",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "inputParameters",
+            "columnName": "input_parameters",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "outputParameters",
+            "columnName": "output_parameters",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "performedByLoginName",
+            "columnName": "performed_by_login_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "performedByKind",
+            "columnName": "performed_by_kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nodePath",
+            "columnName": "node_path",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_step_run_instance_id",
+            "unique": false,
+            "columnNames": [
+              "instance_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_step_run_instance_id` ON `${TABLE_NAME}` (`instance_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "step_signature",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `instance_id` TEXT NOT NULL, `runtime_number` INTEGER NOT NULL, `runtime_label` TEXT NOT NULL, `step_instance_id` TEXT, `step_oid` TEXT NOT NULL, `step_name` TEXT NOT NULL, `signer_login_name` TEXT NOT NULL, `signer_display_name` TEXT, `role_id` TEXT, `role_name` TEXT, `operator_login_name` TEXT NOT NULL, `meaning` TEXT, `decision` TEXT, `outcome` TEXT NOT NULL, `failure_code` TEXT, `signed_at` INTEGER NOT NULL, `superseded_at` INTEGER, `method` TEXT, `different_user_enforced` INTEGER NOT NULL, `role_enforced` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "instanceId",
+            "columnName": "instance_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runtimeNumber",
+            "columnName": "runtime_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runtimeLabel",
+            "columnName": "runtime_label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepInstanceId",
+            "columnName": "step_instance_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stepOid",
+            "columnName": "step_oid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stepName",
+            "columnName": "step_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "signerLoginName",
+            "columnName": "signer_login_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "signerDisplayName",
+            "columnName": "signer_display_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "roleId",
+            "columnName": "role_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "roleName",
+            "columnName": "role_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "operatorLoginName",
+            "columnName": "operator_login_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "meaning",
+            "columnName": "meaning",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "decision",
+            "columnName": "decision",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "outcome",
+            "columnName": "outcome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "failureCode",
+            "columnName": "failure_code",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "signedAt",
+            "columnName": "signed_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "supersededAt",
+            "columnName": "superseded_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "method",
+            "columnName": "method",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "differentUserEnforced",
+            "columnName": "different_user_enforced",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "roleEnforced",
+            "columnName": "role_enforced",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_step_signature_instance_id",
+            "unique": false,
+            "columnNames": [
+              "instance_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_step_signature_instance_id` ON `${TABLE_NAME}` (`instance_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "runtime_control_event",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `instance_id` TEXT NOT NULL, `verb` TEXT NOT NULL, `effect` TEXT NOT NULL, `from_status` TEXT NOT NULL, `to_status` TEXT NOT NULL, `actor_kind` TEXT NOT NULL, `actor_login_name` TEXT, `actor_display_name` TEXT, `actor_label` TEXT, `actor_instance_id` TEXT, `step_oid` TEXT, `step_name` TEXT, `at_ms` INTEGER NOT NULL, `reason` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "instanceId",
+            "columnName": "instance_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verb",
+            "columnName": "verb",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "effect",
+            "columnName": "effect",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fromStatus",
+            "columnName": "from_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "toStatus",
+            "columnName": "to_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actorKind",
+            "columnName": "actor_kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actorLoginName",
+            "columnName": "actor_login_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "actorDisplayName",
+            "columnName": "actor_display_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "actorLabel",
+            "columnName": "actor_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "actorInstanceId",
+            "columnName": "actor_instance_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stepOid",
+            "columnName": "step_oid",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "stepName",
+            "columnName": "step_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "atMs",
+            "columnName": "at_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reason",
+            "columnName": "reason",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_runtime_control_event_instance_id",
+            "unique": false,
+            "columnNames": [
+              "instance_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_runtime_control_event_instance_id` ON `${TABLE_NAME}` (`instance_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "env_registry",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `document` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "document",
+            "columnName": "document",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "runtime_counters",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `next_runtime_number` INTEGER NOT NULL, `seq_bucket` TEXT NOT NULL, `seq_next` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextRuntimeNumber",
+            "columnName": "next_runtime_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seqBucket",
+            "columnName": "seq_bucket",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seqNext",
+            "columnName": "seq_next",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "store_counters",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `next_step_seq` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextStepSeq",
+            "columnName": "next_step_seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a7f12227f503f957993745f1afa521cf')"
+    ]
+  }
+}

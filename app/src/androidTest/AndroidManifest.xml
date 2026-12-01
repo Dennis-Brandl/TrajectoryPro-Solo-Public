@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Serves a sample package over content:// for the Open with device check. Exported because the
+             test APK has its own uid: the app (the caller) can only grant a Uri it can itself read. A plain
+             ContentProvider, not androidx FileProvider: the test APK's dex does not carry androidx.core. -->
+        <provider
+            android:name="com.trajectorypro.solo.TestPackageProvider"
+            android:authorities="com.trajectorypro.solo.test.packages"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

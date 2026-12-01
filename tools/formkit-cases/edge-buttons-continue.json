@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "sections": [
+    {
+      "id": "c1",
+      "role": "content",
+      "rows": [
+        {
+          "id": "r1",
+          "blocks": [
+            {
+              "id": "t1",
+              "type": "text",
+              "content": "Read this"
+            },
+            {
+              "id": "b1",
+              "type": "button",
+              "label": "Next",
+              "outputValue": "go"
+            },
+            {
+              "id": "b2",
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "blocks": [
+            {
+              "id": "b3",
+              "type": "button",
+              "label": "Other",
+              "outputValue": "x",
+              "emphasis": "secondary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

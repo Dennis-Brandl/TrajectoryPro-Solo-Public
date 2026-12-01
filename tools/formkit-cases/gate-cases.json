@@ -1,0 +1,2764 @@
+[
+ {
+  "name": "empty document",
+  "doc": {
+   "version": 2,
+   "sections": []
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "required absent",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "required empty string",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": ""
+  },
+  "settled": []
+ },
+ {
+  "name": "required spaces",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": "  "
+  },
+  "settled": []
+ },
+ {
+  "name": "required tab and newline",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": "\t\n"
+  },
+  "settled": []
+ },
+ {
+  "name": "required nbsp only",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": " "
+  },
+  "settled": []
+ },
+ {
+  "name": "required zero-width space is text",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": "​"
+  },
+  "settled": []
+ },
+ {
+  "name": "required bom only",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": "﻿"
+  },
+  "settled": []
+ },
+ {
+  "name": "required filled",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": "x"
+  },
+  "settled": []
+ },
+ {
+  "name": "required empty array",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-c",
+         "type": "checkbox",
+         "fieldName": "c",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          },
+          {
+           "label": "B",
+           "value": "b"
+          }
+         ],
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "c": []
+  },
+  "settled": []
+ },
+ {
+  "name": "required checkbox ticked",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-c",
+         "type": "checkbox",
+         "fieldName": "c",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          },
+          {
+           "label": "B",
+           "value": "b"
+          }
+         ],
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "c": [
+    "a"
+   ]
+  },
+  "settled": []
+ },
+ {
+  "name": "required checkbox absent",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-c",
+         "type": "checkbox",
+         "fieldName": "c",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          },
+          {
+           "label": "B",
+           "value": "b"
+          }
+         ],
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "required radio absent",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-d",
+         "type": "radio",
+         "fieldName": "d",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          }
+         ],
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "required radio empty string",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-d",
+         "type": "radio",
+         "fieldName": "d",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          }
+         ],
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "d": ""
+  },
+  "settled": []
+ },
+ {
+  "name": "required radio chosen",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-d",
+         "type": "radio",
+         "fieldName": "d",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          }
+         ],
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "d": "a"
+  },
+  "settled": []
+ },
+ {
+  "name": "required textarea blank",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-t",
+         "type": "textarea",
+         "fieldName": "t",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "t": " "
+  },
+  "settled": []
+ },
+ {
+  "name": "required textarea filled",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-t",
+         "type": "textarea",
+         "fieldName": "t",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "t": "hi"
+  },
+  "settled": []
+ },
+ {
+  "name": "required text input numeric zero",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": 0
+  },
+  "settled": []
+ },
+ {
+  "name": "optional absent never gates",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-o",
+         "type": "textInput",
+         "fieldName": "o"
+        },
+        {
+         "id": "b-c",
+         "type": "checkbox",
+         "fieldName": "c",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          },
+          {
+           "label": "B",
+           "value": "b"
+          }
+         ]
+        },
+        {
+         "id": "b-d",
+         "type": "radio",
+         "fieldName": "d",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          }
+         ]
+        },
+        {
+         "id": "b-t",
+         "type": "textarea",
+         "fieldName": "t"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "optional number \"5.\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "5."
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"5.\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "5."
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \".5\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": ".5"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \".5\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": ".5"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"-\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "-"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"-\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "-"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \" 5 \"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": " 5 "
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \" 5 \"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": " 5 "
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"1e3\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "1e3"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"1e3\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "1e3"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": ""
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": ""
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \".\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "."
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \".\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "."
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"-.\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "-."
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"-.\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "-."
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"-0.5\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "-0.5"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"-0.5\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "-0.5"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"1.2.3\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "1.2.3"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"1.2.3\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "1.2.3"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"1,000\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "1,000"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"1,000\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "1,000"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"+1\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "+1"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"+1\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "+1"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"12abc\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "12abc"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"12abc\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "12abc"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"abc\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "abc"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"abc\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "abc"
+  },
+  "settled": []
+ },
+ {
+  "name": "optional number \"3.25\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "3.25"
+  },
+  "settled": []
+ },
+ {
+  "name": "required number \"3.25\"",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "3.25"
+  },
+  "settled": []
+ },
+ {
+  "name": "number absent optional",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "number absent required",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "number field with a numeric value",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": 5
+  },
+  "settled": []
+ },
+ {
+  "name": "text mode with number-like junk is fine",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "text"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "abc"
+  },
+  "settled": []
+ },
+ {
+  "name": "dropdown mode is not number checked",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "dropdown"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "n": "abc"
+  },
+  "settled": []
+ },
+ {
+  "name": "blockDone timer unsettled",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-cure",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "cure",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "blockDone timer settled",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-cure",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "cure",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [
+   "cure"
+  ]
+ },
+ {
+  "name": "blockDone timer settled other field",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-cure",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "cure",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [
+   "other"
+  ]
+ },
+ {
+  "name": "timer without blockDone",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-cure",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "cure",
+         "durationSeconds": 60,
+         "direction": "countdown"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "timer blockDone false",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-cure",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "cure",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "timer value present but not settled",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-cure",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "cure",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "cure": "60"
+  },
+  "settled": []
+ },
+ {
+  "name": "two timers one settled",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-a",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "a",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        },
+        {
+         "id": "b-b",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "b",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [
+   "b"
+  ]
+ },
+ {
+  "name": "esignature no draft argument",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-sig",
+         "type": "esignature",
+         "fieldName": "sig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "esignature null draft",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-sig",
+         "type": "esignature",
+         "fieldName": "sig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": null
+ },
+ {
+  "name": "esignature blank login",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-sig",
+         "type": "esignature",
+         "fieldName": "sig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": {
+   "loginName": " ",
+   "password": "pw"
+  }
+ },
+ {
+  "name": "esignature blank password",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-sig",
+         "type": "esignature",
+         "fieldName": "sig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": {
+   "loginName": "jane",
+   "password": "  "
+  }
+ },
+ {
+  "name": "esignature empty both",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-sig",
+         "type": "esignature",
+         "fieldName": "sig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": {
+   "loginName": "",
+   "password": ""
+  }
+ },
+ {
+  "name": "esignature complete draft",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-sig",
+         "type": "esignature",
+         "fieldName": "sig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": {
+   "loginName": "jane",
+   "password": "pw"
+  }
+ },
+ {
+  "name": "esignature padded draft",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-sig",
+         "type": "esignature",
+         "fieldName": "sig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": {
+   "loginName": " jane ",
+   "password": " pw "
+  }
+ },
+ {
+  "name": "no esignature block ignores draft",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-o",
+         "type": "textInput",
+         "fieldName": "o"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": null
+ },
+ {
+  "name": "two esignature blocks",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-s1",
+         "type": "esignature",
+         "fieldName": "s1"
+        },
+        {
+         "id": "b-s2",
+         "type": "esignature",
+         "fieldName": "s2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": null
+ },
+ {
+  "name": "duplicate fieldName both required",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-d",
+         "type": "textInput",
+         "fieldName": "d",
+         "required": true
+        },
+        {
+         "id": "b-d",
+         "type": "textarea",
+         "fieldName": "d",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "duplicate fieldName filled",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-d",
+         "type": "textInput",
+         "fieldName": "d",
+         "required": true
+        },
+        {
+         "id": "b-d",
+         "type": "textarea",
+         "fieldName": "d",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "d": "x"
+  },
+  "settled": []
+ },
+ {
+  "name": "duplicate fieldName optional then required",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-d",
+         "type": "textInput",
+         "fieldName": "d"
+        },
+        {
+         "id": "b-d",
+         "type": "textInput",
+         "fieldName": "d",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "duplicate fieldName input and timer",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-d",
+         "type": "textInput",
+         "fieldName": "d",
+         "required": true
+        },
+        {
+         "id": "b-d",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "d",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "duplicate fieldName number and esignature",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-d",
+         "type": "textInput",
+         "fieldName": "d",
+         "inputMode": "number"
+        },
+        {
+         "id": "b-d",
+         "type": "esignature",
+         "fieldName": "d"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "d": "x"
+  },
+  "settled": [],
+  "signature": null
+ },
+ {
+  "name": "hidden required field still gates",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-h",
+         "type": "textInput",
+         "fieldName": "h",
+         "required": true,
+         "layout": {
+          "visible": {
+           "base": false,
+           "phone": false,
+           "tablet": false
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "hidden blockDone timer still gates",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-h",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "h",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true,
+         "layout": {
+          "visible": {
+           "base": false
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "hidden esignature still gates",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-h",
+         "type": "esignature",
+         "fieldName": "h",
+         "layout": {
+          "visible": {
+           "base": false
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": null
+ },
+ {
+  "name": "document order is preserved",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-z",
+         "type": "checkbox",
+         "fieldName": "z",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          },
+          {
+           "label": "B",
+           "value": "b"
+          }
+         ],
+         "required": true
+        },
+        {
+         "id": "b-a",
+         "type": "textInput",
+         "fieldName": "a",
+         "required": true
+        },
+        {
+         "id": "b-m",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "m",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        },
+        {
+         "id": "b-e",
+         "type": "esignature",
+         "fieldName": "e"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": [],
+  "signature": null
+ },
+ {
+  "name": "footer section field",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "c",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r",
+       "blocks": [
+        {
+         "id": "b-body",
+         "type": "textInput",
+         "fieldName": "body",
+         "required": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "role": "footer",
+     "rows": [
+      {
+       "id": "fr",
+       "blocks": [
+        {
+         "id": "b-foot",
+         "type": "textInput",
+         "fieldName": "foot",
+         "required": true
+        },
+        {
+         "id": "b-fsig",
+         "type": "esignature",
+         "fieldName": "fsig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "body": "x"
+  },
+  "settled": [],
+  "signature": null
+ },
+ {
+  "name": "footer section before content keeps document order",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "f",
+     "role": "footer",
+     "rows": [
+      {
+       "id": "fr",
+       "blocks": [
+        {
+         "id": "b-foot",
+         "type": "textInput",
+         "fieldName": "foot",
+         "required": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r",
+       "blocks": [
+        {
+         "id": "b-body",
+         "type": "textInput",
+         "fieldName": "body",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "rowsAt does not change the gate (desktop rows only)",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-a",
+         "type": "textInput",
+         "fieldName": "a",
+         "required": true
+        },
+        {
+         "id": "b-b",
+         "type": "textInput",
+         "fieldName": "b",
+         "required": true
+        }
+       ]
+      }
+     ],
+     "rowsAt": {
+      "phone": [
+       {
+        "id": "p1",
+        "blockIds": [
+         "b-a"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "multi row multi section order",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-a",
+         "type": "textInput",
+         "fieldName": "a",
+         "required": true
+        }
+       ]
+      },
+      {
+       "id": "r2",
+       "blocks": [
+        {
+         "id": "b-b",
+         "type": "textInput",
+         "fieldName": "b",
+         "required": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r3",
+       "blocks": [
+        {
+         "id": "b-c",
+         "type": "textInput",
+         "fieldName": "c",
+         "required": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "b": "x"
+  },
+  "settled": []
+ },
+ {
+  "name": "non-input blocks never gate",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "t",
+         "type": "text",
+         "content": "hi"
+        },
+        {
+         "id": "h",
+         "type": "header",
+         "content": "H"
+        },
+        {
+         "id": "bt",
+         "type": "button",
+         "label": "Go",
+         "outputValue": "go"
+        },
+        {
+         "id": "dv",
+         "type": "divider"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {},
+  "settled": []
+ },
+ {
+  "name": "all satisfied",
+  "doc": {
+   "version": 2,
+   "sections": [
+    {
+     "id": "s1",
+     "role": "content",
+     "rows": [
+      {
+       "id": "r1",
+       "blocks": [
+        {
+         "id": "b-r",
+         "type": "textInput",
+         "fieldName": "r",
+         "required": true
+        },
+        {
+         "id": "b-n",
+         "type": "textInput",
+         "fieldName": "n",
+         "inputMode": "number",
+         "required": true
+        },
+        {
+         "id": "b-c",
+         "type": "checkbox",
+         "fieldName": "c",
+         "options": [
+          {
+           "label": "A",
+           "value": "a"
+          },
+          {
+           "label": "B",
+           "value": "b"
+          }
+         ],
+         "required": true
+        },
+        {
+         "id": "b-t",
+         "type": "timer",
+         "label": "T",
+         "fieldName": "t",
+         "durationSeconds": 60,
+         "direction": "countdown",
+         "blockDone": true
+        },
+        {
+         "id": "b-sig",
+         "type": "esignature",
+         "fieldName": "sig"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "values": {
+   "r": "x",
+   "n": "4.5",
+   "c": [
+    "b"
+   ]
+  },
+  "settled": [
+   "t"
+  ],
+  "signature": {
+   "loginName": "a",
+   "password": "b"
+  }
+ }
+]

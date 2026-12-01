@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup, API <= 30 (design §9): the run database never leaves the device. -->
+<full-backup-content>
+    <exclude domain="database" path="solo.db" />
+    <exclude domain="database" path="solo.db-wal" />
+    <exclude domain="database" path="solo.db-shm" />
+    <exclude domain="database" path="solo.db-journal" />
+    <exclude domain="file" path="library/" />
+    <exclude domain="file" path="drafts/" />
+</full-backup-content>

@@ -1,0 +1,19 @@
+Cross Workflow Sync.WFenvirBundleX
+Distributed Workflow Action Library(1.0.0).WFactionLibX
+Distributed Workflow Environment Library(1.0.0).WFenvirLibX
+Kitchen.WFenvirBundleX
+Mama Jane's Pizza Environment.WFenvirBundleX
+Pizza_-_Counter_Order_Screen(1.0.0).WFmasterX
+Pizza_-_Make_and_Cook(1.0.0).WFmasterX
+Spaghetti_Bolognese_Dinner(1.0.0).WFmasterX
+TRY-CATCH Environment.WFenvirBundleX
+Test_Loops-Scripts-Resources(1.0.1).WFmasterX
+Test_Of_User_Input_Elements(1.0.0).WFmasterX
+Test_Sync_1(1.0.1).WFmasterX
+Test_Sync_2(1.0.0).WFmasterX
+Test_of_E-Signatures(1.0.0).WFmasterX
+Test_of_ISA88_Recipe(1.0.0).WFmasterX
+Test_of_Kitchen_Actions(1.0.0).WFmasterX
+Test_of_Select_Branches(1.0.0).WFmasterX
+Test_of_TRY_CATCH(1.0.1).WFmasterX
+Workflow Test Library(1.0.0).WFlibX

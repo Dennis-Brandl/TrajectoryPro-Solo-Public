@@ -1,0 +1,1557 @@
+{
+  "schemaVersion": "5.0",
+  "local_id": "Pizza - Make and Cook",
+  "oid": "cd025218-f54e-40fe-adc3-8e2f32d2f53c",
+  "description": "Simulation of making and cooking the pizza, using the environment's resources",
+  "version": "1.0.0",
+  "last_modified_date": "2026-11-02T20:26:31.532Z",
+  "type_name": "Procedure",
+  "state": "Draft",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "372474297677008896",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.940Z",
+      "step_type": "START",
+      "position": {
+        "x": 25,
+        "y": 55
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "372474593056673792",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.941Z",
+      "step_type": "END",
+      "position": {
+        "x": 25,
+        "y": 445
+      }
+    },
+    {
+      "local_id": "Make Crust",
+      "oid": "373519907733655552",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.944Z",
+      "step_type": "ACTION PROXY",
+      "resource_command_specifications": [
+        {
+          "oid": "373534001312301056",
+          "command_type": "Acquire",
+          "resource_name": "CrustStation",
+          "resource_source_type": "environment",
+          "resource_source_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+          "amount": 1
+        },
+        {
+          "oid": "373534027493146624",
+          "command_type": "Release",
+          "resource_name": "CrustStation",
+          "resource_source_type": "environment",
+          "resource_source_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+          "amount": 1
+        }
+      ],
+      "input_parameter_specifications": [
+        {
+          "id": "Size",
+          "oid": "373457943875551232",
+          "description": "",
+          "default_value": "Size",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "medium",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": "Crust",
+          "oid": "373457985436909568",
+          "description": "",
+          "default_value": "Crust",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "thin",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "e74464ca-7691-49f1-ad3f-10a4fc9a717e",
+        "environment_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+        "action_name": "Make Crust",
+        "environment_name": "Moma Jane's Pizza Environment"
+      },
+      "position": {
+        "x": -20,
+        "y": 120
+      }
+    },
+    {
+      "local_id": "Add Toppings",
+      "oid": "373519924296962048",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.946Z",
+      "step_type": "ACTION PROXY",
+      "resource_command_specifications": [
+        {
+          "oid": "373534052562501632",
+          "command_type": "Acquire",
+          "resource_name": "ToppingsStation",
+          "resource_source_type": "environment",
+          "resource_source_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+          "amount": 1
+        },
+        {
+          "oid": "373534067217399808",
+          "command_type": "Release",
+          "resource_name": "ToppingsStation",
+          "resource_source_type": "environment",
+          "resource_source_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+          "amount": 1
+        }
+      ],
+      "input_parameter_specifications": [
+        {
+          "id": "Size",
+          "oid": "373458074968522752",
+          "description": "",
+          "default_value": "Size",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "Value",
+              "value": "medium"
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": "Toppings",
+          "oid": "373518017859944448",
+          "description": "",
+          "default_value": "Toppings",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "Value",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "536155f0-30ab-4cfd-8b28-76d1e12e817f",
+        "environment_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+        "action_name": "Add Toppings",
+        "environment_name": "Moma Jane's Pizza Environment"
+      },
+      "position": {
+        "x": -20,
+        "y": 200
+      }
+    },
+    {
+      "local_id": "Cook Pizza",
+      "oid": "373519937467076608",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.946Z",
+      "step_type": "ACTION PROXY",
+      "resource_command_specifications": [
+        {
+          "oid": "373534102516662272",
+          "command_type": "Acquire",
+          "resource_name": "Oven",
+          "resource_source_type": "environment",
+          "resource_source_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+          "amount": 1
+        },
+        {
+          "oid": "373534119650394112",
+          "command_type": "Release",
+          "resource_name": "Oven",
+          "resource_source_type": "environment",
+          "resource_source_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+          "amount": 1
+        }
+      ],
+      "input_parameter_specifications": [
+        {
+          "id": "Crust",
+          "oid": "373458218078175232",
+          "description": "",
+          "default_value": "Crust",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "thin",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "CookTime",
+          "oid": "374272249097617408",
+          "description": "",
+          "target": "CookTime.Value",
+          "entries": [
+            {
+              "name": "Value",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "91a62c97-6f4d-4a59-91ee-7da71f34cc48",
+        "environment_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+        "action_name": "Cook Pizza",
+        "environment_name": "Moma Jane's Pizza Environment"
+      },
+      "try_specifications": [
+        {
+          "mode": "ERROR",
+          "catch_id": "OverCooked",
+          "release_on_catch": true
+        },
+        {
+          "mode": "TIMEOUT",
+          "catch_id": "OverCooked",
+          "release_on_catch": true
+        },
+        {
+          "mode": "ABORT",
+          "catch_id": "OverCooked",
+          "release_on_catch": true
+        }
+      ],
+      "position": {
+        "x": -20,
+        "y": 280
+      }
+    },
+    {
+      "local_id": "Box and Label",
+      "oid": "373519947038478336",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.946Z",
+      "step_type": "ACTION PROXY",
+      "resource_command_specifications": [
+        {
+          "oid": "373534153691365376",
+          "command_type": "Acquire",
+          "resource_name": "BoxingStation",
+          "resource_source_type": "environment",
+          "resource_source_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+          "amount": 1
+        },
+        {
+          "oid": "373534173635280896",
+          "command_type": "Release",
+          "resource_name": "BoxingStation",
+          "resource_source_type": "environment",
+          "resource_source_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+          "amount": 1
+        }
+      ],
+      "input_parameter_specifications": [
+        {
+          "id": "OrderNumber",
+          "oid": "373458318535950336",
+          "description": "",
+          "default_value": "OrderNumber",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "Value",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": "Size",
+          "oid": "373458387901349888",
+          "description": "",
+          "default_value": "Size",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "medium",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "0b9a80d2-a73a-4958-a634-9084a4a8984e",
+        "environment_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+        "action_name": "Box and Label",
+        "environment_name": "Moma Jane's Pizza Environment"
+      },
+      "position": {
+        "x": -20,
+        "y": 365
+      }
+    },
+    {
+      "local_id": "CATCH",
+      "oid": "373534228245139456",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.946Z",
+      "step_type": "CATCH",
+      "output_parameter_specifications": [
+        {
+          "id": "Message",
+          "oid": "373534228245118976",
+          "description": "Error message from the failed action (empty if none)",
+          "target": "Message"
+        },
+        {
+          "id": "Reason",
+          "oid": "373534228245118977",
+          "description": "Failure mode that fired: ERROR, ABORT, or TIMEOUT",
+          "target": "Reason"
+        },
+        {
+          "id": "Step",
+          "oid": "373534228245118978",
+          "description": "Label of the step whose TRY fired",
+          "target": "Step"
+        },
+        {
+          "id": "StepID",
+          "oid": "373534228245118979",
+          "description": "OID of the step whose TRY fired",
+          "target": "StepID"
+        }
+      ],
+      "catch_id": "OverCooked",
+      "position": {
+        "x": 210,
+        "y": 215
+      }
+    },
+    {
+      "local_id": "RETURN",
+      "oid": "373534235165741056",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.947Z",
+      "step_type": "RETURN",
+      "return_config": {
+        "command": "RESTART",
+        "restart_mode": "CLEAN"
+      },
+      "position": {
+        "x": 210,
+        "y": 370
+      }
+    },
+    {
+      "local_id": "Discard Pizza",
+      "oid": "373535638667939840",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:26:31.947Z",
+      "step_type": "ACTION PROXY",
+      "input_parameter_specifications": [
+        {
+          "id": "OrderNumber",
+          "oid": "373534403676078080",
+          "description": "",
+          "default_value": "OrderNumber",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "Value",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "7308debc-df5d-4674-a537-c167204149c8",
+        "environment_oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+        "action_name": "Discard Pizza",
+        "environment_name": "Moma Jane's Pizza Environment"
+      },
+      "position": {
+        "x": 165,
+        "y": 280
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "372474297677008896",
+      "to_step_id": "373519907733655552"
+    },
+    {
+      "from_step_id": "373519924296962048",
+      "to_step_id": "373519937467076608"
+    },
+    {
+      "from_step_id": "373519907733655552",
+      "to_step_id": "373519924296962048"
+    },
+    {
+      "from_step_id": "373519937467076608",
+      "to_step_id": "373519947038478336"
+    },
+    {
+      "from_step_id": "373519947038478336",
+      "to_step_id": "372474593056673792"
+    },
+    {
+      "from_step_id": "373534228245139456",
+      "to_step_id": "373535638667939840"
+    },
+    {
+      "from_step_id": "373535638667939840",
+      "to_step_id": "373534235165741056"
+    }
+  ],
+  "starting_parameter_specifications": [
+    {
+      "id": "OrderNumber",
+      "oid": "373533307524087808",
+      "description": "",
+      "default_value": "",
+      "value_type": "property"
+    },
+    {
+      "id": "Size",
+      "oid": "373533401921093632",
+      "description": "",
+      "default_value": ""
+    },
+    {
+      "id": "Crust",
+      "oid": "373533427850280960",
+      "description": "",
+      "default_value": ""
+    },
+    {
+      "id": "Toppings",
+      "oid": "373533452651200512",
+      "description": "",
+      "default_value": ""
+    }
+  ],
+  "value_property_specifications": [
+    {
+      "name": "CookTime",
+      "oid": "374272583614332928",
+      "entries": [
+        {
+          "name": "Value",
+          "value": ""
+        },
+        {
+          "name": "Description",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "environment_specifications": [
+    {
+      "local_id": "Distributed Workflow Management",
+      "oid": "66d683f9-7284-429d-a9a8-26562cd9860e",
+      "description": "Actions to create, start, and manage Runtime Workflowsco",
+      "version": "1.0.0",
+      "last_modified_date": "2026-10-18T14:56:49.783Z",
+      "library_name": "Distributed Workflow Environment Library",
+      "library_oid": "7304706b-3456-49dd-a14b-c5869c6abafb",
+      "state": "Draft",
+      "included_actions": [
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Abort Runtime Workflow",
+          "local_id": "Abort Runtime Workflow",
+          "oid": "a9c88333-b917-4b15-a58a-73c09b29c513",
+          "description": "Send an ABORT command to a Runtime Workflow",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "367309886767235072",
+              "description": "ID of the Runtime Workflow to receive the ABORT command",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID of the Runtime Workflow to receive the ABORT command"
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "Completion",
+              "oid": "367310058884694016",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "369132675228762112",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Stop Runtime Workflow",
+          "local_id": "Stop Runtime Workflow",
+          "oid": "fe0fe73c-0ab5-4744-a628-7a54f1cf57b2",
+          "description": "Send a STOP command to a Runtime Workflow. ",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "367312543791710208",
+              "description": "ID of the Runtime Workflow to receive the STOP command.  ",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID of the Runtime Workflow to receive the STOP command.  "
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "Completion",
+              "oid": "367312704135757824",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "369132757533589504",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Suspend Runtime Workflow",
+          "local_id": "Suspend Runtime Workflow",
+          "oid": "22ad394e-f45a-4d21-936b-06adc11e08c6",
+          "description": "Send a SUSPEND command to a Runtime Workflow.",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "367311721557131264",
+              "description": "ID of the Runtime Workflow to receive the SUSPEND command. ",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID of the Runtime Workflow to receive the SUSPEND command. "
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "Completion",
+              "oid": "367311875857186816",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "369132829541400576",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Unsuspend Runtime Workflow",
+          "local_id": "Unsuspend Runtime Workflow",
+          "oid": "6f862677-304b-465b-a2d5-e625456a4e97",
+          "description": "Send an UNSUSPEND command to a Runtime Workflow",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "367313014874963968",
+              "description": "ID of the Runtime Workflow to receive the UNSUSPEND command",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID of the Runtime Workflow to receive the UNSUSPEND command"
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "Completion",
+              "oid": "367313135436038144",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "369133041248894976",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Get Runtime Workflow Status",
+          "local_id": "Get Runtime Workflow Status",
+          "oid": "aeb7ba88-ccd1-43d8-b762-dc25f386cd93",
+          "description": "Get the current status (state) of a Runtime Workflow",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "367310554093584384",
+              "description": "ID of the Runtime Workflow",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID of the Runtime Workflow"
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "Completion",
+              "oid": "367311203166322688",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "369133109515386880",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "id": "Runtime",
+              "oid": "369133157665996800",
+              "description": "",
+              "target": "Runtime",
+              "entries": [
+                {
+                  "name": "State",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Start Runtime Workflow",
+          "local_id": "Start Runtime Workflow",
+          "oid": "8d61bee0-1283-4fa9-acb5-972139f3521e",
+          "description": "Send a START command to a created Runtime Workflow.  If already started, then no error. ",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "367312209295966208",
+              "description": "ID of the Runtime Workflow to receive the START command.",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID of the Runtime Workflow to receive the START command."
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "Completion",
+              "oid": "367312316624011264",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "369133344551600128",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Create and Start Runtime Workflow",
+          "local_id": "Create and Start Runtime Workflow",
+          "oid": "331ffb69-0474-410e-91e6-1719269fabb8",
+          "description": "Create and start a Runtime Workflow on a Work Center. Pass in any starting parameters. ",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "WorkCenter",
+              "oid": "367304639411912704",
+              "description": "Name of the Work Center where the Runtime workflow will be created.  If blank then it is created in the  same Work Center the current step is running in.",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Name",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "Name of the Work Center where the Runtime workflow will be created.  If blank then it is created in the  same Work Center the current step is running in."
+                }
+              ]
+            },
+            {
+              "id": "Workflow",
+              "oid": "367304835038445568",
+              "description": "Name of the Master Workflow used to create a Runtime Workflow",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Name",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "Name of the Master Workflow used to create a Runtime Workflow"
+                }
+              ]
+            },
+            {
+              "id": "StartingParameters",
+              "oid": "367304923861221376",
+              "description": "Optional starting parameters for the Runtime Workflow",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Value",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "Optional starting parameters for the Runtime Workflow"
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "367305095617970176",
+              "description": "ID of the created and started workflow, ID is blank if nothing created. ",
+              "target": "RuntimeWorkflow",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Label",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID of the created and started workflow, ID is blank if nothing created. "
+                }
+              ]
+            },
+            {
+              "id": "Completion",
+              "oid": "367305608849784832",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "369133582880342016",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Create Runtime Workflow",
+          "local_id": "Create Runtime Workflow",
+          "oid": "93f02275-9657-406b-930e-80abca5d307e",
+          "description": "Create a Runtime Workflow on a Work Center. Pass in any starting parameters.  The runtime workflow is not started. ",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "WorkCenter",
+              "oid": "367306236871311360",
+              "description": "Name of the Work Center where the Runtime workflow will be created.  If blank then it is created in the  same Work Center the current step is running in.",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Name",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "Name of the Work Center where the Runtime workflow will be created.  If blank then it is created in the  same Work Center the current step is running in."
+                }
+              ]
+            },
+            {
+              "id": "Workflow",
+              "oid": "367306391808901120",
+              "description": "Name of the Master Workflow used to create a Runtime Workflow",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Name",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "Name of the Master Workflow used to create a Runtime Workflow"
+                }
+              ]
+            },
+            {
+              "id": "StartingParameters",
+              "oid": "367306542074036224",
+              "description": "Starting parameters for the Runtime Workflow",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Value",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "Starting parameters for the Runtime Workflow"
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "367306657744551936",
+              "description": "ID of the created Runtime Wworkflow, ID is blank if no Runtime Workflow is created.",
+              "target": "RuntimeWorkflow",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Label",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID of the created Runtime Wworkflow, ID is blank if no Runtime Workflow is created."
+                }
+              ]
+            },
+            {
+              "id": "Completion",
+              "oid": "367307704240177152",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "369133658767884288",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Wait for Runtime Workflow",
+          "local_id": "Wait for Runtime Workflow",
+          "oid": "3e88a608-29cb-4b4a-a14c-290e9d9ff011",
+          "description": "Wait until a Runtime Workflow finishes, then return its final state.",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "1792240834150000002",
+              "description": "ID or label of the Runtime Workflow",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID or label of the Runtime Workflow"
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "Completion",
+              "oid": "1792240834150000005",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "1792240834150000008",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "id": "Runtime",
+              "oid": "1792240834150000011",
+              "description": "Final state: Completed, Stopped, Aborted or Errored",
+              "target": "Runtime",
+              "entries": [
+                {
+                  "name": "State",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "Final state: Completed, Stopped, Aborted or Errored"
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Distributed Workflow Action Library",
+          "action_name": "Get Runtime Workflow Outputs",
+          "local_id": "Get Runtime Workflow Outputs",
+          "oid": "f4061875-ea3d-4ce5-87c5-7de42f07b42b",
+          "description": "Get the output values of a Runtime Workflow, live or finished.",
+          "version": "1.0.0",
+          "last_modified_date": "2026-10-17T12:40:34.177Z",
+          "input_parameter_specifications": [
+            {
+              "id": "RuntimeWorkflow",
+              "oid": "1792240834150000014",
+              "description": "ID or label of the Runtime Workflow",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "ID",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "ID or label of the Runtime Workflow"
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "Completion",
+              "oid": "1792240834150000017",
+              "description": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input",
+              "target": "Completion",
+              "entries": [
+                {
+                  "name": "Code",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "0=No error, 1=Other error, 2=Not found, 3=Not permitted, 4=Wrong state, 5=Invalid input"
+                }
+              ]
+            },
+            {
+              "id": "Error",
+              "oid": "1792240834150000020",
+              "description": "",
+              "target": "Error",
+              "entries": [
+                {
+                  "name": "Text",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "id": "Runtime",
+              "oid": "1792240834150000023",
+              "description": "Current or final state",
+              "target": "Runtime",
+              "entries": [
+                {
+                  "name": "State",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": "Current or final state"
+                }
+              ]
+            },
+            {
+              "id": "Outputs",
+              "oid": "1792240834150000026",
+              "description": "Bind to a whole Value Property: each output of the runtime becomes one of its entries",
+              "target": "Outputs",
+              "entries": [
+                {
+                  "name": "Description",
+                  "value": "Bind to a whole Value Property: each output of the runtime becomes one of its entries"
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        }
+      ],
+      "action_server_specifications": [
+        {
+          "name": "Mission Broker",
+          "uri": "http://mission-broker:3007",
+          "description": "Default Sever from the DOCKER build",
+          "connection_type": "REST"
+        }
+      ]
+    },
+    {
+      "local_id": "Moma Jane's Pizza Environment",
+      "oid": "a9b92372-edc6-4c39-9051-ed44293e4481",
+      "description": "Cooking Environment for automated or semi-automated pizza kitchen",
+      "version": "1.1.0",
+      "last_modified_date": "2026-11-01T01:40:40.791Z",
+      "library_name": "Mama Jane's Pizza",
+      "library_oid": "60f76210-a150-4c58-90ef-4bddc161a023",
+      "state": "Draft",
+      "included_actions": [
+        {
+          "action_library": "Pizza Kitchen Actions",
+          "action_name": "Make Crust",
+          "local_id": "Make Crust",
+          "oid": "e74464ca-7691-49f1-ad3f-10a4fc9a717e",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-01T01:40:40.794Z",
+          "input_parameter_specifications": [
+            {
+              "id": "Size",
+              "oid": "373457943875551232",
+              "description": "",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "medium",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "id": "Crust",
+              "oid": "373457985436909568",
+              "description": "",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "thin",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Pizza Kitchen Actions",
+          "action_name": "Box and Label",
+          "local_id": "Box and Label",
+          "oid": "0b9a80d2-a73a-4958-a634-9084a4a8984e",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-01T01:40:40.794Z",
+          "input_parameter_specifications": [
+            {
+              "id": "OrderNumber",
+              "oid": "373458318535950336",
+              "description": "",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Value",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "id": "Size",
+              "oid": "373458387901349888",
+              "description": "",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "medium",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Pizza Kitchen Actions",
+          "action_name": "Add Toppings",
+          "local_id": "Add Toppings",
+          "oid": "536155f0-30ab-4cfd-8b28-76d1e12e817f",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-01T01:40:40.795Z",
+          "input_parameter_specifications": [
+            {
+              "id": "Size",
+              "oid": "373458074968522752",
+              "description": "",
+              "default_value": "medium",
+              "entries": [
+                {
+                  "name": "Value",
+                  "value": "medium"
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "id": "Toppings",
+              "oid": "373518017859944448",
+              "description": "",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Value",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Pizza Kitchen Actions",
+          "action_name": "Discard Pizza",
+          "local_id": "Discard Pizza",
+          "oid": "7308debc-df5d-4674-a537-c167204149c8",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-01T01:40:40.796Z",
+          "input_parameter_specifications": [
+            {
+              "id": "OrderNumber",
+              "oid": "373534403676078080",
+              "description": "",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "Value",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Pizza Kitchen Actions",
+          "action_name": "Cook Pizza",
+          "local_id": "Cook Pizza",
+          "oid": "91a62c97-6f4d-4a59-91ee-7da71f34cc48",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-01T01:40:40.796Z",
+          "input_parameter_specifications": [
+            {
+              "id": "Crust",
+              "oid": "373458218078175232",
+              "description": "",
+              "default_value": "",
+              "entries": [
+                {
+                  "name": "thin",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "CookTime",
+              "oid": "374272249097617408",
+              "description": "",
+              "target": "CookTime",
+              "entries": [
+                {
+                  "name": "Value",
+                  "value": ""
+                },
+                {
+                  "name": "Description",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "action_visibility": "opaque"
+        }
+      ],
+      "resource_property_specifications": [
+        {
+          "name": "CrustStation",
+          "resource_type": "binary shared use with pool limits",
+          "scope": "environment",
+          "use_limit": 2,
+          "description": "Area and Equipment to make the Pizza Crust"
+        },
+        {
+          "name": "ToppingsStation",
+          "resource_type": "binary exclusive use",
+          "scope": "environment",
+          "description": "Area and equipment to add toppings"
+        },
+        {
+          "name": "Oven",
+          "resource_type": "binary shared use with pool limits",
+          "scope": "environment",
+          "use_limit": 4,
+          "description": "Oven used to cook Pizzas"
+        },
+        {
+          "name": "BoxingStation",
+          "resource_type": "binary exclusive use",
+          "scope": "environment",
+          "description": "Area and equipment used to box pizza and apply box label"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1350 @@
+{
+  "schemaVersion": "5.0",
+  "display_style": "flowchart",
+  "local_id": "Test of Select Branches",
+  "oid": "63242714-60fe-4d6a-bf53-c8c16d736093",
+  "description": "This is a test of using parameters and value properties across steps.  IT just allows you to select left and right branches, and check the default paths.",
+  "version": "1.0.0",
+  "last_modified_date": "2026-11-02T17:57:20.304Z",
+  "state": "Draft",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "311166493020672000",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.984Z",
+      "step_type": "START",
+      "position": {
+        "x": 265,
+        "y": 80
+      }
+    },
+    {
+      "local_id": "Select Paths",
+      "oid": "311166526768041984",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.984Z",
+      "step_type": "YES_NO",
+      "output_parameter_specifications": [
+        {
+          "id": "PathPicked",
+          "oid": "311168220134375424",
+          "description": "",
+          "target": "PathPicked"
+        },
+        {
+          "id": "GlobalPathPicked",
+          "oid": "311250284372295680",
+          "description": "",
+          "target": "GlobalPathPicked.Value"
+        }
+      ],
+      "ui_parameter_specifications": [
+        {
+          "oid": "314869521678598144",
+          "type": "YesNoButtons",
+          "value": "Step Path",
+          "value2": "Global Path"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Step Path",
+        "no_label": "Global Path",
+        "yes_value": "true",
+        "no_value": "false"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721503461386",
+                    "type": "image",
+                    "src": "saturnis-trajectory-icon-preview-192.png",
+                    "imageOid": "312674693196808193",
+                    "layout": {
+                      "aspectRatio": "80/64",
+                      "span": {
+                        "base": 1
+                      }
+                    }
+                  },
+                  {
+                    "id": "339022721503461380",
+                    "type": "textInput",
+                    "fieldName": "Text_810880",
+                    "label": "Local Path",
+                    "placeholder": "",
+                    "required": true,
+                    "inputMode": "dropdown",
+                    "listItems": [
+                      {
+                        "label": "Step Path Left",
+                        "value": "1"
+                      },
+                      {
+                        "label": "Step Path Right",
+                        "value": "2"
+                      },
+                      {
+                        "label": "Use Default",
+                        "value": "0"
+                      }
+                    ],
+                    "listSource": {
+                      "mode": "static"
+                    },
+                    "outputParameter": "PathPicked",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 11
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339022721503461382",
+                    "type": "textInput",
+                    "fieldName": "Text_742912",
+                    "label": "Global Path",
+                    "placeholder": "",
+                    "required": true,
+                    "inputMode": "dropdown",
+                    "listItems": [
+                      {
+                        "label": "Left Path",
+                        "value": "1"
+                      },
+                      {
+                        "label": "Right Path",
+                        "value": "2"
+                      },
+                      {
+                        "label": "Default",
+                        "value": "Nothing"
+                      }
+                    ],
+                    "listSource": {
+                      "mode": "static"
+                    },
+                    "outputParameter": "GlobalPathPicked",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339022721503461384",
+                    "type": "image",
+                    "src": "RoadLessTravelled.jpg",
+                    "imageOid": "312668650895048705",
+                    "layout": {
+                      "aspectRatio": "711/180",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375699382298738689",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375699382298738690",
+                "blocks": [
+                  {
+                    "id": "375699382298738688",
+                    "type": "button",
+                    "label": "",
+                    "job": "yes",
+                    "outputValue": "true",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    }
+                  },
+                  {
+                    "id": "375699403601608704",
+                    "type": "button",
+                    "label": "",
+                    "job": "no",
+                    "outputValue": "false",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "312674693196808193",
+          "filename": "saturnis-trajectory-icon-preview-192.png"
+        },
+        {
+          "image_oid": "312668650895048705",
+          "filename": "RoadLessTravelled.jpg"
+        }
+      ],
+      "position": {
+        "x": 220,
+        "y": 245
+      }
+    },
+    {
+      "local_id": "SELECT Step Paths",
+      "oid": "311166603716743168",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.984Z",
+      "step_type": "SELECT 1",
+      "select1_config": {
+        "input_name": "PathPicked",
+        "input_value_type": "property",
+        "options": [
+          {
+            "id": "311166675581927424",
+            "label": "1",
+            "operator": "==",
+            "value": "1",
+            "value_type": "literal",
+            "is_default": false
+          },
+          {
+            "id": "311578725080629248",
+            "label": "2",
+            "operator": "==",
+            "value": "2",
+            "value_type": "literal",
+            "is_default": false
+          },
+          {
+            "id": "311578780554493952",
+            "label": "Default",
+            "operator": "==",
+            "value": "",
+            "value_type": "literal",
+            "is_default": true
+          }
+        ]
+      },
+      "position": {
+        "x": 235,
+        "y": 510
+      }
+    },
+    {
+      "local_id": "Step Parameter Path 1",
+      "oid": "311166632493862912",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.984Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721503461390",
+                    "type": "text",
+                    "content": "<strong>Left Local Path Selected</strong>",
+                    "fontWeight": "normal",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "375700271105310722",
+                "blocks": [
+                  {
+                    "id": "375700271105310720",
+                    "type": "image",
+                    "src": "Go Left.png",
+                    "imageOid": "375700271105310721",
+                    "layout": {
+                      "aspectRatio": "16/9",
+                      "align": "center"
+                    },
+                    "scalePercent": 55
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375699738969767937",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375699738969767938",
+                "blocks": [
+                  {
+                    "id": "375699738969767936",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "375700271105310721",
+          "filename": "Go Left.png"
+        }
+      ],
+      "position": {
+        "x": 130,
+        "y": 605
+      }
+    },
+    {
+      "local_id": "Step Parameter Path 2",
+      "oid": "311166640781807616",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721503461394",
+                    "type": "text",
+                    "content": "<strong>Right Local Path Selected</strong>",
+                    "fontWeight": "normal",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "375700861063528450",
+                "blocks": [
+                  {
+                    "id": "375700861063528448",
+                    "type": "image",
+                    "src": "Go Right.png",
+                    "imageOid": "375700861063528449",
+                    "layout": {
+                      "aspectRatio": "16/9",
+                      "align": "center"
+                    },
+                    "scalePercent": 25
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721503461392",
+                    "type": "button",
+                    "label": "Continue Onward",
+                    "outputValue": "continue",
+                    "color": "#22c55e",
+                    "deletable": false,
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "375700861063528449",
+          "filename": "Go Right.png"
+        }
+      ],
+      "position": {
+        "x": 290,
+        "y": 605
+      }
+    },
+    {
+      "local_id": "SELECT Global Paths",
+      "oid": "311232498350706688",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "SELECT 1",
+      "select1_config": {
+        "input_name": "GlobalPathPicked.Value",
+        "input_value_type": "property",
+        "options": [
+          {
+            "id": "311236913958748160",
+            "label": "Global 1",
+            "operator": "==",
+            "value": "1",
+            "value_type": "literal",
+            "is_default": false
+          },
+          {
+            "id": "311237015548985344",
+            "label": "Global 2",
+            "operator": "==",
+            "value": "2",
+            "value_type": "literal",
+            "is_default": false
+          },
+          {
+            "id": "311579272525381632",
+            "label": "Default",
+            "operator": "==",
+            "value": "",
+            "value_type": "literal",
+            "is_default": true
+          }
+        ]
+      },
+      "position": {
+        "x": 605,
+        "y": 330
+      }
+    },
+    {
+      "local_id": "Global Parameter Path 1",
+      "oid": "311232561500147712",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721503461400",
+                    "type": "text",
+                    "content": "<p>Took the LEFT Global Path</p>",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339022721503461398",
+                    "type": "image",
+                    "src": "Left Turn.png",
+                    "imageOid": "312636763401093121",
+                    "layout": {
+                      "aspectRatio": "569/180",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375701057306624002",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375701057306624001",
+                "blocks": [
+                  {
+                    "id": "375701057306624000",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "312636763401093121",
+          "filename": "Left Turn.png"
+        }
+      ],
+      "position": {
+        "x": 435,
+        "y": 430
+      }
+    },
+    {
+      "local_id": "Global Parameter Path 2",
+      "oid": "311232574645096448",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "375701195722850305",
+                "blocks": [
+                  {
+                    "id": "375701195722850304",
+                    "type": "header",
+                    "content": "Took the RIGHT Global path",
+                    "fontWeight": "bold",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "align": "center"
+                  }
+                ]
+              },
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721507655682",
+                    "type": "image",
+                    "src": "RightTurn.png",
+                    "imageOid": "312759703325114369",
+                    "layout": {
+                      "aspectRatio": "648/560",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "scalePercent": 50
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375701153406517249",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375701153406517250",
+                "blocks": [
+                  {
+                    "id": "375701153406517248",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "312759703325114369",
+          "filename": "RightTurn.png"
+        }
+      ],
+      "position": {
+        "x": 570,
+        "y": 430
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "311232622627934208",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 245,
+        "y": 725
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "311232662956167168",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 600,
+        "y": 535
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "311232732770357248",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 460,
+        "y": 830
+      }
+    },
+    {
+      "local_id": "Repeat Checks",
+      "oid": "311237157828186112",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "YES_NO",
+      "ui_parameter_specifications": [
+        {
+          "oid": "314869521678598190",
+          "type": "YesNoButtons",
+          "value": "Repeat",
+          "value2": "Finish"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Repeat",
+        "no_label": "Finish",
+        "yes_value": "true",
+        "no_value": "false"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721507655688",
+                    "type": "text",
+                    "content": "<p>Repeat Test?</p>",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375702759803977729",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375702759803977730",
+                "blocks": [
+                  {
+                    "id": "375702759803977728",
+                    "type": "button",
+                    "label": "",
+                    "job": "yes",
+                    "outputValue": "true",
+                    "emphasis": "secondary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e"
+                  },
+                  {
+                    "id": "375702766711996416",
+                    "type": "button",
+                    "label": "",
+                    "job": "no",
+                    "outputValue": "false",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#ef4444"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 430,
+        "y": 915
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "311237297758556160",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 250,
+        "y": 165
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "311247996924743680",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "END",
+      "position": {
+        "x": 490,
+        "y": 1015
+      }
+    },
+    {
+      "local_id": "SELECT Secondary Path",
+      "oid": "311248248427794432",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "SELECT 1",
+      "select1_config": {
+        "input_name": "PathPicked",
+        "input_value_type": "property",
+        "options": [
+          {
+            "id": "311248450815524864",
+            "label": "Step Path EQ Global",
+            "operator": "==",
+            "value": "GlobalPathPicked.Value",
+            "value_type": "property",
+            "is_default": false
+          },
+          {
+            "id": "311248917213741056",
+            "label": "Step Path NE Global",
+            "operator": "!=",
+            "value": "GlobalPathPicked.Value",
+            "value_type": "property",
+            "is_default": false
+          },
+          {
+            "id": "311579675010793472",
+            "label": "",
+            "operator": "==",
+            "value": "",
+            "value_type": "literal",
+            "is_default": true
+          }
+        ]
+      },
+      "position": {
+        "x": 600,
+        "y": 615
+      }
+    },
+    {
+      "local_id": "Step Path EQ Global Path",
+      "oid": "311248316379713536",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "375702128271818753",
+                "blocks": [
+                  {
+                    "id": "375702128271818752",
+                    "type": "header",
+                    "content": "Step Path EQ Global",
+                    "fontWeight": "bold",
+                    "size": "2xl",
+                    "align": "center"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721507655690",
+                    "type": "button",
+                    "label": "Keep Going",
+                    "outputValue": "continue",
+                    "color": "#22c55e",
+                    "deletable": false,
+                    "layout": {
+                      "span": {
+                        "base": 3
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 430,
+        "y": 740
+      }
+    },
+    {
+      "local_id": "Step Path NE Global",
+      "oid": "311248330350940160",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "375702313634889729",
+                "blocks": [
+                  {
+                    "id": "375702313634889728",
+                    "type": "text",
+                    "content": "Step Path NE Global",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "size": "2xl",
+                    "align": "center"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375702302352211969",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375702302352211970",
+                "blocks": [
+                  {
+                    "id": "375702302352211968",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 570,
+        "y": 735
+      }
+    },
+    {
+      "local_id": "Global Parameter Default",
+      "oid": "311579193861230592",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721507655696",
+                    "type": "text",
+                    "content": "<p>DEFAULT BRANCH</p>",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375701568772636673",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375701568772636674",
+                "blocks": [
+                  {
+                    "id": "375701568772636672",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 710,
+        "y": 430
+      }
+    },
+    {
+      "local_id": "Default Gloal/Step Path",
+      "oid": "311579500510990336",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "375702627960225793",
+                "blocks": [
+                  {
+                    "id": "375702627960225792",
+                    "type": "header",
+                    "content": "Step Path DEFAULT Global",
+                    "fontWeight": "bold",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "align": "center"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375702549614821377",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375702549614821378",
+                "blocks": [
+                  {
+                    "id": "375702549614821376",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 710,
+        "y": 735
+      }
+    },
+    {
+      "local_id": "Display Path Variables",
+      "oid": "311584367690403840",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T17:57:21.985Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "StepPath",
+          "oid": "311584442831339520",
+          "description": "",
+          "default_value": "PathPicked",
+          "value_type": "property"
+        },
+        {
+          "id": "GlobalPath",
+          "oid": "311584476519989248",
+          "description": "",
+          "default_value": "GlobalPathPicked",
+          "value_type": "property"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022721507655702",
+                    "type": "text",
+                    "content": "<p><strong>Step Path Picked is:</strong></p><p>{{StepPath}}</p><p></p><p><strong>Global Path Picked is:</strong></p><p>{{GlobalPath}}</p><p></p><p></p><p></p>",
+                    "fontWeight": "normal",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "lg",
+                      "tablet": "xl"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375699559134789633",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375699559134789634",
+                "blocks": [
+                  {
+                    "id": "375699559134789632",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 205,
+        "y": 420
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "311166603716743168",
+      "to_step_id": "311166632493862912",
+      "connection_id": "311166675581927424",
+      "source_handle_id": "311166675581927424"
+    },
+    {
+      "from_step_id": "311166526768041984",
+      "to_step_id": "311232498350706688",
+      "source_handle_id": "no"
+    },
+    {
+      "from_step_id": "311166640781807616",
+      "to_step_id": "311232622627934208"
+    },
+    {
+      "from_step_id": "311166632493862912",
+      "to_step_id": "311232622627934208"
+    },
+    {
+      "from_step_id": "311232561500147712",
+      "to_step_id": "311232662956167168"
+    },
+    {
+      "from_step_id": "311232574645096448",
+      "to_step_id": "311232662956167168"
+    },
+    {
+      "from_step_id": "311232622627934208",
+      "to_step_id": "311232732770357248"
+    },
+    {
+      "from_step_id": "311232498350706688",
+      "to_step_id": "311232561500147712",
+      "connection_id": "311236913958748160",
+      "source_handle_id": "311236913958748160"
+    },
+    {
+      "from_step_id": "311232498350706688",
+      "to_step_id": "311232574645096448",
+      "connection_id": "311237015548985344",
+      "source_handle_id": "311237015548985344"
+    },
+    {
+      "from_step_id": "311232732770357248",
+      "to_step_id": "311237157828186112"
+    },
+    {
+      "from_step_id": "311237297758556160",
+      "to_step_id": "311166526768041984"
+    },
+    {
+      "from_step_id": "311237157828186112",
+      "to_step_id": "311237297758556160",
+      "source_handle_id": "yes",
+      "waypoints": [
+        {
+          "x": -415,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "from_step_id": "311166493020672000",
+      "to_step_id": "311237297758556160"
+    },
+    {
+      "from_step_id": "311237157828186112",
+      "to_step_id": "311247996924743680",
+      "source_handle_id": "no"
+    },
+    {
+      "from_step_id": "311232662956167168",
+      "to_step_id": "311248248427794432"
+    },
+    {
+      "from_step_id": "311248248427794432",
+      "to_step_id": "311248316379713536",
+      "connection_id": "311248450815524864",
+      "source_handle_id": "311248450815524864"
+    },
+    {
+      "from_step_id": "311248248427794432",
+      "to_step_id": "311248330350940160",
+      "connection_id": "311248917213741056",
+      "source_handle_id": "311248917213741056"
+    },
+    {
+      "from_step_id": "311248316379713536",
+      "to_step_id": "311232732770357248"
+    },
+    {
+      "from_step_id": "311248330350940160",
+      "to_step_id": "311232732770357248"
+    },
+    {
+      "from_step_id": "311166603716743168",
+      "to_step_id": "311166640781807616",
+      "connection_id": "311578725080629248",
+      "source_handle_id": "311578725080629248"
+    },
+    {
+      "from_step_id": "311166603716743168",
+      "to_step_id": "311232622627934208",
+      "connection_id": "311578780554493952",
+      "source_handle_id": "311578780554493952"
+    },
+    {
+      "from_step_id": "311232498350706688",
+      "to_step_id": "311579193861230592",
+      "connection_id": "311579272525381632",
+      "source_handle_id": "311579272525381632"
+    },
+    {
+      "from_step_id": "311579193861230592",
+      "to_step_id": "311232662956167168"
+    },
+    {
+      "from_step_id": "311248248427794432",
+      "to_step_id": "311579500510990336",
+      "connection_id": "311579675010793472",
+      "source_handle_id": "311579675010793472"
+    },
+    {
+      "from_step_id": "311579500510990336",
+      "to_step_id": "311232732770357248"
+    },
+    {
+      "from_step_id": "311584367690403840",
+      "to_step_id": "311166603716743168"
+    },
+    {
+      "from_step_id": "311166526768041984",
+      "to_step_id": "311584367690403840",
+      "source_handle_id": "yes"
+    }
+  ],
+  "value_property_specifications": [
+    {
+      "name": "GlobalPathPicked",
+      "oid": "311231744411959296",
+      "entries": [
+        {
+          "name": "Value",
+          "value": ""
+        },
+        {
+          "name": "Description",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

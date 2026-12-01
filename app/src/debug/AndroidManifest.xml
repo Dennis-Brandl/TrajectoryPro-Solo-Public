@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <!-- Debug builds only: the FormKit preview, a developer page with no launcher icon (it confused operators).
+             Open it with: adb shell am start -n com.trajectorypro.solo/.FormPreviewActivity -->
+        <activity
+            android:name=".FormPreviewActivity"
+            android:exported="true"
+            android:label="Form Preview" />
+    </application>
+
+</manifest>

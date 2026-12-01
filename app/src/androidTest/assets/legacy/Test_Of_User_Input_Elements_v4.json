@@ -1,0 +1,1482 @@
+{
+  "schemaVersion": "4.0",
+  "local_id": "Test Of User Input Elements",
+  "oid": "d5adeca0-f71c-440e-b8a6-417d4f7b7b8d",
+  "version": "1.0.0",
+  "last_modified_date": "2026-05-06T15:10:42.257Z",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "309046625324519424",
+      "version": "1.0.0",
+      "last_modified_date": "2026-05-06T15:10:44.084Z",
+      "step_type": "START",
+      "position": {
+        "x": 180,
+        "y": -5
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "309046632484196352",
+      "version": "1.0.0",
+      "last_modified_date": "2026-05-06T15:10:44.084Z",
+      "step_type": "END",
+      "position": {
+        "x": 180,
+        "y": 315
+      }
+    },
+    {
+      "local_id": "PARALLEL",
+      "oid": "309046661370368000",
+      "version": "1.0.0",
+      "last_modified_date": "2026-05-06T15:10:44.084Z",
+      "step_type": "PARALLEL",
+      "position": {
+        "x": 165,
+        "y": 45
+      }
+    },
+    {
+      "local_id": "WAIT ALL",
+      "oid": "309046699714695168",
+      "version": "1.0.0",
+      "last_modified_date": "2026-05-06T15:10:44.084Z",
+      "step_type": "WAIT ALL",
+      "position": {
+        "x": 165,
+        "y": 220
+      }
+    },
+    {
+      "local_id": "Test of User Text Entry Types",
+      "oid": "309046740214894592",
+      "version": "1.0.0",
+      "last_modified_date": "2026-05-06T15:10:44.084Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "DropdownList",
+          "oid": "309048435154092032",
+          "description": "",
+          "default_value": "ValuesForDropdown",
+          "value_type": "property"
+        }
+      ],
+      "form_layout_config": [
+        {
+          "deviceType": "phone",
+          "canvasWidth": 360,
+          "canvasHeight": 850,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 118.4545481318965,
+              "y": 621.9920482332744,
+              "width": 120,
+              "height": 36.00795176672557
+            },
+            {
+              "type": "textInput",
+              "x": 34.00968406269699,
+              "y": 97.6324428936582,
+              "width": 304,
+              "height": 80,
+              "label": "Any Text",
+              "placeholder": "Enter any text here to continue",
+              "fieldName": "Text_751616",
+              "required": true,
+              "fontSize": 14
+            },
+            {
+              "type": "textInput",
+              "x": 34.543647315102234,
+              "y": 183.9998941880445,
+              "width": 312,
+              "height": 64,
+              "label": "Number Only",
+              "placeholder": "Enter a number only",
+              "fieldName": "Text_622336",
+              "inputMode": "number"
+            },
+            {
+              "type": "textInput",
+              "x": 34,
+              "y": 248.54237288135593,
+              "width": 300,
+              "height": 60,
+              "label": "Phone Number",
+              "placeholder": "Enter a phone number",
+              "fieldName": "Text_515968",
+              "inputMode": "phone"
+            },
+            {
+              "type": "textInput",
+              "x": 34,
+              "y": 311.99999999999994,
+              "width": 300,
+              "height": 60,
+              "label": "Password",
+              "placeholder": "Enter a hiddent password",
+              "fieldName": "Text_246656",
+              "inputMode": "password"
+            },
+            {
+              "type": "textInput",
+              "x": 33.98955220923004,
+              "y": 493.0736139674645,
+              "width": 304,
+              "height": 52,
+              "label": "Dropdown From Input",
+              "placeholder": "",
+              "fieldName": "Text_618560",
+              "inputMode": "dropdown",
+              "listItems": [],
+              "listSource": {
+                "mode": "input",
+                "value": "DropdownList"
+              },
+              "fontSize": 12
+            },
+            {
+              "type": "textInput",
+              "x": 33.99243406109615,
+              "y": 375.4559519646997,
+              "width": 312,
+              "height": 56,
+              "label": "Dropdown List",
+              "placeholder": "",
+              "fieldName": "Text_527872",
+              "inputMode": "dropdown",
+              "listItems": [
+                {
+                  "label": "Star",
+                  "value": "star"
+                },
+                {
+                  "label": "Heart",
+                  "value": "heart"
+                },
+                {
+                  "label": "Square",
+                  "value": "square"
+                }
+              ],
+              "listSource": {
+                "mode": "static"
+              },
+              "fontSize": 12
+            },
+            {
+              "type": "textInput",
+              "x": 34.006878158681204,
+              "y": 433.2943731762797,
+              "width": 304,
+              "height": 56,
+              "label": "Combo Box",
+              "placeholder": "",
+              "fieldName": "Text_159552",
+              "inputMode": "combobox",
+              "listItems": [
+                {
+                  "label": "One",
+                  "value": "one"
+                },
+                {
+                  "label": "Two",
+                  "value": "two"
+                },
+                {
+                  "label": "Three",
+                  "value": "three"
+                },
+                {
+                  "label": "Four",
+                  "value": "four"
+                }
+              ],
+              "listSource": {
+                "mode": "static"
+              },
+              "fontSize": 12
+            },
+            {
+              "type": "textInput",
+              "x": 34.544185835982105,
+              "y": 551.0545651804581,
+              "width": 304,
+              "height": 56,
+              "label": "Combo Box from Input",
+              "placeholder": "",
+              "fieldName": "Text_776064",
+              "inputMode": "combobox",
+              "listItems": [],
+              "listSource": {
+                "mode": "input",
+                "value": "DropdownList"
+              },
+              "fontSize": 12
+            },
+            {
+              "type": "text",
+              "x": 26.926935947820407,
+              "y": 50.00848578205334,
+              "width": 320,
+              "height": 56,
+              "content": {
+                "content": "<p><span data-param-chip=\"DropdownList\"></span></p>",
+                "plainText": "<DropdownList>"
+              }
+            }
+          ]
+        },
+        {
+          "deviceType": "tablet",
+          "canvasWidth": 1280,
+          "canvasHeight": 720,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 604.0256690490417,
+              "y": 614,
+              "width": 120,
+              "height": 32
+            },
+            {
+              "type": "textInput",
+              "x": 128,
+              "y": 89.9242284713991,
+              "width": 464,
+              "height": 96,
+              "label": "Any Text",
+              "placeholder": "Enter any text here to continue",
+              "fieldName": "Text_751616",
+              "required": true,
+              "fontSize": 18
+            },
+            {
+              "type": "textInput",
+              "x": 128,
+              "y": 188.8872554802823,
+              "width": 472,
+              "height": 72,
+              "label": "Number Only",
+              "placeholder": "Enter a number only",
+              "fieldName": "Text_622336",
+              "inputMode": "number",
+              "fontSize": 18
+            },
+            {
+              "type": "textInput",
+              "x": 138.31965927797572,
+              "y": 359.9065493897333,
+              "width": 480,
+              "height": 72,
+              "label": "Phone Number",
+              "placeholder": "Enter a phone number",
+              "fieldName": "Text_515968",
+              "inputMode": "phone",
+              "fontSize": 18
+            },
+            {
+              "type": "textInput",
+              "x": 128.34035270458455,
+              "y": 274.44063824116154,
+              "width": 456,
+              "height": 72,
+              "label": "Password",
+              "placeholder": "Enter a hiddent password",
+              "fieldName": "Text_246656",
+              "inputMode": "password",
+              "fontSize": 18
+            },
+            {
+              "type": "textInput",
+              "x": 694.0016095479444,
+              "y": 191.6340012918174,
+              "width": 471.85880077369416,
+              "height": 72,
+              "label": "Dropdown From Input",
+              "placeholder": "",
+              "fieldName": "Text_618560",
+              "inputMode": "dropdown",
+              "listItems": [],
+              "listSource": {
+                "mode": "input",
+                "value": "DropdownList"
+              },
+              "fontSize": 18
+            },
+            {
+              "type": "textInput",
+              "x": 694.7796610169495,
+              "y": 106.52796816162123,
+              "width": 480,
+              "height": 72,
+              "label": "Dropdown List",
+              "placeholder": "",
+              "fieldName": "Text_527872",
+              "inputMode": "dropdown",
+              "listItems": [
+                {
+                  "label": "Star",
+                  "value": "star"
+                },
+                {
+                  "label": "Heart",
+                  "value": "heart"
+                },
+                {
+                  "label": "Square",
+                  "value": "square"
+                }
+              ],
+              "listSource": {
+                "mode": "static"
+              },
+              "fontSize": 18
+            },
+            {
+              "type": "textInput",
+              "x": 693.9785916709826,
+              "y": 372.2070566368695,
+              "width": 488,
+              "height": 80,
+              "label": "Combo Box",
+              "placeholder": "",
+              "fieldName": "Text_159552",
+              "inputMode": "combobox",
+              "listItems": [
+                {
+                  "label": "One",
+                  "value": "one"
+                },
+                {
+                  "label": "Two",
+                  "value": "two"
+                },
+                {
+                  "label": "Three",
+                  "value": "three"
+                },
+                {
+                  "label": "Four",
+                  "value": "four"
+                }
+              ],
+              "listSource": {
+                "mode": "static"
+              },
+              "fontSize": 18
+            },
+            {
+              "type": "textInput",
+              "x": 692.8409204306598,
+              "y": 279.8913079180511,
+              "width": 456,
+              "height": 80.04061895551263,
+              "label": "Combo Box from Input",
+              "placeholder": "",
+              "fieldName": "Text_776064",
+              "inputMode": "combobox",
+              "listItems": [],
+              "listSource": {
+                "mode": "input",
+                "value": "DropdownList"
+              },
+              "fontSize": 18
+            },
+            {
+              "type": "text",
+              "x": 128,
+              "y": 483.39490080488747,
+              "width": 1152,
+              "height": 88.21906050988628,
+              "content": {
+                "content": "<p><span data-param-chip=\"DropdownList\"></span></p>",
+                "plainText": "<DropdownList>"
+              }
+            }
+          ]
+        },
+        {
+          "deviceType": "desktop",
+          "canvasWidth": 768,
+          "canvasHeight": 1024,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 324,
+              "y": 949,
+              "width": 120,
+              "height": 44
+            },
+            {
+              "type": "textInput",
+              "x": 100.87463528177554,
+              "y": 120.17299937711039,
+              "width": 591,
+              "height": 73,
+              "label": "Any Text",
+              "placeholder": "Enter any text here to continue",
+              "fieldName": "Text_751616",
+              "required": true
+            },
+            {
+              "type": "textInput",
+              "x": 104.57462026683343,
+              "y": 229.90314339336356,
+              "width": 592,
+              "height": 72,
+              "label": "Number Only",
+              "placeholder": "Enter a number only",
+              "fieldName": "Text_622336",
+              "inputMode": "number"
+            },
+            {
+              "type": "textInput",
+              "x": 102.93302298134601,
+              "y": 402.4557584499883,
+              "width": 591,
+              "height": 73,
+              "label": "Phone Number",
+              "placeholder": "Enter a phone number",
+              "fieldName": "Text_515968",
+              "inputMode": "phone"
+            },
+            {
+              "type": "textInput",
+              "x": 100.15739435465356,
+              "y": 319.0368816182012,
+              "width": 591,
+              "height": 73,
+              "label": "Password",
+              "placeholder": "Enter a hiddent password",
+              "fieldName": "Text_246656",
+              "inputMode": "password"
+            },
+            {
+              "type": "textInput",
+              "x": 109.48428023473099,
+              "y": 596.6658689309246,
+              "width": 591,
+              "height": 73,
+              "label": "Dropdown From Input",
+              "placeholder": "",
+              "fieldName": "Text_618560",
+              "inputMode": "dropdown",
+              "listItems": [],
+              "listSource": {
+                "mode": "input",
+                "value": "DropdownList"
+              }
+            },
+            {
+              "type": "textInput",
+              "x": 96.62390584532656,
+              "y": 500.13238042159765,
+              "width": 591,
+              "height": 73,
+              "label": "Dropdown List",
+              "placeholder": "",
+              "fieldName": "Text_527872",
+              "inputMode": "dropdown",
+              "listItems": [
+                {
+                  "label": "Star",
+                  "value": "star"
+                },
+                {
+                  "label": "Heart",
+                  "value": "heart"
+                },
+                {
+                  "label": "Square",
+                  "value": "square"
+                }
+              ],
+              "listSource": {
+                "mode": "static"
+              }
+            },
+            {
+              "type": "textInput",
+              "x": 115.87463528177553,
+              "y": 681.7207487788083,
+              "width": 591,
+              "height": 73,
+              "label": "Combo Box",
+              "placeholder": "",
+              "fieldName": "Text_159552",
+              "inputMode": "combobox",
+              "listItems": [
+                {
+                  "label": "One",
+                  "value": "one"
+                },
+                {
+                  "label": "Two",
+                  "value": "two"
+                },
+                {
+                  "label": "Three",
+                  "value": "three"
+                },
+                {
+                  "label": "Four",
+                  "value": "four"
+                }
+              ],
+              "listSource": {
+                "mode": "static"
+              }
+            },
+            {
+              "type": "textInput",
+              "x": 110.24214011736542,
+              "y": 779.2136183326228,
+              "width": 591,
+              "height": 73,
+              "label": "Combo Box from Input",
+              "placeholder": "",
+              "fieldName": "Text_776064",
+              "inputMode": "combobox",
+              "listItems": [],
+              "listSource": {
+                "mode": "input",
+                "value": "DropdownList"
+              }
+            },
+            {
+              "type": "text",
+              "x": 77.0038603270494,
+              "y": 51.01088728858158,
+              "width": 672,
+              "height": 64,
+              "content": {
+                "content": "<p><span data-param-chip=\"DropdownList\"></span></p>",
+                "plainText": "<DropdownList>"
+              }
+            }
+          ]
+        }
+      ],
+      "position": {
+        "x": -70,
+        "y": 140
+      }
+    },
+    {
+      "local_id": "Test of Radio Buttons",
+      "oid": "309046876500414464",
+      "version": "1.0.0",
+      "last_modified_date": "2026-05-06T15:10:44.084Z",
+      "step_type": "USER_INTERACTION",
+      "form_layout_config": [
+        {
+          "deviceType": "phone",
+          "canvasWidth": 360,
+          "canvasHeight": 850,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 126.46311117176596,
+              "y": 605.4587044952599,
+              "width": 120,
+              "height": 48,
+              "fontSize": 20,
+              "color": "#22c55e"
+            },
+            {
+              "type": "radio",
+              "x": 40,
+              "y": 80,
+              "width": 304,
+              "height": 176,
+              "label": "Color Select",
+              "fieldName": "Radio_052480",
+              "options": [
+                {
+                  "label": "Red",
+                  "value": "Red"
+                },
+                {
+                  "label": "Green",
+                  "value": "Green"
+                },
+                {
+                  "label": "Blue",
+                  "value": "Blue"
+                },
+                {
+                  "label": "White",
+                  "value": "White"
+                },
+                {
+                  "label": "Black",
+                  "value": "Black"
+                },
+                {
+                  "label": "Gray",
+                  "value": "Gray"
+                }
+              ]
+            },
+            {
+              "type": "radio",
+              "x": 40,
+              "y": 272,
+              "width": 304,
+              "height": 112,
+              "label": "Communication Preference",
+              "fieldName": "Radio_986880",
+              "options": [
+                {
+                  "label": "Phone",
+                  "value": "option_1"
+                },
+                {
+                  "label": "TV",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Radio",
+                  "value": "option_3"
+                }
+              ]
+            },
+            {
+              "type": "checkbox",
+              "x": 35.4338439340568,
+              "y": 396.9184292812843,
+              "width": 304,
+              "height": 112,
+              "label": "Checkbox Group",
+              "fieldName": "Checkbox_270720",
+              "options": [
+                {
+                  "label": "Meat",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Cheese",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Veggies",
+                  "value": "option_3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "deviceType": "tablet",
+          "canvasWidth": 1280,
+          "canvasHeight": 720,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 655.0593635620901,
+              "y": 578.008511776042,
+              "width": 120,
+              "height": 67.99148822395796,
+              "color": "#22c55e",
+              "fontSize": 18
+            },
+            {
+              "type": "radio",
+              "x": 160.82099511064757,
+              "y": 139.52916243061048,
+              "width": 312,
+              "height": 223.99542380888474,
+              "label": "Color Select",
+              "fieldName": "Radio_052480",
+              "options": [
+                {
+                  "label": "Red",
+                  "value": "Red"
+                },
+                {
+                  "label": "Green",
+                  "value": "Green"
+                },
+                {
+                  "label": "Blue",
+                  "value": "Blue"
+                },
+                {
+                  "label": "White",
+                  "value": "White"
+                },
+                {
+                  "label": "Black",
+                  "value": "Black"
+                },
+                {
+                  "label": "Gray",
+                  "value": "Gray"
+                }
+              ],
+              "fontSize": 18
+            },
+            {
+              "type": "radio",
+              "x": 498.010284429431,
+              "y": 150.08999254801375,
+              "width": 240,
+              "height": 112,
+              "label": "Communication Preference",
+              "fieldName": "Radio_986880",
+              "options": [
+                {
+                  "label": "Phone",
+                  "value": "option_1"
+                },
+                {
+                  "label": "TV",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Radio",
+                  "value": "option_3"
+                }
+              ],
+              "fontSize": 12
+            },
+            {
+              "type": "checkbox",
+              "x": 850.3375702077345,
+              "y": 141.63287094027774,
+              "width": 392,
+              "height": 208,
+              "label": "Checkbox Group",
+              "fieldName": "Checkbox_270720",
+              "options": [
+                {
+                  "label": "Meat",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Cheese",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Veggies",
+                  "value": "option_3"
+                }
+              ],
+              "fontSize": 24
+            }
+          ]
+        },
+        {
+          "deviceType": "desktop",
+          "canvasWidth": 768,
+          "canvasHeight": 1024,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 342.41392649903287,
+              "y": 949,
+              "width": 120,
+              "height": 44,
+              "color": "#299952",
+              "fontSize": 16
+            },
+            {
+              "type": "radio",
+              "x": 104.77184841306928,
+              "y": 79.33207783895148,
+              "width": 592,
+              "height": 224,
+              "label": "Color Select",
+              "fieldName": "Radio_052480",
+              "options": [
+                {
+                  "label": "Red",
+                  "value": "Red"
+                },
+                {
+                  "label": "Green",
+                  "value": "Green"
+                },
+                {
+                  "label": "Blue",
+                  "value": "Blue"
+                },
+                {
+                  "label": "White",
+                  "value": "White"
+                },
+                {
+                  "label": "Black",
+                  "value": "Black"
+                },
+                {
+                  "label": "Gray",
+                  "value": "Gray"
+                }
+              ],
+              "fontSize": 18
+            },
+            {
+              "type": "radio",
+              "x": 110.24059660373995,
+              "y": 369.263404954317,
+              "width": 592,
+              "height": 112,
+              "label": "Communication Preference",
+              "fieldName": "Radio_986880",
+              "options": [
+                {
+                  "label": "Phone",
+                  "value": "option_1"
+                },
+                {
+                  "label": "TV",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Radio",
+                  "value": "option_3"
+                }
+              ],
+              "fontSize": 14
+            },
+            {
+              "type": "checkbox",
+              "x": 105.5136009178139,
+              "y": 541.6787142779801,
+              "width": 592,
+              "height": 184,
+              "label": "Checkbox Group",
+              "fieldName": "Checkbox_270720",
+              "options": [
+                {
+                  "label": "Meat",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Cheese",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Veggies",
+                  "value": "option_3"
+                }
+              ],
+              "fontSize": 24
+            }
+          ]
+        }
+      ],
+      "position": {
+        "x": 70,
+        "y": 140
+      }
+    },
+    {
+      "local_id": "Test Of Checkboxes",
+      "oid": "309046932041388032",
+      "version": "1.0.0",
+      "last_modified_date": "2026-05-06T15:10:44.084Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "ListofValues",
+          "oid": "310427633143775232",
+          "description": "",
+          "default_value": "ValuesForDropdown",
+          "value_type": "property"
+        }
+      ],
+      "form_layout_config": [
+        {
+          "deviceType": "phone",
+          "canvasWidth": 360,
+          "canvasHeight": 850,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 126.46315986559702,
+              "y": 601.7744981352213,
+              "width": 120,
+              "height": 44
+            },
+            {
+              "type": "checkbox",
+              "x": 30.913176736012673,
+              "y": 62.91197351372892,
+              "width": 304,
+              "height": 104,
+              "label": "Checkbox Test 1",
+              "fieldName": "Checkbox_080000",
+              "options": [
+                {
+                  "label": "Option 1",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Option 2",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Option 3",
+                  "value": "option_3"
+                }
+              ]
+            },
+            {
+              "type": "checkbox",
+              "x": 30.913096951207528,
+              "y": 206.38733997456492,
+              "width": 304,
+              "height": 176,
+              "label": "Checkbox Test 2",
+              "fieldName": "Checkbox_602560",
+              "options": [
+                {
+                  "label": "Option 4",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Option 5",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Option 6",
+                  "value": "option_3"
+                },
+                {
+                  "label": "Option 7",
+                  "value": "option_7"
+                },
+                {
+                  "label": "Option 8",
+                  "value": "option_8"
+                }
+              ],
+              "listSource": {
+                "mode": "input",
+                "value": "ListofValues"
+              }
+            },
+            {
+              "type": "radio",
+              "x": 30.913176736012673,
+              "y": 422.918997998854,
+              "width": 304,
+              "height": 112,
+              "label": "Radio Group",
+              "fieldName": "Radio_382336",
+              "options": [
+                {
+                  "label": "Green",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Blue",
+                  "value": "option_2"
+                },
+                {
+                  "label": "White",
+                  "value": "option_3"
+                }
+              ],
+              "required": true
+            }
+          ]
+        },
+        {
+          "deviceType": "tablet",
+          "canvasWidth": 1280,
+          "canvasHeight": 720,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 561.0215846271363,
+              "y": 610,
+              "width": 120,
+              "height": 36
+            },
+            {
+              "type": "checkbox",
+              "x": 179.52226678193585,
+              "y": 108.5476193719941,
+              "width": 224,
+              "height": 184,
+              "label": "Checkbox Test 1",
+              "fieldName": "Checkbox_080000",
+              "options": [
+                {
+                  "label": "Option 1",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Option 2",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Option 3",
+                  "value": "option_3"
+                }
+              ],
+              "fontSize": 18
+            },
+            {
+              "type": "checkbox",
+              "x": 541.3158665088579,
+              "y": 110.48063753826384,
+              "width": 216,
+              "height": 240,
+              "label": "Checkbox Test 2",
+              "fieldName": "Checkbox_602560",
+              "options": [
+                {
+                  "label": "Option 4",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Option 5",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Option 6",
+                  "value": "option_3"
+                },
+                {
+                  "label": "Option 7",
+                  "value": "option_7"
+                },
+                {
+                  "label": "Option 8",
+                  "value": "option_8"
+                }
+              ],
+              "fontSize": 20,
+              "listSource": {
+                "mode": "input",
+                "value": "ListofValues"
+              }
+            },
+            {
+              "type": "radio",
+              "x": 915.7119049479842,
+              "y": 107.24167850162335,
+              "width": 320,
+              "height": 192.20309477756314,
+              "label": "Radio Group",
+              "fieldName": "Radio_382336",
+              "options": [
+                {
+                  "label": "Green",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Blue",
+                  "value": "option_2"
+                },
+                {
+                  "label": "White",
+                  "value": "option_3"
+                }
+              ],
+              "required": true,
+              "fontSize": 24
+            }
+          ]
+        },
+        {
+          "deviceType": "desktop",
+          "canvasWidth": 768,
+          "canvasHeight": 1024,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 324,
+              "y": 949,
+              "width": 120,
+              "height": 44
+            },
+            {
+              "type": "checkbox",
+              "x": 120.36750483558991,
+              "y": 108.55125725338489,
+              "width": 591,
+              "height": 182,
+              "label": "Checkbox Test 1",
+              "fieldName": "Checkbox_080000",
+              "options": [
+                {
+                  "label": "Option 1",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Option 2",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Option 3",
+                  "value": "option_3"
+                }
+              ],
+              "fontSize": 18
+            },
+            {
+              "type": "checkbox",
+              "x": 117.52052033968495,
+              "y": 296.8452723203583,
+              "width": 592,
+              "height": 224,
+              "label": "Checkbox Test 2",
+              "fieldName": "Checkbox_602560",
+              "options": [
+                {
+                  "label": "Option 4",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Option 5",
+                  "value": "option_2"
+                },
+                {
+                  "label": "Option 6",
+                  "value": "option_3"
+                },
+                {
+                  "label": "Option 7",
+                  "value": "option_7"
+                },
+                {
+                  "label": "Option 8",
+                  "value": "option_8"
+                }
+              ],
+              "fontSize": 20,
+              "listSource": {
+                "mode": "input",
+                "value": "ListofValues"
+              }
+            },
+            {
+              "type": "radio",
+              "x": 113.9361702127659,
+              "y": 574.5512572533848,
+              "width": 591,
+              "height": 182,
+              "label": "Radio Group",
+              "fieldName": "Radio_382336",
+              "options": [
+                {
+                  "label": "Green",
+                  "value": "option_1"
+                },
+                {
+                  "label": "Blue",
+                  "value": "option_2"
+                },
+                {
+                  "label": "White",
+                  "value": "option_3"
+                }
+              ],
+              "required": true,
+              "fontSize": 24
+            }
+          ]
+        }
+      ],
+      "position": {
+        "x": 200,
+        "y": 140
+      }
+    },
+    {
+      "local_id": "Test of Timers etc",
+      "oid": "309047120055259136",
+      "version": "1.0.0",
+      "last_modified_date": "2026-05-06T15:10:44.084Z",
+      "step_type": "USER_INTERACTION",
+      "form_layout_config": [
+        {
+          "deviceType": "phone",
+          "canvasWidth": 360,
+          "canvasHeight": 850,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 126.99704220157392,
+              "y": 601.7744981352212,
+              "width": 120,
+              "height": 44
+            },
+            {
+              "type": "timer",
+              "x": 40,
+              "y": 104,
+              "width": 300,
+              "height": 140,
+              "label": "Timer 1",
+              "fieldName": "Timer_548352",
+              "durationSeconds": 540,
+              "direction": "countdown",
+              "blockDone": false
+            },
+            {
+              "type": "timer",
+              "x": 40,
+              "y": 311.9999999999999,
+              "width": 300,
+              "height": 140,
+              "label": "Timer 2",
+              "fieldName": "Timer_344640",
+              "durationSeconds": 1,
+              "direction": "countup",
+              "blockDone": false
+            },
+            {
+              "type": "divider",
+              "x": 24,
+              "y": 280,
+              "width": 336,
+              "height": 16,
+              "thickness": 3,
+              "color": "#3b82f6"
+            },
+            {
+              "type": "video",
+              "x": 31.464638764810058,
+              "y": 467.8021001310921,
+              "width": 304,
+              "height": 112,
+              "src": ""
+            }
+          ]
+        },
+        {
+          "deviceType": "tablet",
+          "canvasWidth": 1280,
+          "canvasHeight": 720,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 591.9387241937146,
+              "y": 578,
+              "width": 120,
+              "height": 68
+            },
+            {
+              "type": "timer",
+              "x": 127.99754921229228,
+              "y": 88.00373870179693,
+              "width": 448,
+              "height": 200,
+              "label": "Timer 1",
+              "fieldName": "Timer_548352",
+              "durationSeconds": 300,
+              "direction": "countdown",
+              "blockDone": false
+            },
+            {
+              "type": "timer",
+              "x": 802.2481111691095,
+              "y": 90.388618658759,
+              "width": 432,
+              "height": 192.44874274661515,
+              "label": "Timer 2",
+              "fieldName": "Timer_344640",
+              "durationSeconds": 300,
+              "direction": "countup",
+              "blockDone": false
+            },
+            {
+              "type": "divider",
+              "x": 129.90854802452375,
+              "y": 301.6612507488925,
+              "width": 1096,
+              "height": 56,
+              "color": "#ef4444",
+              "thickness": 6
+            },
+            {
+              "type": "video",
+              "x": 365.01379220566463,
+              "y": 350.481366213347,
+              "width": 592,
+              "height": 216,
+              "src": ""
+            }
+          ]
+        },
+        {
+          "deviceType": "desktop",
+          "canvasWidth": 768,
+          "canvasHeight": 1024,
+          "elements": [
+            {
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "deletable": false,
+              "x": 324,
+              "y": 949,
+              "width": 120,
+              "height": 44
+            },
+            {
+              "type": "timer",
+              "x": 105.22437137330753,
+              "y": 79.55125725338493,
+              "width": 591,
+              "height": 170,
+              "label": "Timer 1",
+              "fieldName": "Timer_548352",
+              "durationSeconds": 300,
+              "direction": "countdown",
+              "blockDone": false
+            },
+            {
+              "type": "timer",
+              "x": 105.22437137330756,
+              "y": 399.55125725338485,
+              "width": 591,
+              "height": 170,
+              "label": "Timer 2",
+              "fieldName": "Timer_344640",
+              "durationSeconds": 300,
+              "direction": "countup",
+              "blockDone": false
+            },
+            {
+              "type": "divider",
+              "x": 129.9105725549271,
+              "y": 311.958347425691,
+              "width": 544,
+              "height": 52,
+              "color": "#ef4444",
+              "thickness": 10
+            },
+            {
+              "type": "video",
+              "x": 108.0618955512572,
+              "y": 613.1431334622823,
+              "width": 591,
+              "height": 243,
+              "src": ""
+            }
+          ]
+        }
+      ],
+      "position": {
+        "x": 335,
+        "y": 140
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "309046625324519424",
+      "to_step_id": "309046661370368000"
+    },
+    {
+      "from_step_id": "309046699714695168",
+      "to_step_id": "309046632484196352"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "309046740214894592"
+    },
+    {
+      "from_step_id": "309046740214894592",
+      "to_step_id": "309046699714695168"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "309046876500414464"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "309046932041388032"
+    },
+    {
+      "from_step_id": "309046932041388032",
+      "to_step_id": "309046699714695168"
+    },
+    {
+      "from_step_id": "309046876500414464",
+      "to_step_id": "309046699714695168"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "309047120055259136"
+    },
+    {
+      "from_step_id": "309047120055259136",
+      "to_step_id": "309046699714695168"
+    }
+  ],
+  "value_property_specifications": [
+    {
+      "name": "ValuesForDropdown",
+      "oid": "309048168274722816",
+      "entries": [
+        {
+          "name": "Red",
+          "value": "Red"
+        },
+        {
+          "name": "Description",
+          "value": "White"
+        },
+        {
+          "name": "Green",
+          "value": "Green"
+        },
+        {
+          "name": "Blue",
+          "value": "Blue"
+        }
+      ]
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

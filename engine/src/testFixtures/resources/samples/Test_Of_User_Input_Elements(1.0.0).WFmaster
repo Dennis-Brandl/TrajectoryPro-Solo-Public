@@ -1,0 +1,1276 @@
+{
+  "schemaVersion": "5.0",
+  "local_id": "Test Of User Input Elements",
+  "oid": "a32533b6-977c-46ac-b80a-d4ecabc5dff7",
+  "description": "This is a test of the different types of user inputs in text input, radio buttons, check boxes, and timers. ",
+  "version": "1.0.0",
+  "last_modified_date": "2026-11-02T16:16:17.598Z",
+  "state": "InTest",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "309046625324519424",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "START",
+      "position": {
+        "x": 530,
+        "y": 155
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "309046632484196352",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "END",
+      "position": {
+        "x": 525,
+        "y": 700
+      }
+    },
+    {
+      "local_id": "PARALLEL",
+      "oid": "309046661370368000",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "PARALLEL",
+      "position": {
+        "x": 515,
+        "y": 205
+      }
+    },
+    {
+      "local_id": "WAIT ALL",
+      "oid": "309046699714695168",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "WAIT ALL",
+      "position": {
+        "x": 510,
+        "y": 540
+      }
+    },
+    {
+      "local_id": "Test of User Text Entry Types",
+      "oid": "309046740214894592",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "DropdownList",
+          "oid": "309048435154092032",
+          "description": "",
+          "default_value": "ValuesForDropdown",
+          "value_type": "property"
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "Results1",
+          "oid": "369204176254664704",
+          "description": "",
+          "target": "Results1"
+        },
+        {
+          "id": "Results2",
+          "oid": "369204243371917312",
+          "description": "",
+          "target": "Results2"
+        },
+        {
+          "id": "Results3",
+          "oid": "369204269443710976",
+          "description": "",
+          "target": "Results3"
+        },
+        {
+          "id": "Results4",
+          "oid": "369204305661526016",
+          "description": "",
+          "target": "Results4"
+        },
+        {
+          "id": "Results5",
+          "oid": "369204506543521792",
+          "description": "",
+          "target": "Results5"
+        },
+        {
+          "id": "Results6",
+          "oid": "369204579499245568",
+          "description": "",
+          "target": "Results6"
+        },
+        {
+          "id": "Results7",
+          "oid": "369204619726815232",
+          "description": "",
+          "target": "Results7"
+        },
+        {
+          "id": "Results8",
+          "oid": "369204670977015808",
+          "description": "",
+          "target": "Results8"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022451495141378",
+                    "type": "textInput",
+                    "fieldName": "Text_751616",
+                    "label": "Any Text",
+                    "placeholder": "Enter any text here to continue",
+                    "required": true,
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "outputParameter": "Results1",
+                    "sizeAt": {
+                      "phone": "sm",
+                      "tablet": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "369204841299312640",
+                "blocks": [
+                  {
+                    "id": "339022451495141388",
+                    "type": "textInput",
+                    "fieldName": "Text_527872",
+                    "label": "Dropdown List",
+                    "placeholder": "",
+                    "inputMode": "dropdown",
+                    "listItems": [
+                      {
+                        "label": "Star",
+                        "value": "star"
+                      },
+                      {
+                        "label": "Heart",
+                        "value": "heart"
+                      },
+                      {
+                        "label": "Square",
+                        "value": "square"
+                      }
+                    ],
+                    "listSource": {
+                      "mode": "static"
+                    },
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "outputParameter": "Results5",
+                    "sizeAt": {
+                      "phone": "sm",
+                      "tablet": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339022451495141380",
+                    "type": "textInput",
+                    "fieldName": "Text_622336",
+                    "label": "Number Only",
+                    "placeholder": "Enter a number only",
+                    "inputMode": "number",
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "outputParameter": "Results2",
+                    "sizeAt": {
+                      "phone": "sm",
+                      "tablet": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "369204854637199360",
+                "blocks": [
+                  {
+                    "id": "339022451495141386",
+                    "type": "textInput",
+                    "fieldName": "Text_618560",
+                    "label": "Dropdown From Input",
+                    "placeholder": "",
+                    "inputMode": "dropdown",
+                    "listItems": [],
+                    "listSource": {
+                      "mode": "input",
+                      "value": "DropdownList"
+                    },
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "outputParameter": "Results6",
+                    "sizeAt": {
+                      "phone": "sm",
+                      "tablet": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339022451495141384",
+                    "type": "textInput",
+                    "fieldName": "Text_246656",
+                    "label": "Password",
+                    "placeholder": "Enter a hiddent password",
+                    "inputMode": "password",
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "outputParameter": "Results3",
+                    "sizeAt": {
+                      "phone": "sm",
+                      "tablet": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "369204866226061312",
+                "blocks": [
+                  {
+                    "id": "339022451495141392",
+                    "type": "textInput",
+                    "fieldName": "Text_776064",
+                    "label": "Combo Box from Input",
+                    "placeholder": "",
+                    "inputMode": "combobox",
+                    "listItems": [],
+                    "listSource": {
+                      "mode": "input",
+                      "value": "DropdownList"
+                    },
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "outputParameter": "Results7",
+                    "sizeAt": {
+                      "phone": "sm",
+                      "tablet": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-3",
+                "blocks": [
+                  {
+                    "id": "339022451495141382",
+                    "type": "textInput",
+                    "fieldName": "Text_515968",
+                    "label": "Phone Number",
+                    "placeholder": "Enter a phone number",
+                    "inputMode": "phone",
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "outputParameter": "Results4",
+                    "sizeAt": {
+                      "phone": "sm",
+                      "tablet": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "369204876246253568",
+                "blocks": [
+                  {
+                    "id": "339022451495141390",
+                    "type": "textInput",
+                    "fieldName": "Text_159552",
+                    "label": "Combo Box",
+                    "placeholder": "",
+                    "inputMode": "combobox",
+                    "listItems": [
+                      {
+                        "label": "One",
+                        "value": "one"
+                      },
+                      {
+                        "label": "Two",
+                        "value": "two"
+                      },
+                      {
+                        "label": "Three",
+                        "value": "three"
+                      },
+                      {
+                        "label": "Four",
+                        "value": "four"
+                      }
+                    ],
+                    "listSource": {
+                      "mode": "static"
+                    },
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "outputParameter": "Results8",
+                    "sizeAt": {
+                      "phone": "sm",
+                      "tablet": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-4",
+                "blocks": [
+                  {
+                    "id": "339022451495141394",
+                    "type": "text",
+                    "content": "<p><span data-param-chip=\"DropdownList\"></span></p>",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375676229635801090",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375676229635801089",
+                "blocks": [
+                  {
+                    "id": "375676229635801088",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 290,
+        "y": 300
+      }
+    },
+    {
+      "local_id": "Test of Radio Buttons",
+      "oid": "309046876500414464",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "USER_INTERACTION",
+      "output_parameter_specifications": [
+        {
+          "id": "Results1",
+          "oid": "369205167943319552",
+          "description": "",
+          "target": "Results1"
+        },
+        {
+          "id": "Results2",
+          "oid": "369205202697322496",
+          "description": "",
+          "target": "Results2"
+        },
+        {
+          "id": "Results3",
+          "oid": "369205239921770496",
+          "description": "",
+          "target": "Results3"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022451499335682",
+                    "type": "radio",
+                    "fieldName": "Radio_052480",
+                    "options": [
+                      {
+                        "label": "Red",
+                        "value": "Red"
+                      },
+                      {
+                        "label": "Green",
+                        "value": "Green"
+                      },
+                      {
+                        "label": "Blue",
+                        "value": "Blue"
+                      },
+                      {
+                        "label": "White",
+                        "value": "White"
+                      },
+                      {
+                        "label": "Black",
+                        "value": "Black"
+                      },
+                      {
+                        "label": "Gray",
+                        "value": "Gray"
+                      }
+                    ],
+                    "label": "Color Select",
+                    "size": "sm",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "outputParameter": "Results1"
+                  },
+                  {
+                    "id": "339022451499335684",
+                    "type": "radio",
+                    "fieldName": "Radio_986880",
+                    "options": [
+                      {
+                        "label": "Phone",
+                        "value": "option_1"
+                      },
+                      {
+                        "label": "TV",
+                        "value": "option_2"
+                      },
+                      {
+                        "label": "Radio",
+                        "value": "option_3"
+                      }
+                    ],
+                    "label": "Communication Preference",
+                    "size": "md",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "outputParameter": "Results2"
+                  },
+                  {
+                    "id": "339022451499335686",
+                    "type": "checkbox",
+                    "fieldName": "Checkbox_270720",
+                    "options": [
+                      {
+                        "label": "Meat",
+                        "value": "option_1"
+                      },
+                      {
+                        "label": "Cheese",
+                        "value": "option_2"
+                      },
+                      {
+                        "label": "Veggies",
+                        "value": "option_3"
+                      }
+                    ],
+                    "label": "Checkbox Group",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "outputParameter": "Results3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339022451499335680",
+                    "type": "button",
+                    "label": "Keep Going",
+                    "outputValue": "continue",
+                    "color": "#a855f7",
+                    "deletable": false,
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 420,
+        "y": 300
+      }
+    },
+    {
+      "local_id": "Test Of Checkboxes",
+      "oid": "309046932041388032",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "ListofValues",
+          "oid": "310427633143775232",
+          "description": "",
+          "default_value": "ValuesForDropdown",
+          "value_type": "property"
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "Results1",
+          "oid": "369205373422272512",
+          "description": "",
+          "target": "Results1"
+        },
+        {
+          "id": "Results2",
+          "oid": "369205407702319104",
+          "description": "",
+          "target": "Results2"
+        },
+        {
+          "id": "Results3",
+          "oid": "369205450014457856",
+          "description": "",
+          "target": "Results3"
+        }
+      ],
+      "ui_parameter_specifications": [
+        {
+          "oid": "368497382528122880",
+          "type": "Button",
+          "value": "This Check Complete"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022451499335690",
+                    "type": "checkbox",
+                    "fieldName": "Checkbox_080000",
+                    "options": [
+                      {
+                        "label": "Option 1",
+                        "value": "option_1"
+                      },
+                      {
+                        "label": "Option 2",
+                        "value": "option_2"
+                      },
+                      {
+                        "label": "Option 3",
+                        "value": "option_3"
+                      }
+                    ],
+                    "label": "Checkbox Test 1",
+                    "size": "sm",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "listSource": {
+                      "mode": "input",
+                      "value": ""
+                    },
+                    "outputParameter": "Results1"
+                  },
+                  {
+                    "id": "339022451499335692",
+                    "type": "checkbox",
+                    "fieldName": "Checkbox_602560",
+                    "options": [
+                      {
+                        "label": "Option 4",
+                        "value": "option_1"
+                      },
+                      {
+                        "label": "Option 5",
+                        "value": "option_2"
+                      },
+                      {
+                        "label": "Option 6",
+                        "value": "option_3"
+                      },
+                      {
+                        "label": "Option 7",
+                        "value": "option_7"
+                      },
+                      {
+                        "label": "Option 8",
+                        "value": "option_8"
+                      }
+                    ],
+                    "label": "Checkbox Test 2",
+                    "listSource": {
+                      "mode": "input",
+                      "value": "ListofValues"
+                    },
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "outputParameter": "Results2",
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  },
+                  {
+                    "id": "339022451499335694",
+                    "type": "radio",
+                    "fieldName": "Radio_382336",
+                    "options": [
+                      {
+                        "label": "Green",
+                        "value": "option_1"
+                      },
+                      {
+                        "label": "Blue",
+                        "value": "option_2"
+                      },
+                      {
+                        "label": "White",
+                        "value": "option_3"
+                      }
+                    ],
+                    "label": "Radio Group",
+                    "required": true,
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "outputParameter": "Results3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339022451499335688",
+                    "type": "button",
+                    "label": "This Check Complete",
+                    "outputValue": "continue",
+                    "color": "#22c55e",
+                    "deletable": false,
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 550,
+        "y": 300
+      }
+    },
+    {
+      "local_id": "Test of Timers etc",
+      "oid": "309047120055259136",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339022451499335698",
+                    "type": "timer",
+                    "label": "Timer 1",
+                    "fieldName": "Timer_548352",
+                    "durationSeconds": 300,
+                    "direction": "countdown",
+                    "blockDone": false,
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  },
+                  {
+                    "id": "339022451499335700",
+                    "type": "timer",
+                    "label": "Timer 2",
+                    "fieldName": "Timer_344640",
+                    "durationSeconds": 300,
+                    "direction": "countup",
+                    "blockDone": false,
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "size": "xl",
+                    "defaultSource": {
+                      "mode": "static",
+                      "value": "Count Up"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339022451499335702",
+                    "type": "divider",
+                    "weight": "thick",
+                    "color": "#ef4444",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339022451499335704",
+                    "type": "video",
+                    "src": "https://www.youtube.com/watch?v=72ugdkB7oQ4",
+                    "layout": {
+                      "aspectRatio": "474/230",
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 680,
+        "y": 300
+      }
+    },
+    {
+      "local_id": "Delay 30 Seconds",
+      "oid": "368771038969876480",
+      "description": "Test of Timer Gate",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.091Z",
+      "step_type": "GATE",
+      "gate_config": {
+        "cycle_seconds": 5,
+        "language": "javascript",
+        "source": "// Opens on the first check that lands in the last 10 seconds of a minute.\n// With a 10-second cycle, that happens within about 60 seconds of activation.\nreturn new Date().getSeconds() >= 50;",
+        "mode": "condition_or_timer",
+        "delay_seconds": 30
+      },
+      "position": {
+        "x": 510,
+        "y": 615
+      }
+    },
+    {
+      "local_id": "Script continues on time limit",
+      "oid": "369144806091280384",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.092Z",
+      "step_type": "SCRIPT",
+      "output_parameter_specifications": [
+        {
+          "id": "runs",
+          "oid": "369145422540701696",
+          "description": "",
+          "target": "Result.Runs"
+        }
+      ],
+      "script_config": {
+        "language": "javascript",
+        "source": "state.n = (state.n || 0) + 1;\noutput.runs = state.n;\nreturn false;",
+        "repeat": {
+          "cycle_seconds": 5,
+          "time_limit_seconds": 30,
+          "on_time_limit": "complete"
+        }
+      },
+      "position": {
+        "x": 810,
+        "y": 300
+      }
+    },
+    {
+      "local_id": "Script Rejected Promise",
+      "oid": "369201390037258240",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.092Z",
+      "step_type": "SCRIPT",
+      "output_parameter_specifications": [
+        {
+          "id": "runs",
+          "oid": "369201648318283776",
+          "description": "",
+          "target": "Result.RunReject"
+        }
+      ],
+      "script_config": {
+        "language": "javascript",
+        "source": "Promise.reject(1);\n(async () => { throw new Error(\"x\"); })();\noutput.runs = \"survived\";"
+      },
+      "position": {
+        "x": 945,
+        "y": 300
+      }
+    },
+    {
+      "local_id": "Display User Text Entry Results",
+      "oid": "373285360395898880",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.092Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "P1",
+          "oid": "373285487030304768",
+          "description": "",
+          "default_value": "Results1",
+          "value_type": "property"
+        },
+        {
+          "id": "P2",
+          "oid": "373285553828790272",
+          "description": "",
+          "default_value": "Results2",
+          "value_type": "property"
+        },
+        {
+          "id": "P3",
+          "oid": "373285586296897536",
+          "description": "",
+          "default_value": "Results3",
+          "value_type": "property"
+        },
+        {
+          "id": "P4",
+          "oid": "373285669268619264",
+          "description": "",
+          "default_value": "Results4",
+          "value_type": "property"
+        },
+        {
+          "id": "P5",
+          "oid": "373285699941564416",
+          "description": "",
+          "default_value": "Results5",
+          "value_type": "property"
+        },
+        {
+          "id": "P6",
+          "oid": "373285735337295872",
+          "description": "",
+          "default_value": "Results6",
+          "value_type": "property"
+        },
+        {
+          "id": "P7",
+          "oid": "373285771223760896",
+          "description": "",
+          "default_value": "Results7",
+          "value_type": "property"
+        },
+        {
+          "id": "P8",
+          "oid": "373285819315650560",
+          "description": "",
+          "default_value": "Results8",
+          "value_type": "property"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "373285948890284032",
+            "role": "content",
+            "rows": [
+              {
+                "id": "373285969333321729",
+                "blocks": [
+                  {
+                    "id": "373285969333321728",
+                    "type": "header",
+                    "content": "<span style=\"color: rgb(6, 50, 121);\">User EnteredText</span>",
+                    "fontWeight": "bold",
+                    "size": "3xl",
+                    "align": "center",
+                    "sizeAt": {
+                      "phone": "xl"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "373286140821635073",
+                "blocks": [
+                  {
+                    "id": "373286140821635072",
+                    "type": "text",
+                    "content": "<p>P1:  {{P1}}</p><p>P2:  {{P2}}</p><p>P3:  {{P3}}</p><p>P4:  {{P4}}</p><p>P5:  {{P5}} </p><p>P6:  {{P6}}</p><p>P7:  {{P7}}</p><p>P8:  {{P8}}</p>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375676684151554049",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375676684151554050",
+                "blocks": [
+                  {
+                    "id": "375676684151554048",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 290,
+        "y": 380
+      }
+    },
+    {
+      "local_id": "Display Test of Radio Button Results",
+      "oid": "373287565148573696",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:16:20.092Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "P1",
+          "oid": "373287819050745856",
+          "description": "",
+          "default_value": "Results1",
+          "value_type": "property"
+        },
+        {
+          "id": "P2",
+          "oid": "373287862864445440",
+          "description": "",
+          "default_value": "Results2",
+          "value_type": "property"
+        },
+        {
+          "id": "P3",
+          "oid": "373287895361912832",
+          "description": "",
+          "default_value": "Results3",
+          "value_type": "property"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "373287568927621120",
+            "role": "content",
+            "rows": [
+              {
+                "id": "373287578234781696",
+                "blocks": [
+                  {
+                    "id": "373287578230587392",
+                    "type": "header",
+                    "content": "<span style=\"color: rgb(7, 77, 33);\">Display Text Of Radio Buttons and one Checkbox</span>",
+                    "fontWeight": "bold",
+                    "size": "2xl",
+                    "align": "center",
+                    "sizeAt": {
+                      "phone": "lg"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "373287754710122497",
+                "blocks": [
+                  {
+                    "id": "373287754710122496",
+                    "type": "text",
+                    "content": "<p>P1: {{P1}}</p><p>P2: {{P2}}</p><p>P3: {{P3}}</p>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375679071423561729",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375679071423561730",
+                "blocks": [
+                  {
+                    "id": "375679071423561728",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "secondary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "color": "#f59e0b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 420,
+        "y": 380
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "309046625324519424",
+      "to_step_id": "309046661370368000"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "309046740214894592"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "309046876500414464"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "309046932041388032"
+    },
+    {
+      "from_step_id": "309046932041388032",
+      "to_step_id": "309046699714695168"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "309047120055259136"
+    },
+    {
+      "from_step_id": "309047120055259136",
+      "to_step_id": "309046699714695168"
+    },
+    {
+      "from_step_id": "309046699714695168",
+      "to_step_id": "368771038969876480"
+    },
+    {
+      "from_step_id": "368771038969876480",
+      "to_step_id": "309046632484196352"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "369144806091280384"
+    },
+    {
+      "from_step_id": "369144806091280384",
+      "to_step_id": "309046699714695168"
+    },
+    {
+      "from_step_id": "309046661370368000",
+      "to_step_id": "369201390037258240"
+    },
+    {
+      "from_step_id": "369201390037258240",
+      "to_step_id": "309046699714695168"
+    },
+    {
+      "from_step_id": "309046740214894592",
+      "to_step_id": "373285360395898880"
+    },
+    {
+      "from_step_id": "373285360395898880",
+      "to_step_id": "309046699714695168"
+    },
+    {
+      "from_step_id": "309046876500414464",
+      "to_step_id": "373287565148573696"
+    },
+    {
+      "from_step_id": "373287565148573696",
+      "to_step_id": "309046699714695168"
+    }
+  ],
+  "value_property_specifications": [
+    {
+      "name": "ValuesForDropdown",
+      "oid": "309048168274722816",
+      "entries": [
+        {
+          "name": "Redder",
+          "value": "Redder"
+        },
+        {
+          "name": "Description",
+          "value": "White"
+        },
+        {
+          "name": "Greener",
+          "value": "Greener"
+        },
+        {
+          "name": "Blueer",
+          "value": "Blueer"
+        }
+      ]
+    },
+    {
+      "name": "Result",
+      "oid": "369145306849214464",
+      "entries": [
+        {
+          "name": "Runs",
+          "value": "0"
+        },
+        {
+          "name": "Description",
+          "value": ""
+        },
+        {
+          "name": "RunReject",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "5.0",
+  "local_id": "Test of E-Signatures",
+  "oid": "2bb24689-77fa-480f-b22b-5a8f0f54b01b",
+  "version": "1.0.0",
+  "last_modified_date": "2026-11-02T19:12:34.344Z",
+  "state": "Draft",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "339028454999609344",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "START",
+      "position": {
+        "x": 175,
+        "y": 5
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "339028466856906752",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "END",
+      "position": {
+        "x": 155,
+        "y": 710
+      }
+    },
+    {
+      "local_id": "Anyone Can Sign",
+      "oid": "339028475132268544",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "USER_INTERACTION",
+      "output_parameter_specifications": [
+        {
+          "id": "Radio Group Color",
+          "oid": "345288775313653760",
+          "description": "",
+          "target": "Radio Group Color"
+        },
+        {
+          "id": "Checkbox Color",
+          "oid": "345288880125116416",
+          "description": "",
+          "target": "Checkbox Color"
+        },
+        {
+          "id": "Text Area Types",
+          "oid": "345288973192527872",
+          "description": "",
+          "target": "Text Area Types"
+        },
+        {
+          "id": "Second Text Area Typed",
+          "oid": "345289053626695680",
+          "description": "",
+          "target": "Second Text Area Typed"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "339028532669710336",
+            "role": "content",
+            "rows": [
+              {
+                "id": "339028552068366337",
+                "blocks": [
+                  {
+                    "id": "339028552068366336",
+                    "type": "text",
+                    "content": "<strong>ANY ONE IN THE WORK CENTER CAN SIGN THIS STEP</strong>",
+                    "layout": {
+                      "minHeight": "lg",
+                      "span": {
+                        "base": 12
+                      },
+                      "order": {
+                        "base": 1
+                      }
+                    },
+                    "fontWeight": "normal",
+                    "align": "center",
+                    "color": "#3b82f6",
+                    "size": "2xl",
+                    "sizeAt": {
+                      "phone": "lg"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "339032277851832321",
+                "blocks": [
+                  {
+                    "id": "339032277851832320",
+                    "type": "textarea",
+                    "fieldName": "Text_832320",
+                    "label": "Some Label ",
+                    "placeholder": "Type sometning very interesting here",
+                    "rows": 4,
+                    "defaultSource": {
+                      "mode": "static",
+                      "value": "This is the plachoilder text for eomthing"
+                    },
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "outputParameter": "Text Area Types"
+                  },
+                  {
+                    "id": "339032133278367744",
+                    "type": "textarea",
+                    "fieldName": "Text_367744",
+                    "label": "Label",
+                    "placeholder": "Enter text…",
+                    "rows": 4,
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "outputParameter": "Second Text Area Typed"
+                  }
+                ]
+              },
+              {
+                "id": "339085176220942336",
+                "blocks": [
+                  {
+                    "id": "339034021394644992",
+                    "type": "divider",
+                    "weight": "hairline",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "339028710038437889",
+                "blocks": [
+                  {
+                    "id": "339028710038437888",
+                    "type": "radio",
+                    "fieldName": "Radio_437888",
+                    "label": "Radio Group",
+                    "options": [
+                      {
+                        "label": "Yellow",
+                        "value": "option_1"
+                      },
+                      {
+                        "label": "Red",
+                        "value": "option_2"
+                      },
+                      {
+                        "label": "Green",
+                        "value": "option_3"
+                      }
+                    ],
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "outputParameter": "Radio Group Color"
+                  },
+                  {
+                    "id": "339028997927075840",
+                    "type": "checkbox",
+                    "fieldName": "Checkbox_075840",
+                    "label": "Checkbox Group",
+                    "options": [
+                      {
+                        "label": "Greenery",
+                        "value": "option_1"
+                      },
+                      {
+                        "label": "Redder",
+                        "value": "option_2"
+                      },
+                      {
+                        "label": "Bluer",
+                        "value": "option_3"
+                      }
+                    ],
+                    "layout": {
+                      "visible": {
+                        "base": true
+                      },
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "outputParameter": "Checkbox Color"
+                  }
+                ]
+              },
+              {
+                "id": "355683780087775233",
+                "blocks": [
+                  {
+                    "id": "355683780087775232",
+                    "type": "esignature",
+                    "fieldName": "Signature_775232",
+                    "label": "E-signature",
+                    "meaning": "",
+                    "requireDifferentUser": false,
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375723199641419777",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375723199641419778",
+                "blocks": [
+                  {
+                    "id": "375723199641419776",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12,
+                        "phone": 12,
+                        "tablet": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 130,
+        "y": 65
+      }
+    },
+    {
+      "local_id": "Yes/No",
+      "oid": "339037987096514560",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "YES_NO",
+      "ui_parameter_specifications": [
+        {
+          "oid": "339137772604358656",
+          "type": "YesNoButtons",
+          "value": "Sign and Save",
+          "value2": "Cancel Signing"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Sign and Save",
+        "no_label": "Cancel Signing",
+        "yes_value": "true",
+        "no_value": "false"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "339038152012333056",
+            "role": "content",
+            "rows": [
+              {
+                "id": "339039707713241089",
+                "blocks": [
+                  {
+                    "id": "339039707713241088",
+                    "type": "text",
+                    "content": "<strong>This is a test of the YES/NO block with </strong><span style=\"color: rgb(16, 15, 127);\"><strong>Secondary Approval Rights</strong></span>",
+                    "align": "center",
+                    "size": "2xl",
+                    "sizeAt": {
+                      "phone": "lg"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "339039805037871106",
+                "blocks": [
+                  {
+                    "id": "339039805037871104",
+                    "type": "image",
+                    "src": "Failure.png",
+                    "imageOid": "339039805037871105",
+                    "layout": {
+                      "aspectRatio": "16/9",
+                      "align": "center"
+                    },
+                    "scalePercent": 30
+                  }
+                ]
+              },
+              {
+                "id": "355789371900690433",
+                "blocks": [
+                  {
+                    "id": "355789371900690432",
+                    "type": "esignature",
+                    "fieldName": "Signature_690432",
+                    "label": "E-signature",
+                    "meaning": "",
+                    "requireDifferentUser": true,
+                    "roleName": "Time Sheet Approver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375723531670913025",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375723531670913026",
+                "blocks": [
+                  {
+                    "id": "375723531670913024",
+                    "type": "button",
+                    "label": "",
+                    "job": "yes",
+                    "outputValue": "true",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e"
+                  },
+                  {
+                    "id": "375723548129361920",
+                    "type": "button",
+                    "label": "",
+                    "job": "no",
+                    "outputValue": "false",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#ef4444"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "339039805037871105",
+          "filename": "Failure.png"
+        }
+      ],
+      "position": {
+        "x": 130,
+        "y": 405
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "339038070416363520",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 140,
+        "y": 630
+      }
+    },
+    {
+      "local_id": "Requires a Second Signature",
+      "oid": "355752770348797952",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "355788140578865152",
+            "role": "content",
+            "rows": [
+              {
+                "id": "355788157708402689",
+                "blocks": [
+                  {
+                    "id": "355788157708402688",
+                    "type": "header",
+                    "content": "<strong>Requires any work center user's </strong><span style=\"color: rgb(239, 68, 68);\"><strong>Second </strong></span><strong>Person's Signature</strong>",
+                    "fontWeight": "bold",
+                    "size": "xl",
+                    "align": "center"
+                  }
+                ]
+              },
+              {
+                "id": "355788343729979393",
+                "blocks": [
+                  {
+                    "id": "355788343729979392",
+                    "type": "esignature",
+                    "fieldName": "Signature_979392",
+                    "label": "E-signature",
+                    "meaning": "",
+                    "requireDifferentUser": true,
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375723370290872321",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375723370290872322",
+                "blocks": [
+                  {
+                    "id": "375723370290872320",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 130,
+        "y": 140
+      }
+    },
+    {
+      "local_id": "Requires Any Time Sheet Approver",
+      "oid": "355753052436713472",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "355788688401104896",
+            "role": "content",
+            "rows": [
+              {
+                "id": "355788696705826817",
+                "blocks": [
+                  {
+                    "id": "355788696705826816",
+                    "type": "header",
+                    "content": "<strong>Requires any </strong><span style=\"color: rgb(12, 107, 15);\"><strong>Time Sheet Approver</strong></span>",
+                    "fontWeight": "bold",
+                    "size": "3xl",
+                    "align": "center"
+                  }
+                ]
+              },
+              {
+                "id": "355788950897426433",
+                "blocks": [
+                  {
+                    "id": "355788950897426432",
+                    "type": "esignature",
+                    "fieldName": "Signature_426432",
+                    "label": "E-signature",
+                    "meaning": "",
+                    "requireDifferentUser": false,
+                    "roleName": "Time Sheet Approver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375723449894567937",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375723449894567938",
+                "blocks": [
+                  {
+                    "id": "375723449894567936",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 130,
+        "y": 225
+      }
+    },
+    {
+      "local_id": "Retry Signing",
+      "oid": "355789771278143488",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "YES_NO",
+      "ui_parameter_specifications": [
+        {
+          "oid": "355790358371631104",
+          "type": "YesNoButtons",
+          "value": "Yes - Retry",
+          "value2": "No - Exit"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Yes - Retry",
+        "no_label": "No - Exit",
+        "yes_value": "true",
+        "no_value": "false"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "355790125675839488",
+            "role": "content",
+            "rows": [
+              {
+                "id": "355790133686960129",
+                "blocks": [
+                  {
+                    "id": "355790133686960128",
+                    "type": "header",
+                    "content": "<span style=\"color: rgb(202, 65, 11);\"><strong>Retry Signature</strong></span>",
+                    "fontWeight": "bold",
+                    "size": "3xl",
+                    "align": "center"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375723749678252033",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375723749678252034",
+                "blocks": [
+                  {
+                    "id": "375723749678252032",
+                    "type": "button",
+                    "label": "",
+                    "job": "yes",
+                    "outputValue": "true",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e"
+                  },
+                  {
+                    "id": "375723761099341824",
+                    "type": "button",
+                    "label": "",
+                    "job": "no",
+                    "outputValue": "false",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#ef4444"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 195,
+        "y": 500
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "355790555944341504",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:12:38.203Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 160,
+        "y": 320
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "339028454999609344",
+      "to_step_id": "339028475132268544"
+    },
+    {
+      "from_step_id": "339037987096514560",
+      "to_step_id": "339038070416363520",
+      "source_handle_id": "yes"
+    },
+    {
+      "from_step_id": "339038070416363520",
+      "to_step_id": "339028466856906752"
+    },
+    {
+      "from_step_id": "339028475132268544",
+      "to_step_id": "355752770348797952"
+    },
+    {
+      "from_step_id": "355752770348797952",
+      "to_step_id": "355753052436713472"
+    },
+    {
+      "from_step_id": "339037987096514560",
+      "to_step_id": "355789771278143488",
+      "source_handle_id": "no"
+    },
+    {
+      "from_step_id": "355789771278143488",
+      "to_step_id": "339038070416363520",
+      "source_handle_id": "no"
+    },
+    {
+      "from_step_id": "355790555944341504",
+      "to_step_id": "339037987096514560"
+    },
+    {
+      "from_step_id": "355753052436713472",
+      "to_step_id": "355790555944341504"
+    },
+    {
+      "from_step_id": "355789771278143488",
+      "to_step_id": "355790555944341504",
+      "source_handle_id": "yes",
+      "waypoints": [
+        {
+          "x": 70,
+          "y": 0
+        }
+      ]
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

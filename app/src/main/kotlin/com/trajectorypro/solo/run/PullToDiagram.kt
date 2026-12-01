@@ -1,0 +1,83 @@
+package com.trajectorypro.solo.run
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Velocity
+import androidx.compose.ui.unit.dp
+
+/** How far the form must be pulled down past its top to open the diagram. */
+private val PULL_DISTANCE = 96.dp
+
+/**
+ * Pull down to see the diagram (phone pass): a drag down that the form cannot scroll (it is at its top) is counted
+ * here instead; let go past [PULL_DISTANCE] and [onOpen] runs. Dragging back up first takes the pull back.
+ */
+internal class PullToDiagram(private val threshold: Float, private val open: () -> Unit) {
+    var pulled by mutableFloatStateOf(0f)
+        private set
+    val armed get() = pulled >= threshold
+
+    val connection = object : NestedScrollConnection {
+        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+            if (pulled > 0f && available.y < 0f) {
+                val back = maxOf(available.y, -pulled)
+                pulled += back
+                return Offset(0f, back)
+            }
+            return Offset.Zero
+        }
+
+        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+            if (source == NestedScrollSource.UserInput && available.y > 0f) {
+                pulled += available.y
+                return Offset(0f, available.y)
+            }
+            return Offset.Zero
+        }
+
+        override suspend fun onPreFling(available: Velocity): Velocity {
+            if (pulled <= 0f) return Velocity.Zero
+            val go = armed
+            pulled = 0f
+            if (go) open()
+            return available // the pull ends here; the form does not fling
+        }
+    }
+}
+
+@Composable
+internal fun rememberPullToDiagram(onOpen: () -> Unit): PullToDiagram {
+    val threshold = with(LocalDensity.current) { PULL_DISTANCE.toPx() }
+    val open by rememberUpdatedState(onOpen)
+    return remember(threshold) { PullToDiagram(threshold) { open() } }
+}
+
+/** The line at the top of the form while it is pulled. */
+@Composable
+internal fun PullToDiagramHint(pull: PullToDiagram) {
+    if (pull.pulled <= 0f) return
+    Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth().testTag("diagram-pull")) {
+        Text(
+            if (pull.armed) RunCopy.DIAGRAM_RELEASE else RunCopy.DIAGRAM_PULL,
+            Modifier.padding(8.dp),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelLarge,
+        )
+    }
+}

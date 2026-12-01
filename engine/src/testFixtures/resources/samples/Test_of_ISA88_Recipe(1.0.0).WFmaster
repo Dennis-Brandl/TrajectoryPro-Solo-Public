@@ -1,0 +1,893 @@
+{
+  "schemaVersion": "5.0",
+  "display_style": "isa88",
+  "local_id": "Test of ISA88 Recipe",
+  "oid": "51ff8c3c-cb10-4515-97f2-3c413ae8453e",
+  "version": "1.0.0",
+  "last_modified_date": "2026-11-02T15:41:46.942Z",
+  "type_name": "Unit Procedure",
+  "state": "Draft",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "348919567101218816",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "START",
+      "position": {
+        "x": 160,
+        "y": 60
+      }
+    },
+    {
+      "local_id": "PreheatOven",
+      "oid": "348919579386335232",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "ACTION PROXY",
+      "input_parameter_specifications": [
+        {
+          "id": "oven_id",
+          "oid": "7000000000001",
+          "description": "Oven identifier",
+          "default_value": "OVEN-A",
+          "entries": []
+        },
+        {
+          "id": "target_temp_c",
+          "oid": "7000000000002",
+          "description": "Target temp (°C)",
+          "default_value": "200",
+          "entries": []
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "achieved_temp_c",
+          "oid": "7000000000003",
+          "description": "Reported achieved temp (°C)",
+          "target": "achieved_temp_c",
+          "entries": []
+        },
+        {
+          "id": "status",
+          "oid": "7000000000004",
+          "description": "0=success, 1=abort, 2=timeout",
+          "target": "status",
+          "entries": []
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "df59036a-c043-439d-8b66-80586e169b86",
+        "environment_oid": "0d6d1d22-429c-4685-a10b-8f2cfd1bff1d",
+        "action_name": "PreheatOven",
+        "environment_name": "Kitchen"
+      },
+      "position": {
+        "x": 110,
+        "y": 120
+      }
+    },
+    {
+      "local_id": "PARALLEL",
+      "oid": "348919634289774592",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "PARALLEL",
+      "position": {
+        "x": 37.5,
+        "y": 195
+      }
+    },
+    {
+      "local_id": "MeasureIngredient",
+      "oid": "348919661380784128",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "ACTION PROXY",
+      "input_parameter_specifications": [
+        {
+          "id": "ingredient",
+          "oid": "7000000000005",
+          "description": "Ingredient name",
+          "default_value": "flour",
+          "entries": []
+        },
+        {
+          "id": "amount_g",
+          "oid": "7000000000006",
+          "description": "Total amount (g)",
+          "default_value": "500",
+          "entries": []
+        },
+        {
+          "id": "unit",
+          "oid": "7000000000007",
+          "description": "Unit label",
+          "default_value": "g",
+          "entries": []
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "portions",
+          "oid": "7000000000008",
+          "description": "Number of prep portions produced",
+          "target": "portions",
+          "entries": []
+        },
+        {
+          "id": "notes",
+          "oid": "7000000000009",
+          "description": "Human-readable summary",
+          "target": "notes",
+          "entries": []
+        },
+        {
+          "id": "status",
+          "oid": "7000000000010",
+          "description": "0=success, 1=abort, 2=timeout",
+          "target": "status",
+          "entries": []
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "195026ee-6c06-40fb-8d00-de8a6949d179",
+        "environment_oid": "0d6d1d22-429c-4685-a10b-8f2cfd1bff1d",
+        "action_name": "MeasureIngredient",
+        "environment_name": "Kitchen"
+      },
+      "position": {
+        "x": 10,
+        "y": 275
+      }
+    },
+    {
+      "local_id": "Oven Ready",
+      "oid": "348919710995206144",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "375668963796844544",
+            "role": "content",
+            "rows": [
+              {
+                "id": "375669012404633601",
+                "blocks": [
+                  {
+                    "id": "375669012404633600",
+                    "type": "header",
+                    "content": "Press Continue when the oven is ready",
+                    "fontWeight": "bold",
+                    "size": "xl",
+                    "align": "center"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375668987981201409",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375668987981201410",
+                "blocks": [
+                  {
+                    "id": "375668987981201408",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "color": "#1ba24d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 160,
+        "y": 275
+      }
+    },
+    {
+      "local_id": "MixIngredients",
+      "oid": "348920153334894592",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "ACTION PROXY",
+      "input_parameter_specifications": [
+        {
+          "id": "bowl_id",
+          "oid": "7000000000011",
+          "description": "Bowl identifier",
+          "default_value": "BOWL-1",
+          "entries": []
+        },
+        {
+          "id": "speed",
+          "oid": "7000000000012",
+          "description": "Mixer speed (1-5)",
+          "default_value": "3",
+          "entries": []
+        },
+        {
+          "id": "duration_s",
+          "oid": "7000000000013",
+          "description": "Mix duration (seconds)",
+          "default_value": "60",
+          "entries": []
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "mix_quality",
+          "oid": "7000000000014",
+          "description": "\"uniform\" | \"lumpy\"",
+          "target": "mix_quality",
+          "entries": []
+        },
+        {
+          "id": "status",
+          "oid": "7000000000015",
+          "description": "0=success, 1=abort, 2=timeout",
+          "target": "status",
+          "entries": []
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "0e68b270-797f-4af1-b1d8-0ef8bde80b84",
+        "environment_oid": "0d6d1d22-429c-4685-a10b-8f2cfd1bff1d",
+        "action_name": "MixIngredients",
+        "environment_name": "Kitchen"
+      },
+      "position": {
+        "x": 10,
+        "y": 350
+      }
+    },
+    {
+      "local_id": "BakeItem",
+      "oid": "348920270670548992",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "ACTION PROXY",
+      "input_parameter_specifications": [
+        {
+          "id": "item",
+          "oid": "7000000000016",
+          "description": "Item being baked",
+          "default_value": "cookies",
+          "entries": []
+        },
+        {
+          "id": "oven_id",
+          "oid": "7000000000017",
+          "description": "Oven identifier",
+          "default_value": "OVEN-A",
+          "entries": []
+        },
+        {
+          "id": "duration_min",
+          "oid": "7000000000018",
+          "description": "Bake duration (minutes)",
+          "default_value": "12",
+          "entries": []
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "doneness",
+          "oid": "7000000000019",
+          "description": "\"done\" | \"underdone\"",
+          "target": "doneness",
+          "entries": []
+        },
+        {
+          "id": "internal_temp_c",
+          "oid": "7000000000020",
+          "description": "Measured internal temp (°C)",
+          "target": "internal_temp_c",
+          "entries": []
+        },
+        {
+          "id": "status",
+          "oid": "7000000000021",
+          "description": "0=success, 1=abort, 2=timeout",
+          "target": "status",
+          "entries": []
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "114974ec-a129-4b13-81d9-a1413368fed2",
+        "environment_oid": "0d6d1d22-429c-4685-a10b-8f2cfd1bff1d",
+        "action_name": "BakeItem",
+        "environment_name": "Kitchen"
+      },
+      "try_specifications": [
+        {
+          "mode": "ERROR",
+          "catch_id": "overcooked",
+          "release_on_catch": true
+        }
+      ],
+      "position": {
+        "x": 100,
+        "y": 515
+      }
+    },
+    {
+      "local_id": "WAIT ALL",
+      "oid": "348920335594180608",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "WAIT ALL",
+      "position": {
+        "x": 27.5,
+        "y": 445
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "348920618827141120",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "END",
+      "position": {
+        "x": 150,
+        "y": 735
+      }
+    },
+    {
+      "local_id": "Over Cooked",
+      "oid": "348920682135965696",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "CATCH",
+      "output_parameter_specifications": [
+        {
+          "id": "Message",
+          "oid": "348920682135945216",
+          "description": "Error message from the failed action (empty if none)",
+          "target": "Message"
+        },
+        {
+          "id": "Reason",
+          "oid": "348920682135945217",
+          "description": "Failure mode that fired: ERROR, ABORT, or TIMEOUT",
+          "target": "Reason"
+        },
+        {
+          "id": "Step",
+          "oid": "348920682135945218",
+          "description": "Label of the step whose TRY fired",
+          "target": "Step"
+        },
+        {
+          "id": "StepID",
+          "oid": "348920682135945219",
+          "description": "OID of the step whose TRY fired",
+          "target": "StepID"
+        }
+      ],
+      "catch_id": "overcooked",
+      "position": {
+        "x": 400,
+        "y": 280
+      }
+    },
+    {
+      "local_id": "Over Cooked",
+      "oid": "348920781415141376",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "USER_INTERACTION",
+      "position": {
+        "x": 350,
+        "y": 360
+      }
+    },
+    {
+      "local_id": "RETURN",
+      "oid": "348920816697626624",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "RETURN",
+      "return_config": {
+        "command": "ABANDON"
+      },
+      "position": {
+        "x": 400,
+        "y": 440
+      }
+    },
+    {
+      "local_id": "Gate",
+      "oid": "353904497350692864",
+      "description": "Toggle the GateCheck.Value in Mission Autopilot to either wait or pass the GATE. ",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "GATE",
+      "input_parameter_specifications": [
+        {
+          "id": "Check",
+          "oid": "353904761730236416",
+          "description": "",
+          "default_value": "GateCheck.Value",
+          "value_type": "property"
+        }
+      ],
+      "gate_config": {
+        "cycle_seconds": 5,
+        "language": "javascript",
+        "source": "// Auto-generated script template\n\n//INPUT: Check\n\n// Return TRUE to open the gate (the next step activates).\n// Return FALSE to re-evaluate on the next cycle.\n\nreturn true;",
+        "control_previous_action": true,
+        "mode": "condition_or_timer",
+        "delay_seconds": 30
+      },
+      "position": {
+        "x": 135,
+        "y": 680
+      }
+    },
+    {
+      "local_id": "PlateAndServe",
+      "oid": "375669618628382720",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:41:49.566Z",
+      "step_type": "ACTION PROXY",
+      "input_parameter_specifications": [
+        {
+          "id": "order_id",
+          "oid": "7000000000022",
+          "description": "Order identifier",
+          "default_value": "ORD-001",
+          "entries": []
+        },
+        {
+          "id": "garnish",
+          "oid": "7000000000023",
+          "description": "Garnish name",
+          "default_value": "chive",
+          "entries": []
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "plated_at",
+          "oid": "7000000000024",
+          "description": "ISO 8601 timestamp of plate-out",
+          "target": "plated_at",
+          "entries": []
+        },
+        {
+          "id": "status",
+          "oid": "7000000000025",
+          "description": "0=success, 1=abort, 2=timeout",
+          "target": "status",
+          "entries": []
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "94630d13-103e-4e8b-b829-024d7c56a21d",
+        "environment_oid": "0d6d1d22-429c-4685-a10b-8f2cfd1bff1d",
+        "action_name": "PlateAndServe",
+        "environment_name": "Kitchen"
+      },
+      "position": {
+        "x": 100,
+        "y": 600
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "348919567101218816",
+      "to_step_id": "348919579386335232"
+    },
+    {
+      "from_step_id": "348919579386335232",
+      "to_step_id": "348919634289774592"
+    },
+    {
+      "from_step_id": "348919634289774592",
+      "to_step_id": "348919661380784128",
+      "source_handle_id": "348919675788197888"
+    },
+    {
+      "from_step_id": "348919634289774592",
+      "to_step_id": "348919710995206144",
+      "source_handle_id": "348919727550103552"
+    },
+    {
+      "from_step_id": "348919661380784128",
+      "to_step_id": "348920153334894592"
+    },
+    {
+      "from_step_id": "348920335594180608",
+      "to_step_id": "348920270670548992"
+    },
+    {
+      "from_step_id": "348920153334894592",
+      "to_step_id": "348920335594180608"
+    },
+    {
+      "from_step_id": "348919710995206144",
+      "to_step_id": "348920335594180608",
+      "waypoints": [
+        {
+          "x": 0,
+          "y": 20
+        }
+      ]
+    },
+    {
+      "from_step_id": "348920682135965696",
+      "to_step_id": "348920781415141376"
+    },
+    {
+      "from_step_id": "348920781415141376",
+      "to_step_id": "348920816697626624"
+    },
+    {
+      "from_step_id": "353904497350692864",
+      "to_step_id": "348920618827141120"
+    },
+    {
+      "from_step_id": "348920270670548992",
+      "to_step_id": "375669618628382720"
+    },
+    {
+      "from_step_id": "375669618628382720",
+      "to_step_id": "353904497350692864"
+    }
+  ],
+  "value_property_specifications": [
+    {
+      "name": "GateCheck",
+      "oid": "353904702716379136",
+      "entries": [
+        {
+          "name": "Value",
+          "value": "1"
+        },
+        {
+          "name": "Description",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "environment_specifications": [
+    {
+      "local_id": "Kitchen",
+      "oid": "0d6d1d22-429c-4685-a10b-8f2cfd1bff1d",
+      "description": "Kitchen test environment with 5 opaque actions for go-public smoke testing.",
+      "version": "1.0.0",
+      "last_modified_date": "2026-09-02T16:10:30.869Z",
+      "library_name": "Kitchen Library",
+      "library_oid": "a1b0e3d0-3e90-4675-b167-c699700bbe03",
+      "state": "Draft",
+      "included_actions": [
+        {
+          "action_library": "Kitchen Action Library",
+          "action_name": "PreheatOven",
+          "local_id": "PreheatOven",
+          "oid": "df59036a-c043-439d-8b66-80586e169b86",
+          "description": "Bring an oven to a target temperature.",
+          "version": "1.0.0",
+          "last_modified_date": "2026-08-02T20:17:22.642Z",
+          "input_parameter_specifications": [
+            {
+              "id": "oven_id",
+              "oid": "7000000000001",
+              "description": "Oven identifier",
+              "default_value": "OVEN-A",
+              "entries": []
+            },
+            {
+              "id": "target_temp_c",
+              "oid": "7000000000002",
+              "description": "Target temp (°C)",
+              "default_value": "200",
+              "entries": []
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "achieved_temp_c",
+              "oid": "7000000000003",
+              "description": "Reported achieved temp (°C)",
+              "target": "achieved_temp_c",
+              "entries": []
+            },
+            {
+              "id": "status",
+              "oid": "7000000000004",
+              "description": "0=success, 1=abort, 2=timeout",
+              "target": "status",
+              "entries": []
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Kitchen Action Library",
+          "action_name": "MeasureIngredient",
+          "local_id": "MeasureIngredient",
+          "oid": "195026ee-6c06-40fb-8d00-de8a6949d179",
+          "description": "Portion an ingredient into prep portions.",
+          "version": "1.0.0",
+          "last_modified_date": "2026-08-02T20:17:22.640Z",
+          "input_parameter_specifications": [
+            {
+              "id": "ingredient",
+              "oid": "7000000000005",
+              "description": "Ingredient name",
+              "default_value": "flour",
+              "entries": []
+            },
+            {
+              "id": "amount_g",
+              "oid": "7000000000006",
+              "description": "Total amount (g)",
+              "default_value": "500",
+              "entries": []
+            },
+            {
+              "id": "unit",
+              "oid": "7000000000007",
+              "description": "Unit label",
+              "default_value": "g",
+              "entries": []
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "portions",
+              "oid": "7000000000008",
+              "description": "Number of prep portions produced",
+              "target": "portions",
+              "entries": []
+            },
+            {
+              "id": "notes",
+              "oid": "7000000000009",
+              "description": "Human-readable summary",
+              "target": "notes",
+              "entries": []
+            },
+            {
+              "id": "status",
+              "oid": "7000000000010",
+              "description": "0=success, 1=abort, 2=timeout",
+              "target": "status",
+              "entries": []
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Kitchen Action Library",
+          "action_name": "MixIngredients",
+          "local_id": "MixIngredients",
+          "oid": "0e68b270-797f-4af1-b1d8-0ef8bde80b84",
+          "description": "Mix ingredients in a bowl at a given speed for a duration.",
+          "version": "1.0.0",
+          "last_modified_date": "2026-08-02T20:17:22.641Z",
+          "input_parameter_specifications": [
+            {
+              "id": "bowl_id",
+              "oid": "7000000000011",
+              "description": "Bowl identifier",
+              "default_value": "BOWL-1",
+              "entries": []
+            },
+            {
+              "id": "speed",
+              "oid": "7000000000012",
+              "description": "Mixer speed (1-5)",
+              "default_value": "3",
+              "entries": []
+            },
+            {
+              "id": "duration_s",
+              "oid": "7000000000013",
+              "description": "Mix duration (seconds)",
+              "default_value": "60",
+              "entries": []
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "mix_quality",
+              "oid": "7000000000014",
+              "description": "\"uniform\" | \"lumpy\"",
+              "target": "mix_quality",
+              "entries": []
+            },
+            {
+              "id": "status",
+              "oid": "7000000000015",
+              "description": "0=success, 1=abort, 2=timeout",
+              "target": "status",
+              "entries": []
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Kitchen Action Library",
+          "action_name": "BakeItem",
+          "local_id": "BakeItem",
+          "oid": "114974ec-a129-4b13-81d9-a1413368fed2",
+          "description": "Bake an item for a duration in a specified oven; report doneness.",
+          "version": "1.0.0",
+          "last_modified_date": "2026-08-02T20:17:22.637Z",
+          "input_parameter_specifications": [
+            {
+              "id": "item",
+              "oid": "7000000000016",
+              "description": "Item being baked",
+              "default_value": "cookies",
+              "entries": []
+            },
+            {
+              "id": "oven_id",
+              "oid": "7000000000017",
+              "description": "Oven identifier",
+              "default_value": "OVEN-A",
+              "entries": []
+            },
+            {
+              "id": "duration_min",
+              "oid": "7000000000018",
+              "description": "Bake duration (minutes)",
+              "default_value": "12",
+              "entries": []
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "doneness",
+              "oid": "7000000000019",
+              "description": "\"done\" | \"underdone\"",
+              "target": "doneness",
+              "entries": []
+            },
+            {
+              "id": "internal_temp_c",
+              "oid": "7000000000020",
+              "description": "Measured internal temp (°C)",
+              "target": "internal_temp_c",
+              "entries": []
+            },
+            {
+              "id": "status",
+              "oid": "7000000000021",
+              "description": "0=success, 1=abort, 2=timeout",
+              "target": "status",
+              "entries": []
+            }
+          ],
+          "action_visibility": "opaque"
+        },
+        {
+          "action_library": "Kitchen Action Library",
+          "action_name": "PlateAndServe",
+          "local_id": "PlateAndServe",
+          "oid": "94630d13-103e-4e8b-b829-024d7c56a21d",
+          "description": "Plate the order, garnish, and serve.",
+          "version": "1.0.0",
+          "last_modified_date": "2026-08-02T20:17:22.641Z",
+          "input_parameter_specifications": [
+            {
+              "id": "order_id",
+              "oid": "7000000000022",
+              "description": "Order identifier",
+              "default_value": "ORD-001",
+              "entries": []
+            },
+            {
+              "id": "garnish",
+              "oid": "7000000000023",
+              "description": "Garnish name",
+              "default_value": "chive",
+              "entries": []
+            }
+          ],
+          "output_parameter_specifications": [
+            {
+              "id": "plated_at",
+              "oid": "7000000000024",
+              "description": "ISO 8601 timestamp of plate-out",
+              "target": "plated_at",
+              "entries": []
+            },
+            {
+              "id": "status",
+              "oid": "7000000000025",
+              "description": "0=success, 1=abort, 2=timeout",
+              "target": "status",
+              "entries": []
+            }
+          ],
+          "action_visibility": "opaque"
+        }
+      ],
+      "action_property_specifications": [
+        {
+          "name": "KITCHEN_MODE",
+          "oid": "prop-kitchen-mode-001",
+          "entries": [
+            {
+              "name": "Value",
+              "value": "normal"
+            }
+          ]
+        },
+        {
+          "name": "GateCheckProperty",
+          "oid": "353571387073363968",
+          "entries": [
+            {
+              "name": "FirstCheckValue",
+              "value": "0"
+            },
+            {
+              "name": "Description",
+              "value": ""
+            },
+            {
+              "name": "SecondCheckValue",
+              "value": "1"
+            },
+            {
+              "name": "ThirdCheckValue",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "name": "KitchenState",
+          "oid": "353572187241709568",
+          "entries": [
+            {
+              "name": "Clean",
+              "value": "True"
+            },
+            {
+              "name": "Description",
+              "value": "True if cleaned, before closing, False if not cleaned yet after closing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

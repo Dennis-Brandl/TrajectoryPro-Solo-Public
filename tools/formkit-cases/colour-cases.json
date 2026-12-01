@@ -1,0 +1,182 @@
+[
+ {
+  "name": "yellow on white (C12)",
+  "color": "#ffff00",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "slate on dark (C12)",
+  "color": "#1e293b",
+  "surface": "#0f172a"
+ },
+ {
+  "name": "blue on dark (C12)",
+  "color": "#3b82f6",
+  "surface": "#0f172a"
+ },
+ {
+  "name": "yellow on dark",
+  "color": "#ffff00",
+  "surface": "#0f172a"
+ },
+ {
+  "name": "slate on white",
+  "color": "#1e293b",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "threshold keep 949494",
+  "color": "#949494",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "threshold drop 959595",
+  "color": "#959595",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "black on white",
+  "color": "#000",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "white on white",
+  "color": "#fff",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "red on white",
+  "color": "#ff0000",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "short hex translucent",
+  "color": "#fff8",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "short hex translucent on dark",
+  "color": "#fff8",
+  "surface": "#0f172a"
+ },
+ {
+  "name": "8-digit hex half black",
+  "color": "#00000080",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "uppercase hex",
+  "color": "#1E293B",
+  "surface": "#0f172a"
+ },
+ {
+  "name": "padded hex",
+  "color": "  #ABC  ",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "rgb comma",
+  "color": "rgb(19, 28, 46)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "rgb comma on dark",
+  "color": "rgb(19, 28, 46)",
+  "surface": "#0f172a"
+ },
+ {
+  "name": "rgb out of range kept",
+  "color": "rgb(300,0,0)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "rgba percent alpha",
+  "color": "rgba(0,0,0,50%)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "rgb space slash alpha",
+  "color": "rgb(0 0 0 / 0.2)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "rgb space no alpha",
+  "color": "rgb(255 255 0)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "rgba faint black",
+  "color": "rgba(0, 0, 0, 0.1)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "rgb surface",
+  "color": "#ffff00",
+  "surface": "rgb(255, 255, 255)"
+ },
+ {
+  "name": "dark rgb surface",
+  "color": "#1e293b",
+  "surface": "rgb(19, 28, 46)"
+ },
+ {
+  "name": "named surface keeps",
+  "color": "#ffff00",
+  "surface": "white"
+ },
+ {
+  "name": "named surface keeps 2",
+  "color": "#1e293b",
+  "surface": "black"
+ },
+ {
+  "name": "var surface keeps",
+  "color": "#959595",
+  "surface": "var(--form-color-surface)"
+ },
+ {
+  "name": "empty surface keeps",
+  "color": "#959595",
+  "surface": ""
+ },
+ {
+  "name": "name colour kept (no resolver)",
+  "color": "yellow",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "hsl colour kept (no resolver)",
+  "color": "hsl(0 0% 100%)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "garbage colour kept",
+  "color": "not-a-colour",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "empty colour",
+  "color": "",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "bad hex length",
+  "color": "#12345",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "alpha above 1 clamps",
+  "color": "rgba(0,0,0,5)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "bad alpha",
+  "color": "rgb(0,0,0,1.2.3)",
+  "surface": "#ffffff"
+ },
+ {
+  "name": "mixed separators",
+  "color": "rgb(1 , 2 3)",
+  "surface": "#ffffff"
+ }
+]

@@ -1,0 +1,2897 @@
+{
+  "schemaVersion": "5.0",
+  "display_style": "flowchart",
+  "local_id": "Spaghetti Bolognese Dinner",
+  "oid": "82243259-b2de-494d-a166-4e227279f424",
+  "description": "Complete recipe for classic Spaghetti Bolognese, optimized for a single cook. Parallel steps for efficient time management. Optional red wine deglaze and seasoning adjustment.",
+  "version": "1.0.0",
+  "last_modified_date": "2026-11-02T20:18:09.436Z",
+  "state": "Draft",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "Start",
+      "oid": "298945463564894209",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.782Z",
+      "step_type": "START",
+      "position": {
+        "x": 130,
+        "y": 175
+      }
+    },
+    {
+      "local_id": "Gather All Ingredients",
+      "oid": "298945463564894210",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.783Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000002",
+          "type": "Header",
+          "value": "Gather Your Ingredients",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000003",
+          "type": "Image",
+          "value": "ingredients.jpg"
+        },
+        {
+          "oid": "5000000000004",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000005",
+          "type": "Text",
+          "value": "500g ground beef (or 250g beef + 250g pork)",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000006",
+          "type": "Text",
+          "value": "1 medium onion, 2 carrots, 2 celery stalks",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000007",
+          "type": "Text",
+          "value": "4 cloves garlic",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000008",
+          "type": "Text",
+          "value": "1 can (400g) crushed San Marzano tomatoes",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000009",
+          "type": "Text",
+          "value": "2 tbsp tomato paste",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000010",
+          "type": "Text",
+          "value": "1 cup (250ml) dry red wine (optional)",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000011",
+          "type": "Text",
+          "value": "400g spaghetti or tagliatelle",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000012",
+          "type": "Text",
+          "value": "2 tbsp olive oil, 1 tbsp butter",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000013",
+          "type": "Text",
+          "value": "Salt, black pepper, 1 tsp dried oregano, 2 bay leaves",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000014",
+          "type": "Text",
+          "value": "Fresh basil, Parmigiano-Reggiano for serving",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000015",
+          "type": "SmallText",
+          "value": "Mise en place: measure and organize everything before you start cooking.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000016",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859765161984",
+                    "type": "header",
+                    "content": "Gather Your Ingredients",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859769356290",
+                    "type": "text",
+                    "content": "<p>500g ground beef (or 250g beef + 250g pork)</p><p>1 medium onion,</p><p>2 carrots,</p><p>2 celery stalks</p><p>4 cloves garlic</p><p>1 can (400g) crushed San Marzano tomatoes</p><p>2 tbsp tomato paste</p><p>1 cup (250ml) dry red wine (optional)</p><p>400g spaghetti or tagliatelle</p><p>2 tbsp olive oil,</p><p>1 tbsp butter Salt, black pepper,</p><p>1 tsp dried oregano,</p><p>2 bay leaves Fresh basil,</p><p>Parmigiano-Reggiano for serving</p>",
+                    "size": "md",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  },
+                  {
+                    "id": "339020859769356288",
+                    "type": "image",
+                    "src": "ingredients.jpg",
+                    "imageOid": "298945463564894211",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "352/360",
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "scalePercent": 50,
+                    "scalePercentAt": {
+                      "phone": 100,
+                      "tablet": 75
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859769356292",
+                    "type": "text",
+                    "content": "Mise en place: measure and organize everything before you start cooking.",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859769356294",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894211",
+          "filename": "ingredients.jpg"
+        }
+      ],
+      "position": {
+        "x": 85,
+        "y": 220
+      }
+    },
+    {
+      "local_id": "Start Parallel Prep",
+      "oid": "298945463564894212",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.784Z",
+      "step_type": "PARALLEL",
+      "position": {
+        "x": 115,
+        "y": 295
+      }
+    },
+    {
+      "local_id": "Fill & Start to Boil Water",
+      "oid": "298945463564894213",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.784Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000021",
+          "type": "Header",
+          "value": "Start Boiling Water",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000022",
+          "type": "Image",
+          "value": "boil-water.jpg"
+        },
+        {
+          "oid": "5000000000023",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000024",
+          "type": "Text",
+          "value": "Fill a large pot with 4-5 liters of water.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000025",
+          "type": "Text",
+          "value": "Place on the stove over high heat and cover.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000026",
+          "type": "Text",
+          "value": "This will come to a boil while you prep.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000027",
+          "type": "SmallText",
+          "value": "Starting water first maximizes your time — it takes 10-15 minutes to boil.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000028",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859786133504",
+                    "type": "header",
+                    "content": "Start Boiling Water",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859786133506",
+                    "type": "image",
+                    "src": "boil-water.jpg",
+                    "imageOid": "298945463564894214",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "689/267",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "scalePercentAt": {
+                      "phone": 100,
+                      "tablet": 50
+                    },
+                    "scalePercent": 50
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859786133508",
+                    "type": "divider",
+                    "weight": "hairline",
+                    "color": "#e2e8f0",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-3",
+                "blocks": [
+                  {
+                    "id": "339020859786133510",
+                    "type": "text",
+                    "content": "Fill a large pot with 4-5 liters of water.\nPlace on the stove over high heat and cover.\nThis will come to a boil while you prep.",
+                    "size": "md",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-4",
+                "blocks": [
+                  {
+                    "id": "339020859786133512",
+                    "type": "text",
+                    "content": "<p>Starting water first maximizes your time — it may take10-15 minutes to boil.</p>",
+                    "fontWeight": "bold",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 6,
+                        "phone": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859786133514",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894214",
+          "filename": "boil-water.jpg"
+        }
+      ],
+      "position": {
+        "x": 10,
+        "y": 400
+      }
+    },
+    {
+      "local_id": "Prep Vegetables",
+      "oid": "298945463564894215",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.784Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000031",
+          "type": "Header",
+          "value": "Prepare the Soffritto",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000032",
+          "type": "Image",
+          "value": "prep-vegetables.jpg"
+        },
+        {
+          "oid": "5000000000033",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000034",
+          "type": "Text",
+          "value": "Finely dice the onion into small (3mm) pieces.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000035",
+          "type": "Text",
+          "value": "Peel and finely dice the carrots.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000036",
+          "type": "Text",
+          "value": "Finely dice the celery stalks.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000037",
+          "type": "Text",
+          "value": "Mince the garlic cloves separately.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000038",
+          "type": "SmallText",
+          "value": "The finer you dice, the more they melt into the sauce. This is the flavor base of Italian cooking.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000039",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859790327808",
+                    "type": "header",
+                    "content": "Prepare the Soffritto",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859790327810",
+                    "type": "image",
+                    "src": "prep-vegetables.jpg",
+                    "imageOid": "298945463564894216",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "689/267",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "scalePercent": 50,
+                    "scalePercentAt": {
+                      "phone": 75
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "375735454856642560",
+                    "type": "text",
+                    "content": "Text block",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    }
+                  },
+                  {
+                    "id": "339020859790327814",
+                    "type": "text",
+                    "content": "Finely dice the onion into small (3mm) pieces. Peel and finely dice the carrots. Finely dice the celery stalks. Mince the garlic cloves separately.",
+                    "size": "md",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  },
+                  {
+                    "id": "339020859790327816",
+                    "type": "text",
+                    "content": "The finer you dice, the more they melt into the sauce. This is the flavor base of Italian cooking.",
+                    "color": "#555555",
+                    "size": "md",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859790327818",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894216",
+          "filename": "prep-vegetables.jpg"
+        }
+      ],
+      "position": {
+        "x": 160,
+        "y": 400
+      }
+    },
+    {
+      "local_id": "Prep Complete",
+      "oid": "298945463564894217",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.784Z",
+      "step_type": "WAIT ALL",
+      "position": {
+        "x": 115,
+        "y": 500
+      }
+    },
+    {
+      "local_id": "Brown the Meat",
+      "oid": "298945463564894218",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.784Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000045",
+          "type": "Header",
+          "value": "Brown the Ground Beef",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000046",
+          "type": "Image",
+          "value": "brown-meat.jpg"
+        },
+        {
+          "oid": "5000000000047",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000048",
+          "type": "Text",
+          "value": "Heat 2 tbsp olive oil + 1 tbsp butter in a large Dutch oven over medium-high heat.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000049",
+          "type": "Text",
+          "value": "Add the ground beef, breaking it into pieces.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000050",
+          "type": "Text",
+          "value": "Cook 5-7 minutes until well browned.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000051",
+          "type": "Text",
+          "value": "Do NOT drain the fat — it adds flavor.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000052",
+          "type": "SmallText",
+          "value": "Let the meat sit undisturbed for a minute to develop a good brown crust (Maillard reaction).",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000053",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859790327820",
+                    "type": "header",
+                    "content": "Brown the Ground Beef",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859790327822",
+                    "type": "image",
+                    "src": "brown-meat.jpg",
+                    "imageOid": "298945463564894219",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "664/232",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "scalePercent": 75,
+                    "scalePercentAt": {
+                      "phone": 100
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859790327824",
+                    "type": "text",
+                    "content": "Heat 2 tbsp olive oil + 1 tbsp butter in a large Dutch oven over medium-high heat. Add the ground beef, breaking it into pieces. Cook 5-7 minutes until well browned. Do NOT drain the fat — it adds flavor.",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-3",
+                "blocks": [
+                  {
+                    "id": "339020859794522112",
+                    "type": "text",
+                    "content": "<strong>Let the meat sit undisturbed for a minute to develop a good brown crust (Maillard reaction).</strong>",
+                    "fontWeight": "normal",
+                    "color": "#750c0c",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859794522114",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894219",
+          "filename": "brown-meat.jpg"
+        }
+      ],
+      "position": {
+        "x": 85,
+        "y": 575
+      }
+    },
+    {
+      "local_id": "Add Soffritto",
+      "oid": "298945463564894220",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.784Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000056",
+          "type": "Header",
+          "value": "Add the Soffritto",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000057",
+          "type": "Image",
+          "value": "soffritto.jpg"
+        },
+        {
+          "oid": "5000000000058",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000059",
+          "type": "Text",
+          "value": "Add the diced onion, carrot, and celery to the browned meat.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000060",
+          "type": "Text",
+          "value": "Season with a pinch of salt.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000061",
+          "type": "Text",
+          "value": "Cook 5-7 minutes, stirring occasionally, until softened and translucent.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000062",
+          "type": "SmallText",
+          "value": "Reduce heat to medium if they start to color too fast. They should be soft, not browned.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000063",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859794522116",
+                    "type": "header",
+                    "content": "Add the Soffritto",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859794522122",
+                    "type": "text",
+                    "content": "Add the diced onion, carrot, and celery to the browned meat. Season with a pinch of salt. Cook 5-7 minutes, stirring occasionally, until softened and translucent.",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 5
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  },
+                  {
+                    "id": "339020859794522118",
+                    "type": "image",
+                    "src": "soffritto.jpg",
+                    "imageOid": "298945463564894221",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "360/272",
+                      "span": {
+                        "base": 7
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859794522120",
+                    "type": "divider",
+                    "weight": "hairline",
+                    "color": "#e2e8f0",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-3",
+                "blocks": [
+                  {
+                    "id": "339020859794522124",
+                    "type": "text",
+                    "content": "<strong>Reduce heat to medium if they start to color too fast. They should be soft, not browned.</strong>",
+                    "fontWeight": "normal",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 6,
+                        "phone": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859794522126",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894221",
+          "filename": "soffritto.jpg"
+        }
+      ],
+      "position": {
+        "x": 85,
+        "y": 650
+      }
+    },
+    {
+      "local_id": "Add Garlic & Paste",
+      "oid": "298945463564894222",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.784Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000066",
+          "type": "Header",
+          "value": "Add Garlic & Tomato Paste",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000067",
+          "type": "Image",
+          "value": "garlic-paste.jpg"
+        },
+        {
+          "oid": "5000000000068",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000069",
+          "type": "Text",
+          "value": "Push the meat and vegetables to the side.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000070",
+          "type": "Text",
+          "value": "Add minced garlic and 2 tbsp tomato paste to the cleared space.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000071",
+          "type": "Text",
+          "value": "Stir the paste on the hot spot for 1-2 minutes until it darkens slightly.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000072",
+          "type": "Text",
+          "value": "Then mix everything together.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000073",
+          "type": "SmallText",
+          "value": "Cooking tomato paste directly on the hot surface caramelizes it and deepens the flavor.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000074",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859798716416",
+                    "type": "header",
+                    "content": "Add Garlic & Tomato Paste",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859798716420",
+                    "type": "text",
+                    "content": "Push the meat and vegetables to the side. Add minced garlic and 2 tbsp tomato paste to the cleared space. Stir the paste on the hot spot for 1-2 minutes until it darkens slightly. Then mix everything together.",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  },
+                  {
+                    "id": "339020859798716418",
+                    "type": "image",
+                    "src": "garlic-paste.jpg",
+                    "imageOid": "298945463564894223",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "328/304",
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859798716422",
+                    "type": "text",
+                    "content": "Cooking tomato paste directly on the hot surface caramelizes it and deepens the flavor.",
+                    "color": "#a855f7",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859798716424",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894223",
+          "filename": "garlic-paste.jpg"
+        }
+      ],
+      "position": {
+        "x": 85,
+        "y": 730
+      }
+    },
+    {
+      "local_id": "Add Wine?",
+      "oid": "298945463564894224",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.784Z",
+      "step_type": "YES_NO",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000077",
+          "type": "Header",
+          "value": "Add Red Wine?",
+          "font_size": 20,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000078",
+          "type": "Image",
+          "value": "wine.jpg"
+        },
+        {
+          "oid": "5000000000079",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000080",
+          "type": "Text",
+          "value": "Red wine adds depth and complexity. A dry red like Chianti works best.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000081",
+          "type": "SmallText",
+          "value": "You can substitute with beef stock or skip this step.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000082",
+          "type": "YesNoButtons",
+          "value": "Yes, Add Wine",
+          "value2": "No, Skip Wine"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Yes, Add Wine",
+        "no_label": "No, Skip Wine",
+        "yes_value": "true",
+        "no_value": "false",
+        "default_selection": "yes"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859802910720",
+                    "type": "header",
+                    "content": "Add Red Wine?",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859802910722",
+                    "type": "image",
+                    "src": "wine.jpg",
+                    "imageOid": "298945463564894225",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "688/368",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "scalePercent": 50
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859802910724",
+                    "type": "text",
+                    "content": "Red wine adds depth and complexity to the sauce.\nA dry red like Chianti or Sangiovese works best.\nYou can substitute with beef stock or skip this step.",
+                    "color": "#1e293b",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375736301321715713",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375736301321715714",
+                "blocks": [
+                  {
+                    "id": "375736301321715712",
+                    "type": "button",
+                    "label": "",
+                    "job": "yes",
+                    "outputValue": "true",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    }
+                  },
+                  {
+                    "id": "375736331759779840",
+                    "type": "button",
+                    "label": "",
+                    "job": "no",
+                    "outputValue": "false",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#ef4444"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894225",
+          "filename": "wine.jpg"
+        }
+      ],
+      "position": {
+        "x": 85,
+        "y": 810
+      }
+    },
+    {
+      "local_id": "Deglaze with Wine",
+      "oid": "298945463564894226",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000085",
+          "type": "Header",
+          "value": "Deglaze with Red Wine",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000086",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000087",
+          "type": "Text",
+          "value": "Pour in 1 cup (250ml) of dry red wine.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000088",
+          "type": "Text",
+          "value": "Scrape the bottom of the pot to release browned bits (fond).",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000089",
+          "type": "Text",
+          "value": "Simmer and reduce by about half — 3-4 minutes.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000090",
+          "type": "Text",
+          "value": "The alcohol will cook off, leaving rich flavor.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000091",
+          "type": "SmallText",
+          "value": "You'll know it's ready when the harsh alcohol smell fades and the liquid thickens.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000092",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859802910730",
+                    "type": "header",
+                    "content": "Deglaze with Red Wine",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859802910732",
+                    "type": "text",
+                    "content": "Pour in 1 cup (250ml) of dry red wine.\nScrape the bottom of the pot to release browned bits (fond).\nSimmer and reduce by about half — 3-4 minutes.\nThe alcohol will cook off, leaving rich flavor.",
+                    "fontWeight": "normal",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859802910734",
+                    "type": "text",
+                    "content": "You'll know it's ready when the harsh alcohol smell fades and the liquid thickens.",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375736447312855041",
+                "blocks": [
+                  {
+                    "id": "375736447312855040",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": -45,
+        "y": 905
+      }
+    },
+    {
+      "local_id": "Continue",
+      "oid": "298945463564894227",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 135,
+        "y": 990
+      }
+    },
+    {
+      "local_id": "Add Tomatoes & Herbs",
+      "oid": "298945463564894228",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000098",
+          "type": "Header",
+          "value": "Add Tomatoes & Herbs",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000099",
+          "type": "Image",
+          "value": "tomatoes-herbs.jpg"
+        },
+        {
+          "oid": "5000000000100",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000101",
+          "type": "Text",
+          "value": "Pour in the can (400g) of crushed San Marzano tomatoes.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000102",
+          "type": "Text",
+          "value": "Add 1 tsp dried oregano and 2 bay leaves.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000103",
+          "type": "Text",
+          "value": "Season with salt and freshly ground black pepper.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000104",
+          "type": "Text",
+          "value": "Stir well to combine everything.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000105",
+          "type": "SmallText",
+          "value": "If using whole canned tomatoes, crush them by hand for a rustic texture.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000106",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859807105026",
+                    "type": "header",
+                    "content": "Add Tomatoes & Herbs",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859807105030",
+                    "type": "text",
+                    "content": "Pour in the can (400g) of crushed San Marzano tomatoes. Add 1 tsp dried oregano and 2 bay leaves. Season with salt and freshly ground black pepper. Stir well to combine everything.",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 7
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  },
+                  {
+                    "id": "339020859807105028",
+                    "type": "image",
+                    "src": "tomatoes-herbs.jpg",
+                    "imageOid": "298945463564894229",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "280/352",
+                      "span": {
+                        "base": 5
+                      }
+                    },
+                    "scalePercent": 75,
+                    "scalePercentAt": {
+                      "phone": 100
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859807105032",
+                    "type": "text",
+                    "content": "If using whole canned tomatoes, crush them by hand for a rustic texture.",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "lg",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859807105034",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "size": "xl"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894229",
+          "filename": "tomatoes-herbs.jpg"
+        }
+      ],
+      "position": {
+        "x": 105,
+        "y": 1080
+      }
+    },
+    {
+      "local_id": "Simmer & Cook Pasta",
+      "oid": "298945463564894230",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "PARALLEL",
+      "position": {
+        "x": 135,
+        "y": 1160
+      }
+    },
+    {
+      "local_id": "Simmer Sauce",
+      "oid": "298945463564894231",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000111",
+          "type": "Header",
+          "value": "Simmer the Sauce (30 min)",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000112",
+          "type": "Image",
+          "value": "simmer-sauce.jpg"
+        },
+        {
+          "oid": "5000000000113",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000114",
+          "type": "Text",
+          "value": "Reduce heat to LOW.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000115",
+          "type": "Text",
+          "value": "Partially cover with a lid (leave a gap for steam).",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000116",
+          "type": "Text",
+          "value": "Simmer gently for 30 minutes, stirring every 8-10 minutes.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000117",
+          "type": "Text",
+          "value": "The sauce will thicken and the flavors meld.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000118",
+          "type": "SmallText",
+          "value": "Too thick? Add a splash of pasta water. Too thin? Remove the lid to evaporate.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000119",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859807105036",
+                    "type": "header",
+                    "content": "Simmer the Sauce (30 min)",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859807105038",
+                    "type": "image",
+                    "src": "simmer-sauce.jpg",
+                    "imageOid": "298945463564894232",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "689/267",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "scalePercent": 75
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859807105040",
+                    "type": "text",
+                    "content": "Reduce heat to LOW. Partially cover with a lid (leave a gap for steam). Simmer gently for 30 minutes, stirring every 8-10 minutes. The sauce will thicken and the flavors meld.",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "align": "center",
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-3",
+                "blocks": [
+                  {
+                    "id": "339020859807105042",
+                    "type": "text",
+                    "content": "<p>Too thick? Add a splash of pasta water. Too thin?</p><p>Remove the lid to evaporate.</p>",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859807105044",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894232",
+          "filename": "simmer-sauce.jpg"
+        }
+      ],
+      "position": {
+        "x": 60,
+        "y": 1260
+      }
+    },
+    {
+      "local_id": "Cook the Pasta",
+      "oid": "298945463564894233",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000122",
+          "type": "Header",
+          "value": "Salt Water & Cook Pasta",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000123",
+          "type": "Image",
+          "value": "cook-pasta.jpg"
+        },
+        {
+          "oid": "5000000000124",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000125",
+          "type": "Text",
+          "value": "Once water boils, add 2 tbsp salt.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000126",
+          "type": "Text",
+          "value": "Add 400g spaghetti and stir immediately.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000127",
+          "type": "Text",
+          "value": "Cook per package directions MINUS 1 minute (al dente).",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000128",
+          "type": "Text",
+          "value": "Before draining, reserve 1 cup starchy pasta water.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000129",
+          "type": "SmallText",
+          "value": "Start pasta about 15 minutes into the simmer so both finish together. The starchy water is liquid gold!",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000130",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859807105046",
+                    "type": "header",
+                    "content": "Salt Water & Cook Pasta",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859807105050",
+                    "type": "text",
+                    "content": "Once water boils, add 2 tbsp salt.\nAdd 400g spaghetti and stir immediately.\nCook per package directions MINUS 1 minute (al dente).\nBefore draining, reserve 1 cup starchy pasta water.",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  },
+                  {
+                    "id": "339020859807105048",
+                    "type": "image",
+                    "src": "cook-pasta.jpg",
+                    "imageOid": "298945463564894234",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "312/360",
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859807105052",
+                    "type": "text",
+                    "content": "Start pasta about 15 minutes into the simmer so both finish together. The starchy water is liquid gold!",
+                    "fontWeight": "bold",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859807105054",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894234",
+          "filename": "cook-pasta.jpg"
+        }
+      ],
+      "position": {
+        "x": 195,
+        "y": 1260
+      }
+    },
+    {
+      "local_id": "Sauce & Pasta Ready",
+      "oid": "298945463564894235",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "WAIT ALL",
+      "position": {
+        "x": 90,
+        "y": 1365
+      }
+    },
+    {
+      "local_id": "Adjust Seasoning?",
+      "oid": "298945463564894236",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "YES_NO",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000136",
+          "type": "Header",
+          "value": "Taste the Sauce",
+          "font_size": 20,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000137",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000138",
+          "type": "Text",
+          "value": "Remove the bay leaves. Taste the sauce carefully.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000139",
+          "type": "Text",
+          "value": "Does it need more salt, pepper, or a pinch of sugar?",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000140",
+          "type": "YesNoButtons",
+          "value": "Yes, Adjust",
+          "value2": "No, Perfect!"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Yes, Adjust",
+        "no_label": "No, Perfect!",
+        "yes_value": "true",
+        "no_value": "false",
+        "default_selection": "none"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859811299328",
+                    "type": "header",
+                    "content": "Taste the Sauce",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859811299330",
+                    "type": "divider",
+                    "weight": "thick",
+                    "color": "#1e293b",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859811299332",
+                    "type": "text",
+                    "content": "<p>Remove the bay leaves. </p><p>Taste the sauce carefully. </p><p>Does it need more salt, pepper, or a pinch of sugar to balance acidity?</p>",
+                    "align": "center",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 60,
+        "y": 1445
+      }
+    },
+    {
+      "local_id": "Adjust Seasoning",
+      "oid": "298945463564894237",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000143",
+          "type": "Header",
+          "value": "Adjust Seasoning",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000144",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000145",
+          "type": "Text",
+          "value": "Add salt in small pinches, stirring and tasting after each.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000146",
+          "type": "Text",
+          "value": "Add freshly ground black pepper to taste.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000147",
+          "type": "Text",
+          "value": "If too acidic, add a tiny pinch of sugar (1/4 tsp).",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000148",
+          "type": "Text",
+          "value": "Stir well and simmer 1-2 more minutes.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000149",
+          "type": "SmallText",
+          "value": "Season gradually — you can always add more, but can't take it away!",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000150",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859815493632",
+                    "type": "header",
+                    "content": "Adjust Seasoning",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859815493634",
+                    "type": "divider",
+                    "weight": "thick",
+                    "color": "#3b82f6",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859815493636",
+                    "type": "text",
+                    "content": "Add salt in small pinches, stirring and tasting after each. Add freshly ground black pepper to taste. If too acidic, add a tiny pinch of sugar (1/4 tsp). Stir well and simmer 1-2 more minutes.",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-3",
+                "blocks": [
+                  {
+                    "id": "339020859815493638",
+                    "type": "text",
+                    "content": "<strong>Season gradually — you can always add more, but can't take it away!</strong>",
+                    "fontWeight": "normal",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859819687936",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": -20,
+        "y": 1545
+      }
+    },
+    {
+      "local_id": "Continue",
+      "oid": "298945463564894238",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 110,
+        "y": 1640
+      }
+    },
+    {
+      "local_id": "Drain & Combine",
+      "oid": "298945463564894239",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000156",
+          "type": "Header",
+          "value": "Drain & Combine Pasta with Sauce",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000157",
+          "type": "Image",
+          "value": "combine.jpg"
+        },
+        {
+          "oid": "5000000000158",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000159",
+          "type": "Text",
+          "value": "Drain the pasta (save that pasta water!).",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000160",
+          "type": "Text",
+          "value": "Add drained pasta directly into the sauce pot.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000161",
+          "type": "Text",
+          "value": "Toss vigorously over medium heat for 1-2 minutes.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000162",
+          "type": "Text",
+          "value": "Add splashes of reserved pasta water for a silky coating.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000163",
+          "type": "SmallText",
+          "value": "The starch emulsifies with fat, creating that restaurant-quality glossy finish.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000164",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859819687938",
+                    "type": "header",
+                    "content": "Drain & Combine Pasta with Sauce",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859819687942",
+                    "type": "text",
+                    "content": "Drain the pasta (save that pasta water!). Add drained pasta directly into the sauce pot. Toss vigorously over medium heat for 1-2 minutes. Add splashes of reserved pasta water for a silky coating.",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  },
+                  {
+                    "id": "339020859819687944",
+                    "type": "text",
+                    "content": "The starch emulsifies with fat, creating that restaurant-quality glossy finish.",
+                    "fontWeight": "normal",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "md",
+                    "layout": {
+                      "span": {
+                        "base": 2
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "xs"
+                    }
+                  },
+                  {
+                    "id": "339020859819687940",
+                    "type": "image",
+                    "src": "combine.jpg",
+                    "imageOid": "298945463564894240",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "440/256",
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859819687946",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894240",
+          "filename": "combine.jpg"
+        }
+      ],
+      "position": {
+        "x": 80,
+        "y": 1720
+      }
+    },
+    {
+      "local_id": "Plate & Serve",
+      "oid": "298945463564894241",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "USER_INTERACTION",
+      "ui_parameter_specifications": [
+        {
+          "oid": "5000000000167",
+          "type": "Header",
+          "value": "Plate & Serve — Buon Appetito!",
+          "font_size": 22,
+          "align": "center"
+        },
+        {
+          "oid": "5000000000168",
+          "type": "Image",
+          "value": "plate-serve.jpg"
+        },
+        {
+          "oid": "5000000000169",
+          "type": "Divider",
+          "value": ""
+        },
+        {
+          "oid": "5000000000170",
+          "type": "Text",
+          "value": "Divide the pasta into warmed bowls using tongs.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000171",
+          "type": "Text",
+          "value": "Top with freshly grated Parmigiano-Reggiano.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000172",
+          "type": "Text",
+          "value": "Garnish with fresh basil leaves.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000173",
+          "type": "Text",
+          "value": "Serve with crusty bread and the rest of the wine.",
+          "font_size": 15
+        },
+        {
+          "oid": "5000000000174",
+          "type": "SmallText",
+          "value": "Warm your bowls with hot water — keeps the pasta hot longer at the table.",
+          "font_size": 13,
+          "color": "#555555"
+        },
+        {
+          "oid": "5000000000175",
+          "type": "Button",
+          "value": "Done"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859819687948",
+                    "type": "header",
+                    "content": "Plate & Serve — Buon Appetito!",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339020859819687950",
+                    "type": "image",
+                    "src": "plate-serve.jpg",
+                    "imageOid": "298945463564894242",
+                    "objectFit": "cover",
+                    "layout": {
+                      "aspectRatio": "689/267",
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "scalePercent": 50
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339020859819687952",
+                    "type": "text",
+                    "content": "Divide the pasta into warmed bowls using tongs. Top with freshly grated Parmigiano-Reggiano. Garnish with fresh basil leaves. Serve with crusty bread and the rest of the wine.",
+                    "align": "center",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-3",
+                "blocks": [
+                  {
+                    "id": "339020859819687954",
+                    "type": "text",
+                    "content": "<strong>Warm your bowls with hot water — keeps the pasta hot longer at the table.</strong>",
+                    "fontWeight": "normal",
+                    "color": "#555555",
+                    "align": "center",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "sm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footer",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "footer-row-0",
+                "blocks": [
+                  {
+                    "id": "339020859819687956",
+                    "type": "button",
+                    "label": "Done",
+                    "outputValue": "continue",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "298945463564894242",
+          "filename": "plate-serve.jpg"
+        }
+      ],
+      "position": {
+        "x": 80,
+        "y": 1795
+      }
+    },
+    {
+      "local_id": "End",
+      "oid": "298945463564894243",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T20:18:51.785Z",
+      "step_type": "END",
+      "position": {
+        "x": 125,
+        "y": 1880
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "298945463564894209",
+      "to_step_id": "298945463564894210",
+      "connection_id": "298945463564894244"
+    },
+    {
+      "from_step_id": "298945463564894210",
+      "to_step_id": "298945463564894212",
+      "connection_id": "298945463564894245"
+    },
+    {
+      "from_step_id": "298945463564894212",
+      "to_step_id": "298945463564894213",
+      "connection_id": "298945463564894246"
+    },
+    {
+      "from_step_id": "298945463564894212",
+      "to_step_id": "298945463564894215",
+      "connection_id": "298945463564894247"
+    },
+    {
+      "from_step_id": "298945463564894213",
+      "to_step_id": "298945463564894217",
+      "connection_id": "298945463564894248"
+    },
+    {
+      "from_step_id": "298945463564894215",
+      "to_step_id": "298945463564894217",
+      "connection_id": "298945463564894249"
+    },
+    {
+      "from_step_id": "298945463564894217",
+      "to_step_id": "298945463564894218",
+      "connection_id": "298945463564894250"
+    },
+    {
+      "from_step_id": "298945463564894218",
+      "to_step_id": "298945463564894220",
+      "connection_id": "298945463564894251"
+    },
+    {
+      "from_step_id": "298945463564894220",
+      "to_step_id": "298945463564894222",
+      "connection_id": "298945463564894252"
+    },
+    {
+      "from_step_id": "298945463564894222",
+      "to_step_id": "298945463564894224",
+      "connection_id": "298945463564894253"
+    },
+    {
+      "from_step_id": "298945463564894224",
+      "to_step_id": "298945463564894226",
+      "connection_id": "298945463564894254",
+      "source_handle_id": "yes"
+    },
+    {
+      "from_step_id": "298945463564894226",
+      "to_step_id": "298945463564894227",
+      "connection_id": "298945463564894255"
+    },
+    {
+      "from_step_id": "298945463564894224",
+      "to_step_id": "298945463564894227",
+      "connection_id": "298945463564894256",
+      "source_handle_id": "no"
+    },
+    {
+      "from_step_id": "298945463564894227",
+      "to_step_id": "298945463564894228",
+      "connection_id": "298945463564894257"
+    },
+    {
+      "from_step_id": "298945463564894228",
+      "to_step_id": "298945463564894230",
+      "connection_id": "298945463564894258"
+    },
+    {
+      "from_step_id": "298945463564894230",
+      "to_step_id": "298945463564894231",
+      "connection_id": "298945463564894259"
+    },
+    {
+      "from_step_id": "298945463564894230",
+      "to_step_id": "298945463564894233",
+      "connection_id": "298945463564894260"
+    },
+    {
+      "from_step_id": "298945463564894231",
+      "to_step_id": "298945463564894235",
+      "connection_id": "298945463564894261"
+    },
+    {
+      "from_step_id": "298945463564894233",
+      "to_step_id": "298945463564894235",
+      "connection_id": "298945463564894262"
+    },
+    {
+      "from_step_id": "298945463564894235",
+      "to_step_id": "298945463564894236",
+      "connection_id": "298945463564894263"
+    },
+    {
+      "from_step_id": "298945463564894236",
+      "to_step_id": "298945463564894237",
+      "connection_id": "298945463564894264",
+      "source_handle_id": "yes"
+    },
+    {
+      "from_step_id": "298945463564894237",
+      "to_step_id": "298945463564894238",
+      "connection_id": "298945463564894265"
+    },
+    {
+      "from_step_id": "298945463564894236",
+      "to_step_id": "298945463564894238",
+      "connection_id": "298945463564894266",
+      "source_handle_id": "no"
+    },
+    {
+      "from_step_id": "298945463564894238",
+      "to_step_id": "298945463564894239",
+      "connection_id": "298945463564894267"
+    },
+    {
+      "from_step_id": "298945463564894239",
+      "to_step_id": "298945463564894241",
+      "connection_id": "298945463564894268"
+    },
+    {
+      "from_step_id": "298945463564894241",
+      "to_step_id": "298945463564894243",
+      "connection_id": "298945463564894269"
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

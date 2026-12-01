@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ shows a system splash before the app draws: make it the start-up picture's dark blue with no
+         icon, so it leads straight into the Mission Solo picture (Splash.kt) instead of a blown-up icon on white. -->
+    <style name="Theme.Solo" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground">#FF02102A</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>

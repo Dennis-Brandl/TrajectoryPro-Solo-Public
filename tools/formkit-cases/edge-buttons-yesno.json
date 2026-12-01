@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "sections": [
+    {
+      "id": "c1",
+      "role": "content",
+      "rows": [
+        {
+          "id": "r1",
+          "blocks": [
+            {
+              "id": "t1",
+              "type": "text",
+              "content": "Proceed?"
+            },
+            {
+              "id": "b1",
+              "type": "button",
+              "label": "Accept",
+              "outputValue": "true"
+            },
+            {
+              "id": "b2",
+              "type": "button",
+              "label": "Decline",
+              "outputValue": "false"
+            },
+            {
+              "id": "b3",
+              "type": "button",
+              "label": "Retry",
+              "outputValue": "retry"
+            },
+            {
+              "id": "b4",
+              "type": "button",
+              "label": "Yes",
+              "outputValue": "yes-value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "role": "footer",
+      "rows": [
+        {
+          "id": "fr1",
+          "blocks": [
+            {
+              "id": "fb1",
+              "type": "button",
+              "label": "Back",
+              "outputValue": "back",
+              "emphasis": "secondary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "5.0",
+  "display_style": "bpmn",
+  "local_id": "Test Sync 2",
+  "oid": "33bdf338-3680-4fa2-8a43-c5857e7c058c",
+  "description": "Grab the single use resource at start,and release at the end of the step.  Test the SYNC MESSAGE function waiting until the message is received.  Test the GATE on the SimpleActionType  Value from the Cross Workflow Sync. Use Mission Actions to set the value",
+  "version": "1.0.0",
+  "last_modified_date": "2026-11-02T15:56:47.742Z",
+  "state": "Draft",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "307895563272081408",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:56:48.703Z",
+      "step_type": "START",
+      "position": {
+        "x": 480,
+        "y": 370
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "307895576995844096",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:56:48.703Z",
+      "step_type": "END",
+      "position": {
+        "x": 1200,
+        "y": 370
+      }
+    },
+    {
+      "local_id": "Ready to Start",
+      "oid": "307895608012722176",
+      "description": "Grab the single use resource at start,and release at the end of the step.",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:56:48.703Z",
+      "step_type": "USER_INTERACTION",
+      "resource_command_specifications": [
+        {
+          "oid": "322088802350792704",
+          "command_type": "Acquire",
+          "resource_name": "SingleUse",
+          "resource_source_type": "environment",
+          "resource_source_oid": "bf68a9c8-e81f-47d1-b760-8678928a2876",
+          "amount": 1
+        },
+        {
+          "oid": "322088813641859072",
+          "command_type": "Release",
+          "resource_name": "SingleUse",
+          "resource_source_type": "environment",
+          "resource_source_oid": "bf68a9c8-e81f-47d1-b760-8678928a2876",
+          "amount": 1
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "Name",
+          "oid": "307966745258229760",
+          "description": "",
+          "target": "TransferData.Name"
+        },
+        {
+          "id": "Address",
+          "oid": "307966766506573824",
+          "description": "",
+          "target": "TransferData.Address"
+        },
+        {
+          "id": "PhoneNumber",
+          "oid": "307966789650743296",
+          "description": "",
+          "target": "TransferData.PhoneNumber"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339054192364617730",
+                    "type": "text",
+                    "content": "<p><strong>Ready to start SYNC tests.</strong></p><p><strong>The first test is just a plain SYNCHRONIZE with a partner workflow.</strong></p>",
+                    "fontWeight": "normal",
+                    "align": "center",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 8
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "lg"
+                    }
+                  },
+                  {
+                    "id": "339054192364617738",
+                    "type": "image",
+                    "src": "Thing 2.png",
+                    "imageOid": "307989824806060033",
+                    "layout": {
+                      "aspectRatio": "302/259",
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "scalePercent": 45
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339054192364617732",
+                    "type": "textInput",
+                    "fieldName": "Text_554624",
+                    "label": "Name",
+                    "placeholder": "Enter text...",
+                    "required": true,
+                    "outputParameter": "Name",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339054192364617734",
+                    "type": "textInput",
+                    "fieldName": "Text_531008",
+                    "label": "Address",
+                    "placeholder": "Address",
+                    "required": true,
+                    "outputParameter": "Address",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-3",
+                "blocks": [
+                  {
+                    "id": "339054192364617736",
+                    "type": "textInput",
+                    "fieldName": "Text_935424",
+                    "label": "Phone Number",
+                    "placeholder": "555-1212",
+                    "required": true,
+                    "inputMode": "phone",
+                    "outputParameter": "PhoneNumber",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375673491472515073",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375673491472515074",
+                "blocks": [
+                  {
+                    "id": "375673491472515072",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "307989824806060033",
+          "filename": "Thing 2.png"
+        }
+      ],
+      "position": {
+        "x": 530,
+        "y": 355
+      }
+    },
+    {
+      "local_id": "Wait for Sync Partner",
+      "oid": "307895713050677248",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:56:48.703Z",
+      "step_type": "USER_INTERACTION",
+      "resource_command_specifications": [
+        {
+          "oid": "307962570206085120",
+          "command_type": "Synchronize",
+          "resource_name": "SyncAlone",
+          "resource_source_type": "environment",
+          "resource_source_oid": "bf68a9c8-e81f-47d1-b760-8678928a2876",
+          "amount": 1
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339054192368812036",
+                    "type": "image",
+                    "src": "Thing 2.png",
+                    "imageOid": "307990143648661505",
+                    "layout": {
+                      "aspectRatio": "200/200",
+                      "span": {
+                        "base": 3
+                      }
+                    },
+                    "scalePercent": 50
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339054192368812034",
+                    "type": "text",
+                    "content": "<p>Should only be here if partner finished their first step. </p>",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375673571483058177",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375673571483058178",
+                "blocks": [
+                  {
+                    "id": "375673571483058176",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "307990143648661505",
+          "filename": "Thing 2.png"
+        }
+      ],
+      "position": {
+        "x": 775,
+        "y": 355
+      }
+    },
+    {
+      "local_id": "Look at Received Data",
+      "oid": "307996999829966848",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:56:48.703Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "FullInfo",
+          "oid": "307997669437997056",
+          "description": "",
+          "default_value": "TransferData",
+          "value_type": "property"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339054192368812040",
+                    "type": "text",
+                    "content": "<p>Final Received Data:</p><p>{{FullInfo}}</p><p></p><p></p>",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12,
+                        "phone": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "375674288520298496",
+                "blocks": [
+                  {
+                    "id": "339054192368812042",
+                    "type": "image",
+                    "src": "Finish.jpg",
+                    "imageOid": "309035044154900481",
+                    "layout": {
+                      "aspectRatio": "352/280",
+                      "span": {
+                        "base": 12,
+                        "phone": 12
+                      }
+                    },
+                    "scalePercent": 45
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375674161055399937",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375674161055399938",
+                "blocks": [
+                  {
+                    "id": "375674161055399936",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "309035044154900481",
+          "filename": "Finish.jpg"
+        }
+      ],
+      "position": {
+        "x": 940,
+        "y": 465
+      }
+    },
+    {
+      "local_id": "Wait for Received Message",
+      "oid": "307997307519913984",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:56:48.703Z",
+      "step_type": "USER_INTERACTION",
+      "resource_command_specifications": [
+        {
+          "oid": "307997378319745024",
+          "command_type": "Receive",
+          "resource_name": "SyncMessage",
+          "resource_source_type": "environment",
+          "resource_source_oid": "bf68a9c8-e81f-47d1-b760-8678928a2876",
+          "amount": 1,
+          "target": "TransferData"
+        }
+      ],
+      "input_parameter_specifications": [
+        {
+          "id": "ReceivedData",
+          "oid": "308251274724245504",
+          "description": "",
+          "default_value": "TransferData",
+          "value_type": "property"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339054192368812048",
+                    "type": "text",
+                    "content": "<p>Should only get here after partner has sent data:</p><p>{{ReceivedData}}</p><p></p>",
+                    "align": "center",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 8
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "xl"
+                    }
+                  },
+                  {
+                    "id": "339054192368812046",
+                    "type": "image",
+                    "src": "Thing 2.png",
+                    "imageOid": "307997449123790849",
+                    "layout": {
+                      "aspectRatio": "205/324",
+                      "span": {
+                        "base": 4
+                      }
+                    },
+                    "scalePercent": 30
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375673643776081921",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375673643776081922",
+                "blocks": [
+                  {
+                    "id": "375673643776081920",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "form_element_images": [
+        {
+          "image_oid": "307997449123790849",
+          "filename": "Thing 2.png"
+        }
+      ],
+      "position": {
+        "x": 775,
+        "y": 465
+      }
+    },
+    {
+      "local_id": "PARALLEL",
+      "oid": "375442343785943040",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:56:48.703Z",
+      "step_type": "PARALLEL",
+      "position": {
+        "x": 700,
+        "y": 360
+      }
+    },
+    {
+      "local_id": "WAIT ALL",
+      "oid": "375442407673581568",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T15:56:48.703Z",
+      "step_type": "WAIT ALL",
+      "position": {
+        "x": 1135,
+        "y": 360
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "307895563272081408",
+      "to_step_id": "307895608012722176"
+    },
+    {
+      "from_step_id": "307895608012722176",
+      "to_step_id": "375442343785943040"
+    },
+    {
+      "from_step_id": "375442343785943040",
+      "to_step_id": "307895713050677248"
+    },
+    {
+      "from_step_id": "375442343785943040",
+      "to_step_id": "307997307519913984"
+    },
+    {
+      "from_step_id": "307895713050677248",
+      "to_step_id": "375442407673581568"
+    },
+    {
+      "from_step_id": "307997307519913984",
+      "to_step_id": "307996999829966848"
+    },
+    {
+      "from_step_id": "307996999829966848",
+      "to_step_id": "375442407673581568"
+    },
+    {
+      "from_step_id": "375442407673581568",
+      "to_step_id": "307895576995844096"
+    }
+  ],
+  "value_property_specifications": [
+    {
+      "name": "TransferData",
+      "oid": "307965574195970048",
+      "entries": [
+        {
+          "name": "Name",
+          "value": "None"
+        },
+        {
+          "name": "Description",
+          "value": ""
+        },
+        {
+          "name": "Address",
+          "value": "None"
+        },
+        {
+          "name": "PhoneNumber",
+          "value": "0"
+        },
+        {
+          "name": "CountValue",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "name": "SecondaryData",
+      "oid": "350661627562950656",
+      "entries": [
+        {
+          "name": "MessageText",
+          "value": ""
+        },
+        {
+          "name": "MessageID",
+          "value": ""
+        },
+        {
+          "name": "TargetName",
+          "value": ""
+        },
+        {
+          "name": "Description",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "environment_specifications": [
+    {
+      "local_id": "Cross Workflow Sync",
+      "oid": "bf68a9c8-e81f-47d1-b760-8678928a2876",
+      "version": "1.0.0",
+      "last_modified_date": "2026-10-21T13:14:00.870Z",
+      "library_name": "First Environment Library",
+      "library_oid": "68d51585-9f25-4c10-91f3-b14d00b5f472",
+      "state": "Draft",
+      "included_actions": [],
+      "action_property_specifications": [
+        {
+          "name": "SimpleActionType",
+          "oid": "354399105851588608",
+          "entries": [
+            {
+              "name": "Value",
+              "value": "0"
+            },
+            {
+              "name": "Description",
+              "value": "Value of 0 or 1 to test a GATE"
+            }
+          ]
+        }
+      ],
+      "resource_property_specifications": [
+        {
+          "name": "SingleUse",
+          "resource_type": "binary exclusive use",
+          "scope": "environment",
+          "description": "This is used across workflows to test ACQUIRE/RELEASE across workflows"
+        },
+        {
+          "name": "SyncAlone",
+          "resource_type": "sync",
+          "scope": "environment",
+          "description": "SYNC resource for testing simple sync across workflows"
+        },
+        {
+          "name": "SyncMessage",
+          "resource_type": "sync",
+          "scope": "environment",
+          "description": "SYNC Resources used to test sending and receive a Value Property across workfloews"
+        }
+      ],
+      "action_server_specifications": [
+        {
+          "name": "Local Host  Test Server",
+          "uri": "http://mission-autopilot-server:3002",
+          "connection_type": "REST"
+        }
+      ]
+    }
+  ]
+}

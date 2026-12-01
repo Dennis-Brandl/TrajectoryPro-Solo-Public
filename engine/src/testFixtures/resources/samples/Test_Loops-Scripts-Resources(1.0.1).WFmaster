@@ -1,0 +1,3788 @@
+{
+  "schemaVersion": "5.0",
+  "local_id": "Test Loops-Scripts-Resources",
+  "oid": "220b75f2-1be5-4982-be26-4c54ec4efa8d",
+  "description": "Test of loops, Scripts, and Resources. It illustrates one method for looping, using a SCRIPT to count down and count up a value property. ",
+  "version": "1.0.1",
+  "last_modified_date": "2026-11-02T19:27:44.907Z",
+  "state": "Draft",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "305074740597379072",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:27:47.976Z",
+      "step_type": "START",
+      "position": {
+        "x": 505,
+        "y": 155
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "305074749111816192",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:27:47.976Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 490,
+        "y": 235
+      }
+    },
+    {
+      "local_id": "Continue",
+      "oid": "305074781001109504",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:27:47.976Z",
+      "step_type": "YES_NO",
+      "input_parameter_specifications": [
+        {
+          "id": "UpCounter",
+          "oid": "305075622990839808",
+          "description": "",
+          "default_value": "Counter.UpCounter",
+          "value_type": "property"
+        },
+        {
+          "id": "DownCounter",
+          "oid": "305075678682808320",
+          "description": "",
+          "default_value": "Counter.DownCounter",
+          "value_type": "property"
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "FinalText",
+          "oid": "305411591489191936",
+          "description": "",
+          "target": "FinalText"
+        }
+      ],
+      "ui_parameter_specifications": [
+        {
+          "oid": "314869615727476736",
+          "type": "YesNoButtons",
+          "value": "Continue Looping",
+          "value2": "Start Resource Tests"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Continue Looping",
+        "no_label": "Start Resource Tests",
+        "yes_value": "true",
+        "no_value": "false"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "345624696475090945",
+                "blocks": [
+                  {
+                    "id": "345624696475090944",
+                    "type": "header",
+                    "content": "Check the Script Counter Values",
+                    "fontWeight": "bold",
+                    "size": "2xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "align": "center",
+                    "sizeAt": {
+                      "phone": "xl"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339037456126967814",
+                    "type": "text",
+                    "content": "<p><span style=\"color: rgb(12, 113, 78);\">The Loop <strong><em>CountUp </em></strong>Counter is:</span></p><p>{{UpCounter}}</p><p><span style=\"color: rgb(59, 130, 246);\">The Loop <strong><em>CountDown </em></strong>Counter is:</span></p><p>{{DownCounter}}</p>",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339037456126967816",
+                    "type": "textarea",
+                    "fieldName": "Text_174400",
+                    "label": "Text for final check",
+                    "placeholder": "Enter text...",
+                    "rows": 4,
+                    "outputParameter": "FinalText",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-2",
+                "blocks": [
+                  {
+                    "id": "339037456126967812",
+                    "type": "text",
+                    "content": "<strong>CONTINUE LOOPING?</strong>",
+                    "fontWeight": "normal",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "xl"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375724938717298689",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375724938717298690",
+                "blocks": [
+                  {
+                    "id": "375724938717298688",
+                    "type": "button",
+                    "label": "",
+                    "job": "yes",
+                    "outputValue": "true",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e"
+                  },
+                  {
+                    "id": "375724950499098624",
+                    "type": "button",
+                    "label": "",
+                    "job": "no",
+                    "outputValue": "false",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#3b82f6"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 460,
+        "y": 330
+      }
+    },
+    {
+      "local_id": "Display Loop Counters",
+      "oid": "305074803612602368",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:27:47.976Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "UpCounter",
+          "oid": "305079253244837888",
+          "description": "",
+          "default_value": "Counter.UpCounter",
+          "value_type": "property"
+        },
+        {
+          "id": "DownCounter",
+          "oid": "305079334496894976",
+          "description": "",
+          "default_value": "Counter.DownCounter",
+          "value_type": "property"
+        },
+        {
+          "id": "FinalText",
+          "oid": "305411647009193984",
+          "description": "",
+          "default_value": "FinalText",
+          "value_type": "property"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339037456126967820",
+                    "type": "text",
+                    "content": "<p>Up Counter:</p><p>{{UpCounter}}</p><p>Down Counter:</p><p>{{DownCounter}}</p><p>Final Text:</p><p>{{FinalText}}</p>",
+                    "size": "xl",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      }
+                    },
+                    "sizeAt": {
+                      "phone": "md"
+                    }
+                  },
+                  {
+                    "id": "339037456131162112",
+                    "type": "video",
+                    "src": "https://www.youtube.com/watch?v=72ugdkB7oQ4",
+                    "layout": {
+                      "aspectRatio": "600/304",
+                      "span": {
+                        "base": 6
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375725221702795265",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375725221702795266",
+                "blocks": [
+                  {
+                    "id": "375725221702795264",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 550,
+        "y": 410
+      }
+    },
+    {
+      "local_id": "Countup and Countdown",
+      "oid": "305074822906400768",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:27:47.976Z",
+      "step_type": "SCRIPT",
+      "input_parameter_specifications": [
+        {
+          "id": "UpCounter",
+          "oid": "305075744671793152",
+          "description": "",
+          "default_value": "Counter.UpCounter",
+          "value_type": "property"
+        },
+        {
+          "id": "DownCounter",
+          "oid": "305075783733346304",
+          "description": "",
+          "default_value": "Counter.DownCounter",
+          "value_type": "property"
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "CountedUp",
+          "oid": "305075822660681728",
+          "description": "",
+          "target": "Counter.UpCounter"
+        },
+        {
+          "id": "CountedDown",
+          "oid": "305075872400932864",
+          "description": "",
+          "target": "Counter.DownCounter"
+        }
+      ],
+      "script_config": {
+        "language": "javascript",
+        "source": "// Auto-generated script template\n\n//INPUT: UpCounter\n//INPUT: DownCounter\n\n//OUTPUT: output.CountedUp\n//OUTPUT: output.CountedDown\n\nlet cUP = Number (UpCounter);\nlet cDown = Number (DownCounter);\n\noutput.CountedUp = String(cUP+1);\noutput.CountedDown = String(cDown-1);\n\nreturn true;"
+      },
+      "position": {
+        "x": 370,
+        "y": 410
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "305074922965716992",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:27:47.976Z",
+      "step_type": "END",
+      "position": {
+        "x": 595,
+        "y": 605
+      }
+    },
+    {
+      "local_id": "Test Multiple Resource Types",
+      "oid": "314869908259229696",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T19:27:47.976Z",
+      "step_type": "WORKFLOW PROXY",
+      "position": {
+        "x": 550,
+        "y": 510
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "305074781001109504",
+      "to_step_id": "305074822906400768",
+      "source_handle_id": "yes"
+    },
+    {
+      "from_step_id": "305074781001109504",
+      "to_step_id": "305074803612602368",
+      "source_handle_id": "no"
+    },
+    {
+      "from_step_id": "305074740597379072",
+      "to_step_id": "305074749111816192"
+    },
+    {
+      "from_step_id": "305074749111816192",
+      "to_step_id": "305074781001109504"
+    },
+    {
+      "from_step_id": "305074822906400768",
+      "to_step_id": "305074749111816192",
+      "waypoints": [
+        {
+          "x": -220,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "from_step_id": "305074803612602368",
+      "to_step_id": "314869908259229696"
+    },
+    {
+      "from_step_id": "314869908259229696",
+      "to_step_id": "305074922965716992"
+    }
+  ],
+  "value_property_specifications": [
+    {
+      "name": "Counter",
+      "oid": "305075200024641536",
+      "entries": [
+        {
+          "name": "UpCounter",
+          "value": "1"
+        },
+        {
+          "name": "Description",
+          "value": ""
+        },
+        {
+          "name": "DownCounter",
+          "value": "100"
+        }
+      ]
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "children": [
+    {
+      "schemaVersion": "5.0",
+      "local_id": "Test Multiple Resource Types-1",
+      "oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+      "description": "This uses Workflow Resources, and tests single use, countable, and named resources.  ",
+      "version": "1.0.1",
+      "state": "Draft",
+      "library_name": "Workflow Test Library",
+      "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+      "last_modified_date": "2026-07-24T13:33:48.651Z",
+      "steps": [
+        {
+          "local_id": "START",
+          "oid": "e7fbc9d1-739b-48aa-b8a3-b36bf349e909",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.977Z",
+          "step_type": "START",
+          "position": {
+            "x": 695,
+            "y": 95
+          }
+        },
+        {
+          "local_id": "END",
+          "oid": "2f317e93-e5b3-4c11-bcf6-086259664bf5",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.977Z",
+          "step_type": "END",
+          "position": {
+            "x": 700,
+            "y": 895
+          }
+        },
+        {
+          "local_id": "PARALLEL",
+          "oid": "062e4658-99d9-4378-a949-5eea712cf88e",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.977Z",
+          "step_type": "PARALLEL",
+          "position": {
+            "x": 680,
+            "y": 145
+          }
+        },
+        {
+          "local_id": "Test Single Use Resource 1",
+          "oid": "9125fdc3-a035-46c0-bb39-ca0b0cdae2b5",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.977Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308286247833436160",
+              "command_type": "Acquire",
+              "resource_name": "LibrarySingleUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1
+            },
+            {
+              "oid": "308286272697270272",
+              "command_type": "Release",
+              "resource_name": "LibrarySingleUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456185688066",
+                        "type": "text",
+                        "content": "<p>Acquire the single use resource before step start, and release at step end. </p>",
+                        "fontWeight": "bold",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456185688068",
+                        "type": "image",
+                        "src": "Acquire Resources.jpg",
+                        "imageOid": "308286579867123713",
+                        "layout": {
+                          "aspectRatio": "568/392",
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "308286579867123713",
+              "filename": "Acquire Resources.jpg"
+            }
+          ],
+          "position": {
+            "x": 340,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "PARALLEL",
+          "oid": "a73ae9bf-21d6-4bd4-92b2-76faae401003",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.977Z",
+          "step_type": "PARALLEL",
+          "position": {
+            "x": 435,
+            "y": 235
+          }
+        },
+        {
+          "local_id": "Test Single Use Resource 2",
+          "oid": "5ae2314b-1060-41f4-8915-4ac8d666a742",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.977Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308286762625531904",
+              "command_type": "Acquire",
+              "resource_name": "LibrarySingleUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1
+            },
+            {
+              "oid": "308286778215759872",
+              "command_type": "Release",
+              "resource_name": "LibrarySingleUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456185688072",
+                        "type": "text",
+                        "content": "<p><span style=\"font-family: &quot;Courier New&quot;, Courier, monospace;\"><strong>Acquire the single use resource before step start, and release at step end.</strong></span></p>",
+                        "align": "center",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456185688074",
+                        "type": "image",
+                        "src": "Now its your turn.jpg",
+                        "imageOid": "308287046760267777",
+                        "layout": {
+                          "aspectRatio": "392/336",
+                          "span": {
+                            "base": 4
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "308287046760267777",
+              "filename": "Now its your turn.jpg"
+            }
+          ],
+          "position": {
+            "x": 465,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "WAIT ALL",
+          "oid": "cb25df35-4ffd-42df-a7b9-792de4a9e2c8",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.977Z",
+          "step_type": "WAIT ALL",
+          "position": {
+            "x": 435,
+            "y": 705
+          }
+        },
+        {
+          "local_id": "Start the Countable Use Test",
+          "oid": "6d5f6e1a-77e3-4c3f-8ffb-b8f7b0623346",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456185688078",
+                        "type": "image",
+                        "src": "Count to 5 Coloring.jpg",
+                        "imageOid": "308289865236086785",
+                        "layout": {
+                          "aspectRatio": "544/496",
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "308289865236086785",
+              "filename": "Count to 5 Coloring.jpg"
+            }
+          ],
+          "position": {
+            "x": 650,
+            "y": 235
+          }
+        },
+        {
+          "local_id": "PARALLEL",
+          "oid": "49a83b96-29c3-461b-97b8-f96bd7a7c38a",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "PARALLEL",
+          "position": {
+            "x": 680,
+            "y": 300
+          }
+        },
+        {
+          "local_id": "Grab 20 then Release 15",
+          "oid": "22c320fa-257d-4672-9049-87ec1b3d3c9f",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308288892417605632",
+              "command_type": "Acquire Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 20
+            },
+            {
+              "oid": "308288928350208000",
+              "command_type": "Release Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 15
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456185688082",
+                        "type": "text",
+                        "content": "<p>Take 20, </p><p>Release 15</p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456185688084",
+                        "type": "image",
+                        "src": "Counting Numbers.jpg",
+                        "imageOid": "308290139543568385",
+                        "layout": {
+                          "aspectRatio": "394/243",
+                          "span": {
+                            "base": 4
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "308290139543568385",
+              "filename": "Counting Numbers.jpg"
+            }
+          ],
+          "position": {
+            "x": 590,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "Try and Grad 10",
+          "oid": "b973eb6f-d371-4955-9c28-7a6a3147fb64",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308289080842518528",
+              "command_type": "Acquire Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 10
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456194076674",
+                        "type": "text",
+                        "content": "<p>Try and grab 10</p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 715,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "Release Final 5",
+          "oid": "bfa3d060-fe2d-4d20-a399-8e0a01af52a4",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308290429726490624",
+              "command_type": "Release Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 5
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456194076678",
+                        "type": "text",
+                        "content": "<p>Release 5</p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456194076680",
+                        "type": "image",
+                        "src": "Release Me.jpg",
+                        "imageOid": "309036662308995073",
+                        "layout": {
+                          "aspectRatio": "264/408",
+                          "span": {
+                            "base": 3
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "309036662308995073",
+              "filename": "Release Me.jpg"
+            }
+          ],
+          "position": {
+            "x": 590,
+            "y": 480
+          }
+        },
+        {
+          "local_id": "Release 10 at end of step",
+          "oid": "276bd08d-b982-4c66-968b-2b814c22aa31",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308289727977488384",
+              "command_type": "Release Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 10
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456194076684",
+                        "type": "text",
+                        "content": "<p>Release 10 at the end of this step</p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456194076686",
+                        "type": "image",
+                        "src": "Release Me.png",
+                        "imageOid": "309037344298631169",
+                        "layout": {
+                          "aspectRatio": "512/416",
+                          "span": {
+                            "base": 6
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "309037344298631169",
+              "filename": "Release Me.png"
+            }
+          ],
+          "position": {
+            "x": 715,
+            "y": 480
+          }
+        },
+        {
+          "local_id": "WAIT ALL",
+          "oid": "9da80383-4293-44d8-b53a-84195761c361",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "WAIT ALL",
+          "position": {
+            "x": 685,
+            "y": 805
+          }
+        },
+        {
+          "local_id": "Start the Named Resource Test",
+          "oid": "09a1c56b-816d-40b4-95c6-c7fe52dc6b70",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456194076690",
+                        "type": "image",
+                        "src": "Whats in a name.png",
+                        "imageOid": "309037548661899265",
+                        "layout": {
+                          "aspectRatio": "427/256",
+                          "span": {
+                            "base": 6
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "309037548661899265",
+              "filename": "Whats in a name.png"
+            }
+          ],
+          "position": {
+            "x": 920,
+            "y": 235
+          }
+        },
+        {
+          "local_id": "PARALLEL",
+          "oid": "1cd21010-6181-4fc1-b7cb-4f94026a16c8",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "PARALLEL",
+          "position": {
+            "x": 950,
+            "y": 300
+          }
+        },
+        {
+          "local_id": "Get First Named Resource",
+          "oid": "5e329a5e-2519-44f1-85ea-9c865d076fec",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308319791028895744",
+              "command_type": "Acquire",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1,
+              "target": "NamedResource.First"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name1",
+              "oid": "308319826579816448",
+              "description": "",
+              "default_value": "NamedResource.First",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198270978",
+                        "type": "text",
+                        "content": "<p>Got named resource:</p><p><span data-param-chip=\"Name1\"></span></p>",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 855,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "Get Second Named Resource",
+          "oid": "f4b0f777-94d2-4ae7-9b83-efae8389ae8d",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308321269588164608",
+              "command_type": "Acquire",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1,
+              "target": "NamedResource.Second"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name2",
+              "oid": "308321626829619200",
+              "description": "",
+              "default_value": "NamedResource.Second",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198270982",
+                        "type": "text",
+                        "content": "<p>Right Side, </p><p>Acquire Named Resource:</p><p><span data-param-chip=\"Name2\"></span></p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 985,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "Test Shared Use Resource 1",
+          "oid": "74b5f49a-66b6-4e4d-bfa0-810b82f554b0",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308319511444979712",
+              "command_type": "Acquire",
+              "resource_name": "LibrarySharedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1
+            },
+            {
+              "oid": "308319536631775232",
+              "command_type": "Release",
+              "resource_name": "LibrarySharedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198270986",
+                        "type": "text",
+                        "content": "<p>Test of Shared Resource, acquiring one, should not have to wait for resource.</p>",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456198270988",
+                        "type": "image",
+                        "src": "Time and Tide wait for no one.png",
+                        "imageOid": "309035791760228353",
+                        "layout": {
+                          "aspectRatio": "427/256",
+                          "span": {
+                            "base": 6
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "309035791760228353",
+              "filename": "Time and Tide wait for no one.png"
+            }
+          ],
+          "position": {
+            "x": 340,
+            "y": 480
+          }
+        },
+        {
+          "local_id": "Test Shared Use Resource 2",
+          "oid": "1992cfce-0307-456f-a09b-d26484086ab7",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308319390636441600",
+              "command_type": "Release",
+              "resource_name": "LibrarySharedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1
+            },
+            {
+              "oid": "308319568768532480",
+              "command_type": "Acquire",
+              "resource_name": "LibrarySharedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198270992",
+                        "type": "text",
+                        "content": "<p>Acquire <em><u>Shared Resource</u></em>, should <strong>never </strong>have to wait.</p>",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 465,
+            "y": 480
+          }
+        },
+        {
+          "local_id": "Get Third Named Resource",
+          "oid": "e86ea229-e49c-4a4c-be88-34afe4618be1",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308321318997065728",
+              "command_type": "Acquire",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1,
+              "target": "NamedResource.Third"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name3",
+              "oid": "308321662766415872",
+              "description": "",
+              "default_value": "NamedResource.Third",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198270996",
+                        "type": "text",
+                        "content": "<p>Got third named resource:</p><p><span data-param-chip=\"Name3\"></span></p>",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 855,
+            "y": 460
+          }
+        },
+        {
+          "local_id": "Release First Named Resource",
+          "oid": "ed00d60e-48e0-464e-b4f6-36ec7559dda2",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308321909718646784",
+              "command_type": "Release",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1,
+              "target": "NamedResource.First"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name1",
+              "oid": "308323230286872576",
+              "description": "",
+              "default_value": ""
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198271000",
+                        "type": "text",
+                        "content": "<p>Release Named Input:</p><p><span style=\"font-size: 36px;\"><span data-param-chip=\"Name1\"></span></span></p><p></p>",
+                        "fontWeight": "bold",
+                        "color": "#22c55e",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 850,
+            "y": 530
+          }
+        },
+        {
+          "local_id": "Try and Get Fourth Named Resource",
+          "oid": "1bb9ac47-3e63-4d83-9c15-044cde417bfc",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308321364320714752",
+              "command_type": "Acquire",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1,
+              "target": "NamedResource.Fourth"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name4",
+              "oid": "308321724825337856",
+              "description": "",
+              "default_value": "NamedResource.Fourth",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198271004",
+                        "type": "text",
+                        "content": "<p>Got fourth named resource:</p><p><span data-param-chip=\"Name4\"></span></p><p>This should stall until a named resource is released.</p>",
+                        "fontWeight": "bold",
+                        "align": "right",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 985,
+            "y": 460
+          }
+        },
+        {
+          "local_id": "Release Third Named Resource",
+          "oid": "32e75265-78b2-49cd-bbdb-9d8a0a1b12c1",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308322030174863360",
+              "command_type": "Release",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1,
+              "target": "NamedResource.Third"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name",
+              "oid": "309038379775819776",
+              "description": "",
+              "default_value": "NamedResource.Third",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198271008",
+                        "type": "text",
+                        "content": "<p>Release Third Named Resource</p><p><span data-param-chip=\"Name\"></span></p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 855,
+            "y": 600
+          }
+        },
+        {
+          "local_id": "Release Second Named Resource",
+          "oid": "949514b8-014e-4a58-91a4-4ef99f4c4360",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308322253987119104",
+              "command_type": "Release",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1,
+              "target": "NamedResource.Second"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name",
+              "oid": "309038931989495808",
+              "description": "",
+              "default_value": "NamedResource.Second",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198271012",
+                        "type": "text",
+                        "content": "<p>Release Second Named Resource:</p><p><span data-param-chip=\"Name\"></span></p>",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 985,
+            "y": 530
+          }
+        },
+        {
+          "local_id": "Release Fourth Named Resource",
+          "oid": "6545a6a3-52bb-4cd5-82db-22344feea9b5",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308322253987119105",
+              "command_type": "Release",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "61e6f1a2-fabe-4eba-9205-a485a19e192c",
+              "amount": 1,
+              "target": "NamedResource.Fourth"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name",
+              "oid": "309039168556630016",
+              "description": "",
+              "default_value": "NamedResource.Fourth",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456198271016",
+                        "type": "text",
+                        "content": "<p>Release fourth named resource:</p><p><span data-param-chip=\"Name\"></span></p>",
+                        "fontWeight": "bold",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 985,
+            "y": 600
+          }
+        },
+        {
+          "local_id": "WAIT ALL",
+          "oid": "2137a8ba-a25b-4adb-8b2e-136d376b6e26",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "WAIT ALL",
+          "position": {
+            "x": 945,
+            "y": 705
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from_step_id": "e7fbc9d1-739b-48aa-b8a3-b36bf349e909",
+          "to_step_id": "062e4658-99d9-4378-a949-5eea712cf88e"
+        },
+        {
+          "from_step_id": "062e4658-99d9-4378-a949-5eea712cf88e",
+          "to_step_id": "a73ae9bf-21d6-4bd4-92b2-76faae401003"
+        },
+        {
+          "from_step_id": "a73ae9bf-21d6-4bd4-92b2-76faae401003",
+          "to_step_id": "9125fdc3-a035-46c0-bb39-ca0b0cdae2b5"
+        },
+        {
+          "from_step_id": "a73ae9bf-21d6-4bd4-92b2-76faae401003",
+          "to_step_id": "5ae2314b-1060-41f4-8915-4ac8d666a742"
+        },
+        {
+          "from_step_id": "6d5f6e1a-77e3-4c3f-8ffb-b8f7b0623346",
+          "to_step_id": "49a83b96-29c3-461b-97b8-f96bd7a7c38a"
+        },
+        {
+          "from_step_id": "062e4658-99d9-4378-a949-5eea712cf88e",
+          "to_step_id": "6d5f6e1a-77e3-4c3f-8ffb-b8f7b0623346"
+        },
+        {
+          "from_step_id": "49a83b96-29c3-461b-97b8-f96bd7a7c38a",
+          "to_step_id": "22c320fa-257d-4672-9049-87ec1b3d3c9f"
+        },
+        {
+          "from_step_id": "22c320fa-257d-4672-9049-87ec1b3d3c9f",
+          "to_step_id": "bfa3d060-fe2d-4d20-a399-8e0a01af52a4"
+        },
+        {
+          "from_step_id": "49a83b96-29c3-461b-97b8-f96bd7a7c38a",
+          "to_step_id": "b973eb6f-d371-4955-9c28-7a6a3147fb64"
+        },
+        {
+          "from_step_id": "b973eb6f-d371-4955-9c28-7a6a3147fb64",
+          "to_step_id": "276bd08d-b982-4c66-968b-2b814c22aa31"
+        },
+        {
+          "from_step_id": "bfa3d060-fe2d-4d20-a399-8e0a01af52a4",
+          "to_step_id": "9da80383-4293-44d8-b53a-84195761c361"
+        },
+        {
+          "from_step_id": "cb25df35-4ffd-42df-a7b9-792de4a9e2c8",
+          "to_step_id": "9da80383-4293-44d8-b53a-84195761c361"
+        },
+        {
+          "from_step_id": "276bd08d-b982-4c66-968b-2b814c22aa31",
+          "to_step_id": "9da80383-4293-44d8-b53a-84195761c361"
+        },
+        {
+          "from_step_id": "9da80383-4293-44d8-b53a-84195761c361",
+          "to_step_id": "2f317e93-e5b3-4c11-bcf6-086259664bf5"
+        },
+        {
+          "from_step_id": "062e4658-99d9-4378-a949-5eea712cf88e",
+          "to_step_id": "09a1c56b-816d-40b4-95c6-c7fe52dc6b70"
+        },
+        {
+          "from_step_id": "09a1c56b-816d-40b4-95c6-c7fe52dc6b70",
+          "to_step_id": "1cd21010-6181-4fc1-b7cb-4f94026a16c8"
+        },
+        {
+          "from_step_id": "9125fdc3-a035-46c0-bb39-ca0b0cdae2b5",
+          "to_step_id": "74b5f49a-66b6-4e4d-bfa0-810b82f554b0"
+        },
+        {
+          "from_step_id": "5ae2314b-1060-41f4-8915-4ac8d666a742",
+          "to_step_id": "1992cfce-0307-456f-a09b-d26484086ab7"
+        },
+        {
+          "from_step_id": "1992cfce-0307-456f-a09b-d26484086ab7",
+          "to_step_id": "cb25df35-4ffd-42df-a7b9-792de4a9e2c8"
+        },
+        {
+          "from_step_id": "74b5f49a-66b6-4e4d-bfa0-810b82f554b0",
+          "to_step_id": "cb25df35-4ffd-42df-a7b9-792de4a9e2c8"
+        },
+        {
+          "from_step_id": "1cd21010-6181-4fc1-b7cb-4f94026a16c8",
+          "to_step_id": "5e329a5e-2519-44f1-85ea-9c865d076fec"
+        },
+        {
+          "from_step_id": "1cd21010-6181-4fc1-b7cb-4f94026a16c8",
+          "to_step_id": "f4b0f777-94d2-4ae7-9b83-efae8389ae8d"
+        },
+        {
+          "from_step_id": "5e329a5e-2519-44f1-85ea-9c865d076fec",
+          "to_step_id": "e86ea229-e49c-4a4c-be88-34afe4618be1"
+        },
+        {
+          "from_step_id": "f4b0f777-94d2-4ae7-9b83-efae8389ae8d",
+          "to_step_id": "1bb9ac47-3e63-4d83-9c15-044cde417bfc"
+        },
+        {
+          "from_step_id": "e86ea229-e49c-4a4c-be88-34afe4618be1",
+          "to_step_id": "ed00d60e-48e0-464e-b4f6-36ec7559dda2"
+        },
+        {
+          "from_step_id": "ed00d60e-48e0-464e-b4f6-36ec7559dda2",
+          "to_step_id": "32e75265-78b2-49cd-bbdb-9d8a0a1b12c1"
+        },
+        {
+          "from_step_id": "949514b8-014e-4a58-91a4-4ef99f4c4360",
+          "to_step_id": "6545a6a3-52bb-4cd5-82db-22344feea9b5"
+        },
+        {
+          "from_step_id": "1bb9ac47-3e63-4d83-9c15-044cde417bfc",
+          "to_step_id": "949514b8-014e-4a58-91a4-4ef99f4c4360"
+        },
+        {
+          "from_step_id": "32e75265-78b2-49cd-bbdb-9d8a0a1b12c1",
+          "to_step_id": "2137a8ba-a25b-4adb-8b2e-136d376b6e26"
+        },
+        {
+          "from_step_id": "6545a6a3-52bb-4cd5-82db-22344feea9b5",
+          "to_step_id": "2137a8ba-a25b-4adb-8b2e-136d376b6e26"
+        },
+        {
+          "from_step_id": "2137a8ba-a25b-4adb-8b2e-136d376b6e26",
+          "to_step_id": "9da80383-4293-44d8-b53a-84195761c361"
+        }
+      ],
+      "resource_property_specifications": [
+        {
+          "name": "LibrarySingleUse",
+          "resource_type": "binary exclusive use",
+          "scope": "workflow",
+          "description": ""
+        },
+        {
+          "name": "LibrarySharedUse",
+          "resource_type": "binary shared use with pool limits",
+          "scope": "workflow",
+          "use_limit": 3,
+          "description": ""
+        },
+        {
+          "name": "LibraryCountedUse",
+          "resource_type": "countable use with pool limits",
+          "scope": "workflow",
+          "use_limit": 20,
+          "description": ""
+        },
+        {
+          "name": "LibraryNamedUse",
+          "resource_type": "named pool",
+          "scope": "workflow",
+          "use_limit": 3,
+          "description": "",
+          "names": [
+            "RED",
+            "GREEN",
+            "BLUE"
+          ]
+        }
+      ],
+      "value_property_specifications": [
+        {
+          "name": "NamedResource",
+          "oid": "308320023540137984",
+          "entries": [
+            {
+              "name": "First",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            },
+            {
+              "name": "Second",
+              "value": ""
+            },
+            {
+              "name": "Third",
+              "value": ""
+            },
+            {
+              "name": "Fourth",
+              "value": ""
+            },
+            {
+              "name": "Fifth",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "parentChildSpecId": null
+    },
+    {
+      "schemaVersion": "5.0",
+      "local_id": "Test Multiple Resource Types",
+      "oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+      "version": "1.0.1",
+      "state": "Draft",
+      "library_name": "Workflow Test Library",
+      "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+      "last_modified_date": "2026-11-02T19:27:44.836Z",
+      "steps": [
+        {
+          "local_id": "START",
+          "oid": "53335343-e359-449b-8717-bffa0b8f0d4b",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "START",
+          "position": {
+            "x": 540,
+            "y": 95
+          }
+        },
+        {
+          "local_id": "END",
+          "oid": "284791b8-8819-4beb-bbd1-5a66602e7659",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "END",
+          "position": {
+            "x": 700,
+            "y": 905
+          }
+        },
+        {
+          "local_id": "PARALLEL",
+          "oid": "07fe4b5c-efe6-43f6-8b13-e2b575ea3a31",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "PARALLEL",
+          "position": {
+            "x": 525,
+            "y": 145
+          }
+        },
+        {
+          "local_id": "Test Single Use Resource 1",
+          "oid": "4d85f33b-d5ae-4ed0-aa3f-d53ccb602380",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308286247833436160",
+              "command_type": "Acquire",
+              "resource_name": "LibrarySingleUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1
+            },
+            {
+              "oid": "308286272697270272",
+              "command_type": "Release",
+              "resource_name": "LibrarySingleUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456206659586",
+                        "type": "text",
+                        "content": "Acquire the single use resource before step start, and release at step end.",
+                        "fontWeight": "normal",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        },
+                        "sizeAt": {
+                          "phone": "md"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456206659588",
+                        "type": "image",
+                        "src": "Acquire Resources.jpg",
+                        "imageOid": "308286579867123713",
+                        "layout": {
+                          "aspectRatio": "568/392",
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        },
+                        "scalePercent": 30,
+                        "objectFit": "contain"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375725430688186369",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375725430688186370",
+                    "blocks": [
+                      {
+                        "id": "375725430688186368",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "308286579867123713",
+              "filename": "Acquire Resources.jpg"
+            }
+          ],
+          "position": {
+            "x": 340,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "PARALLEL",
+          "oid": "7b39f845-eff7-4ea5-93b2-1f482ae3a2f6",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "PARALLEL",
+          "position": {
+            "x": 435,
+            "y": 235
+          }
+        },
+        {
+          "local_id": "Test Single Use Resource 2",
+          "oid": "7c3cd32f-d477-4b19-abd0-08eb4a758178",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308286762625531904",
+              "command_type": "Acquire",
+              "resource_name": "LibrarySingleUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1
+            },
+            {
+              "oid": "308286778215759872",
+              "command_type": "Release",
+              "resource_name": "LibrarySingleUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456206659592",
+                        "type": "text",
+                        "content": "<span><strong>Acquire the single use resource before step start, and release at step end.</strong></span>",
+                        "align": "center",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        },
+                        "sizeAt": {
+                          "phone": "lg"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456206659594",
+                        "type": "image",
+                        "src": "Now its your turn.jpg",
+                        "imageOid": "308287046760267777",
+                        "layout": {
+                          "aspectRatio": "392/336",
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        },
+                        "scalePercent": 35
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375725704915976193",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375725704915976194",
+                    "blocks": [
+                      {
+                        "id": "375725704915976192",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "308287046760267777",
+              "filename": "Now its your turn.jpg"
+            }
+          ],
+          "position": {
+            "x": 465,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "WAIT ALL",
+          "oid": "dac4d556-f228-4d91-877f-12a83b33a0a0",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "WAIT ALL",
+          "position": {
+            "x": 435,
+            "y": 705
+          }
+        },
+        {
+          "local_id": "Start the Countable Use Test",
+          "oid": "6a4b1c8e-98cf-42db-9249-a1742c9816ae",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456206659598",
+                        "type": "image",
+                        "src": "Count to 5 Coloring.jpg",
+                        "imageOid": "308289865236086785",
+                        "layout": {
+                          "aspectRatio": "544/496",
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        },
+                        "scalePercent": 60
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375726015764234241",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375726015764234242",
+                    "blocks": [
+                      {
+                        "id": "375726015764234240",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "308289865236086785",
+              "filename": "Count to 5 Coloring.jpg"
+            }
+          ],
+          "position": {
+            "x": 650,
+            "y": 235
+          }
+        },
+        {
+          "local_id": "PARALLEL",
+          "oid": "72a3dfc8-399e-4467-9ca8-32089c8560de",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "PARALLEL",
+          "position": {
+            "x": 680,
+            "y": 300
+          }
+        },
+        {
+          "local_id": "Grab 20 then Release 15",
+          "oid": "4af196d6-ad4e-4060-9458-05573a99d54b",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308288892417605632",
+              "command_type": "Acquire Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 20
+            },
+            {
+              "oid": "308288928350208000",
+              "command_type": "Release Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 15
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456206659602",
+                        "type": "text",
+                        "content": "<p>Take 20, </p><p>Release 15</p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456206659604",
+                        "type": "image",
+                        "src": "Counting Numbers.jpg",
+                        "imageOid": "308290139543568385",
+                        "layout": {
+                          "aspectRatio": "394/243",
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        },
+                        "scalePercent": 50
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375726602757079041",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375726602757079042",
+                    "blocks": [
+                      {
+                        "id": "375726602757079040",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "308290139543568385",
+              "filename": "Counting Numbers.jpg"
+            }
+          ],
+          "position": {
+            "x": 590,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "Try and Grad 10",
+          "oid": "c8323348-885e-45c2-a338-5b5ac6880ba7",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308289080842518528",
+              "command_type": "Acquire Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 10
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456206659608",
+                        "type": "text",
+                        "content": "<p>Try and grab 10</p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375726778460667905",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375726778460667906",
+                    "blocks": [
+                      {
+                        "id": "375726778460667904",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 715,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "Release Final 5",
+          "oid": "be3e5071-ed56-44e8-9512-552872428873",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308290429726490624",
+              "command_type": "Release Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 5
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456206659612",
+                        "type": "text",
+                        "content": "<p>Release 5</p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456206659614",
+                        "type": "image",
+                        "src": "Release Me.jpg",
+                        "imageOid": "309036662308995073",
+                        "layout": {
+                          "aspectRatio": "264/408",
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        },
+                        "scalePercent": 20
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375726723586588673",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375726723586588674",
+                    "blocks": [
+                      {
+                        "id": "375726723586588672",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "309036662308995073",
+              "filename": "Release Me.jpg"
+            }
+          ],
+          "position": {
+            "x": 590,
+            "y": 480
+          }
+        },
+        {
+          "local_id": "Release 10 at end of step",
+          "oid": "a04d9110-58c2-4c6d-adb4-a2d520205341",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308289727977488384",
+              "command_type": "Release Pool Amount",
+              "resource_name": "LibraryCountedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 10
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853890",
+                        "type": "text",
+                        "content": "<p>Release 10 at the end of this step</p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456210853892",
+                        "type": "image",
+                        "src": "Release Me.png",
+                        "imageOid": "309037344298631169",
+                        "layout": {
+                          "aspectRatio": "512/416",
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        },
+                        "scalePercent": 50
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375726848933363713",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375726848933363714",
+                    "blocks": [
+                      {
+                        "id": "375726848933363712",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "309037344298631169",
+              "filename": "Release Me.png"
+            }
+          ],
+          "position": {
+            "x": 715,
+            "y": 480
+          }
+        },
+        {
+          "local_id": "WAIT ALL",
+          "oid": "5787a979-4aab-4a0e-830d-29a42b676046",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "WAIT ALL",
+          "position": {
+            "x": 685,
+            "y": 820
+          }
+        },
+        {
+          "local_id": "Start the Named Resource Test",
+          "oid": "36f81229-8dfe-4e70-8ccc-29bd2c45c93e",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.978Z",
+          "step_type": "USER_INTERACTION",
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853896",
+                        "type": "image",
+                        "src": "Whats in a name.png",
+                        "imageOid": "309037548661899265",
+                        "layout": {
+                          "aspectRatio": "427/256",
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        },
+                        "scalePercent": 50
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727022929870850",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727022929870849",
+                    "blocks": [
+                      {
+                        "id": "375727022929870848",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "309037548661899265",
+              "filename": "Whats in a name.png"
+            }
+          ],
+          "position": {
+            "x": 920,
+            "y": 235
+          }
+        },
+        {
+          "local_id": "PARALLEL",
+          "oid": "e2de8423-a94a-49fe-9643-ff36e0ac6054",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "PARALLEL",
+          "position": {
+            "x": 950,
+            "y": 300
+          }
+        },
+        {
+          "local_id": "Get First Named Resource",
+          "oid": "eb8d1af7-f790-4ff5-a533-62d6205e01d1",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308319791028895744",
+              "command_type": "Acquire",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1,
+              "target": "NamedResource.First"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name1",
+              "oid": "308319826579816448",
+              "description": "",
+              "default_value": "NamedResource.First",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853900",
+                        "type": "text",
+                        "content": "<p>Got named resource:</p><p>{{Name1}}</p><p></p>",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        },
+                        "sizeAt": {
+                          "phone": "lg"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727100566437890",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727100566437889",
+                    "blocks": [
+                      {
+                        "id": "375727100566437888",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 855,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "Get Second Named Resource",
+          "oid": "a8d38592-e934-4a5d-adea-1c26855ad357",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308321269588164608",
+              "command_type": "Acquire",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1,
+              "target": "NamedResource.Second"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name2",
+              "oid": "308321626829619200",
+              "description": "",
+              "default_value": "NamedResource.Second",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853904",
+                        "type": "text",
+                        "content": "<p>Right Side,</p><p>Acquire Named Resource: {{Name2}}</p><p></p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        },
+                        "sizeAt": {
+                          "phone": "xl",
+                          "tablet": "2xl"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727357375283202",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727357375283201",
+                    "blocks": [
+                      {
+                        "id": "375727357375283200",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 985,
+            "y": 390
+          }
+        },
+        {
+          "local_id": "Test Shared Use Resource 1",
+          "oid": "0c6fd361-29ea-46c5-8630-737649f4bb1a",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308319511444979712",
+              "command_type": "Acquire",
+              "resource_name": "LibrarySharedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1
+            },
+            {
+              "oid": "308319536631775232",
+              "command_type": "Release",
+              "resource_name": "LibrarySharedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853908",
+                        "type": "text",
+                        "content": "Test of Shared Resource, acquiring one, should not have to wait for resource.",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        },
+                        "align": "center"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "content-row-1",
+                    "blocks": [
+                      {
+                        "id": "339037456210853910",
+                        "type": "image",
+                        "src": "Time and Tide wait for no one.png",
+                        "imageOid": "309035791760228353",
+                        "layout": {
+                          "aspectRatio": "427/256",
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        },
+                        "scalePercent": 40
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375725645684015105",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375725645684015106",
+                    "blocks": [
+                      {
+                        "id": "375725645684015104",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "form_element_images": [
+            {
+              "image_oid": "309035791760228353",
+              "filename": "Time and Tide wait for no one.png"
+            }
+          ],
+          "position": {
+            "x": 340,
+            "y": 480
+          }
+        },
+        {
+          "local_id": "Test Shared Use Resource 2",
+          "oid": "beb62401-f63c-4ade-8262-ece1c24d8aa3",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308319390636441600",
+              "command_type": "Release",
+              "resource_name": "LibrarySharedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1
+            },
+            {
+              "oid": "308319568768532480",
+              "command_type": "Acquire",
+              "resource_name": "LibrarySharedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853914",
+                        "type": "text",
+                        "content": "Acquire <em><u>Shared Resource</u></em>, should <strong>never </strong>have to wait.",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        },
+                        "align": "center"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375725899271634945",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375725899271634946",
+                    "blocks": [
+                      {
+                        "id": "375725899271634944",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          },
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 465,
+            "y": 480
+          }
+        },
+        {
+          "local_id": "Get Third Named Resource",
+          "oid": "afa4c857-be34-4e0e-81ed-e5c83b2954c6",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308321318997065728",
+              "command_type": "Acquire",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1,
+              "target": "NamedResource.Third"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name3",
+              "oid": "308321662766415872",
+              "description": "",
+              "default_value": "NamedResource.Third",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853918",
+                        "type": "text",
+                        "content": "<p>Got third named resource:</p><p>{{Name3}}</p><p></p>",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        },
+                        "sizeAt": {
+                          "phone": "xl"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727185610145794",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727185610145793",
+                    "blocks": [
+                      {
+                        "id": "375727185610145792",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 855,
+            "y": 460
+          }
+        },
+        {
+          "local_id": "Release First Named Resource",
+          "oid": "e894c78c-e8a4-424a-b55f-1bde876edd32",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308321909718646784",
+              "command_type": "Release",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1,
+              "target": "NamedResource.First"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name1",
+              "oid": "308323230286872576",
+              "description": "",
+              "default_value": ""
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853922",
+                        "type": "text",
+                        "content": "<p>Release Named Input:</p><p><span style=\"font-size: 36px;\"><span data-param-chip=\"Name1\"></span></span></p><p></p>",
+                        "fontWeight": "bold",
+                        "color": "#22c55e",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727268762222594",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727268762222593",
+                    "blocks": [
+                      {
+                        "id": "375727268762222592",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 850,
+            "y": 530
+          }
+        },
+        {
+          "local_id": "Try and Get Fourth Named Resource",
+          "oid": "6cc7a453-af90-459d-afff-e4767cfb16ef",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308321364320714752",
+              "command_type": "Acquire",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1,
+              "target": "NamedResource.Fourth"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name4",
+              "oid": "308321724825337856",
+              "description": "",
+              "default_value": "NamedResource.Fourth",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456210853926",
+                        "type": "text",
+                        "content": "<p><strong>Got fourth named resource:</strong></p><p>{{Name4}}</p><p><strong>This should stall until a named resource is released.</strong></p>",
+                        "fontWeight": "normal",
+                        "align": "right",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727511503372290",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727511503372289",
+                    "blocks": [
+                      {
+                        "id": "375727511503372288",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 985,
+            "y": 460
+          }
+        },
+        {
+          "local_id": "Release Third Named Resource",
+          "oid": "8e127fa3-d591-4752-a779-6c6dfe5d2eef",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308322030174863360",
+              "command_type": "Release",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1,
+              "target": "NamedResource.Third"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name",
+              "oid": "309038379775819776",
+              "description": "",
+              "default_value": "NamedResource.Third",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456215048194",
+                        "type": "text",
+                        "content": "<p>Release Third Named Resource</p><p><span data-param-chip=\"Name\"></span></p>",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727311682535426",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727311682535425",
+                    "blocks": [
+                      {
+                        "id": "375727311682535424",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 855,
+            "y": 600
+          }
+        },
+        {
+          "local_id": "Release Second Named Resource",
+          "oid": "450bb23d-84b4-4e53-a699-311a0892b9b4",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308322253987119104",
+              "command_type": "Release",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1,
+              "target": "NamedResource.Second"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name",
+              "oid": "309038931989495808",
+              "description": "",
+              "default_value": "NamedResource.Second",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456215048198",
+                        "type": "text",
+                        "content": "<p>Release Second Named Resource:</p><p>{{Name}}</p><p></p>",
+                        "size": "2xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        },
+                        "align": "center"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727575172907010",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727575172907009",
+                    "blocks": [
+                      {
+                        "id": "375727575172907008",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 985,
+            "y": 530
+          }
+        },
+        {
+          "local_id": "Release Fourth Named Resource",
+          "oid": "097f04e2-0407-4130-91b5-afd75c570ea4",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "USER_INTERACTION",
+          "resource_command_specifications": [
+            {
+              "oid": "308322253987119105",
+              "command_type": "Release",
+              "resource_name": "LibraryNamedUse",
+              "resource_source_type": "workflow",
+              "resource_source_oid": "aa863b66-35fd-4394-b307-277e8accbec7",
+              "amount": 1,
+              "target": "NamedResource.Fourth"
+            }
+          ],
+          "input_parameter_specifications": [
+            {
+              "id": "Name",
+              "oid": "309039168556630016",
+              "description": "",
+              "default_value": "NamedResource.Fourth",
+              "value_type": "property"
+            }
+          ],
+          "form_document": {
+            "version": 2,
+            "sections": [
+              {
+                "id": "content",
+                "role": "content",
+                "rows": [
+                  {
+                    "id": "content-row-0",
+                    "blocks": [
+                      {
+                        "id": "339037456215048202",
+                        "type": "text",
+                        "content": "<p><strong>Release fourth named resource:</strong></p><p>{{Name}}</p>",
+                        "fontWeight": "normal",
+                        "align": "center",
+                        "size": "3xl",
+                        "layout": {
+                          "span": {
+                            "base": 12
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "375727649827323906",
+                "role": "footer",
+                "rows": [
+                  {
+                    "id": "375727649827323905",
+                    "blocks": [
+                      {
+                        "id": "375727649827323904",
+                        "type": "button",
+                        "label": "",
+                        "job": "continue",
+                        "outputValue": "continue",
+                        "emphasis": "primary",
+                        "layout": {
+                          "align": "center"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 985,
+            "y": 600
+          }
+        },
+        {
+          "local_id": "WAIT ALL",
+          "oid": "e5567bbd-d3c9-47f5-9dcd-e03c28d1432f",
+          "version": "1.0.0",
+          "last_modified_date": "2026-11-02T19:27:47.979Z",
+          "step_type": "WAIT ALL",
+          "position": {
+            "x": 945,
+            "y": 705
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from_step_id": "53335343-e359-449b-8717-bffa0b8f0d4b",
+          "to_step_id": "07fe4b5c-efe6-43f6-8b13-e2b575ea3a31"
+        },
+        {
+          "from_step_id": "07fe4b5c-efe6-43f6-8b13-e2b575ea3a31",
+          "to_step_id": "7b39f845-eff7-4ea5-93b2-1f482ae3a2f6"
+        },
+        {
+          "from_step_id": "7b39f845-eff7-4ea5-93b2-1f482ae3a2f6",
+          "to_step_id": "4d85f33b-d5ae-4ed0-aa3f-d53ccb602380"
+        },
+        {
+          "from_step_id": "7b39f845-eff7-4ea5-93b2-1f482ae3a2f6",
+          "to_step_id": "7c3cd32f-d477-4b19-abd0-08eb4a758178"
+        },
+        {
+          "from_step_id": "6a4b1c8e-98cf-42db-9249-a1742c9816ae",
+          "to_step_id": "72a3dfc8-399e-4467-9ca8-32089c8560de"
+        },
+        {
+          "from_step_id": "07fe4b5c-efe6-43f6-8b13-e2b575ea3a31",
+          "to_step_id": "6a4b1c8e-98cf-42db-9249-a1742c9816ae"
+        },
+        {
+          "from_step_id": "72a3dfc8-399e-4467-9ca8-32089c8560de",
+          "to_step_id": "4af196d6-ad4e-4060-9458-05573a99d54b"
+        },
+        {
+          "from_step_id": "4af196d6-ad4e-4060-9458-05573a99d54b",
+          "to_step_id": "be3e5071-ed56-44e8-9512-552872428873"
+        },
+        {
+          "from_step_id": "72a3dfc8-399e-4467-9ca8-32089c8560de",
+          "to_step_id": "c8323348-885e-45c2-a338-5b5ac6880ba7"
+        },
+        {
+          "from_step_id": "c8323348-885e-45c2-a338-5b5ac6880ba7",
+          "to_step_id": "a04d9110-58c2-4c6d-adb4-a2d520205341"
+        },
+        {
+          "from_step_id": "be3e5071-ed56-44e8-9512-552872428873",
+          "to_step_id": "5787a979-4aab-4a0e-830d-29a42b676046"
+        },
+        {
+          "from_step_id": "dac4d556-f228-4d91-877f-12a83b33a0a0",
+          "to_step_id": "5787a979-4aab-4a0e-830d-29a42b676046"
+        },
+        {
+          "from_step_id": "a04d9110-58c2-4c6d-adb4-a2d520205341",
+          "to_step_id": "5787a979-4aab-4a0e-830d-29a42b676046"
+        },
+        {
+          "from_step_id": "5787a979-4aab-4a0e-830d-29a42b676046",
+          "to_step_id": "284791b8-8819-4beb-bbd1-5a66602e7659"
+        },
+        {
+          "from_step_id": "07fe4b5c-efe6-43f6-8b13-e2b575ea3a31",
+          "to_step_id": "36f81229-8dfe-4e70-8ccc-29bd2c45c93e"
+        },
+        {
+          "from_step_id": "36f81229-8dfe-4e70-8ccc-29bd2c45c93e",
+          "to_step_id": "e2de8423-a94a-49fe-9643-ff36e0ac6054"
+        },
+        {
+          "from_step_id": "4d85f33b-d5ae-4ed0-aa3f-d53ccb602380",
+          "to_step_id": "0c6fd361-29ea-46c5-8630-737649f4bb1a"
+        },
+        {
+          "from_step_id": "7c3cd32f-d477-4b19-abd0-08eb4a758178",
+          "to_step_id": "beb62401-f63c-4ade-8262-ece1c24d8aa3"
+        },
+        {
+          "from_step_id": "beb62401-f63c-4ade-8262-ece1c24d8aa3",
+          "to_step_id": "dac4d556-f228-4d91-877f-12a83b33a0a0"
+        },
+        {
+          "from_step_id": "0c6fd361-29ea-46c5-8630-737649f4bb1a",
+          "to_step_id": "dac4d556-f228-4d91-877f-12a83b33a0a0"
+        },
+        {
+          "from_step_id": "e2de8423-a94a-49fe-9643-ff36e0ac6054",
+          "to_step_id": "eb8d1af7-f790-4ff5-a533-62d6205e01d1"
+        },
+        {
+          "from_step_id": "e2de8423-a94a-49fe-9643-ff36e0ac6054",
+          "to_step_id": "a8d38592-e934-4a5d-adea-1c26855ad357"
+        },
+        {
+          "from_step_id": "eb8d1af7-f790-4ff5-a533-62d6205e01d1",
+          "to_step_id": "afa4c857-be34-4e0e-81ed-e5c83b2954c6"
+        },
+        {
+          "from_step_id": "a8d38592-e934-4a5d-adea-1c26855ad357",
+          "to_step_id": "6cc7a453-af90-459d-afff-e4767cfb16ef"
+        },
+        {
+          "from_step_id": "afa4c857-be34-4e0e-81ed-e5c83b2954c6",
+          "to_step_id": "e894c78c-e8a4-424a-b55f-1bde876edd32"
+        },
+        {
+          "from_step_id": "e894c78c-e8a4-424a-b55f-1bde876edd32",
+          "to_step_id": "8e127fa3-d591-4752-a779-6c6dfe5d2eef"
+        },
+        {
+          "from_step_id": "450bb23d-84b4-4e53-a699-311a0892b9b4",
+          "to_step_id": "097f04e2-0407-4130-91b5-afd75c570ea4"
+        },
+        {
+          "from_step_id": "6cc7a453-af90-459d-afff-e4767cfb16ef",
+          "to_step_id": "450bb23d-84b4-4e53-a699-311a0892b9b4"
+        },
+        {
+          "from_step_id": "8e127fa3-d591-4752-a779-6c6dfe5d2eef",
+          "to_step_id": "e5567bbd-d3c9-47f5-9dcd-e03c28d1432f"
+        },
+        {
+          "from_step_id": "097f04e2-0407-4130-91b5-afd75c570ea4",
+          "to_step_id": "e5567bbd-d3c9-47f5-9dcd-e03c28d1432f"
+        },
+        {
+          "from_step_id": "e5567bbd-d3c9-47f5-9dcd-e03c28d1432f",
+          "to_step_id": "5787a979-4aab-4a0e-830d-29a42b676046"
+        }
+      ],
+      "resource_property_specifications": [
+        {
+          "name": "LibrarySingleUse",
+          "resource_type": "binary exclusive use",
+          "scope": "workflow",
+          "description": ""
+        },
+        {
+          "name": "LibrarySharedUse",
+          "resource_type": "binary shared use with pool limits",
+          "scope": "workflow",
+          "use_limit": 3,
+          "description": ""
+        },
+        {
+          "name": "LibraryCountedUse",
+          "resource_type": "countable use with pool limits",
+          "scope": "workflow",
+          "use_limit": 20,
+          "description": ""
+        },
+        {
+          "name": "LibraryNamedUse",
+          "resource_type": "named pool",
+          "scope": "workflow",
+          "use_limit": 3,
+          "description": "",
+          "names": [
+            "RED",
+            "GREEN",
+            "BLUE"
+          ]
+        }
+      ],
+      "value_property_specifications": [
+        {
+          "name": "NamedResource",
+          "oid": "308320023540137984",
+          "entries": [
+            {
+              "name": "First",
+              "value": ""
+            },
+            {
+              "name": "Description",
+              "value": ""
+            },
+            {
+              "name": "Second",
+              "value": ""
+            },
+            {
+              "name": "Third",
+              "value": ""
+            },
+            {
+              "name": "Fourth",
+              "value": ""
+            },
+            {
+              "name": "Fifth",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "parentChildSpecId": null
+    }
+  ]
+}

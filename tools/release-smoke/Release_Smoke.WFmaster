@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "5.0",
+  "local_id": "Release Smoke",
+  "oid": "release-smoke-0001",
+  "version": "1.0.0",
+  "last_modified_date": "2026-11-23",
+  "description": "tools/release-smoke.sh: a SCRIPT step, a form step and a workflow output.",
+  "output_parameter_specifications": [{ "id": "Smoke.Greeting" }],
+  "steps": [
+    { "local_id": "START", "oid": "smoke-start", "step_type": "START", "version": "1.0.0", "last_modified_date": "2026-11-23" },
+    { "local_id": "Compute", "oid": "smoke-script", "step_type": "SCRIPT", "version": "1.0.0", "last_modified_date": "2026-11-23",
+      "script_config": { "source": "output.greeting = 'smoke-' + (6 * 7);" },
+      "output_parameter_specifications": [{ "id": "greeting", "target": "Smoke.Greeting" }] },
+    { "local_id": "Smoke Form", "oid": "smoke-form", "step_type": "USER_INTERACTION", "version": "1.0.0", "last_modified_date": "2026-11-23",
+      "form_document": { "version": 2, "sections": [ { "id": "sec", "role": "content", "rows": [ { "id": "r1", "blocks": [
+        { "id": "note", "type": "textInput", "fieldName": "Note", "label": "Smoke Note", "layout": { "span": { "base": 12 } } }
+      ] } ] } ] } },
+    { "local_id": "END", "oid": "smoke-end", "step_type": "END", "version": "1.0.0", "last_modified_date": "2026-11-23" }
+  ],
+  "connections": [
+    { "from_step_id": "smoke-start", "to_step_id": "smoke-script" },
+    { "from_step_id": "smoke-script", "to_step_id": "smoke-form" },
+    { "from_step_id": "smoke-form", "to_step_id": "smoke-end" }
+  ]
+}

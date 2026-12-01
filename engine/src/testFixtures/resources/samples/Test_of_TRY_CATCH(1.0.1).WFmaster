@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": "5.0",
+  "local_id": "Test of TRY CATCH",
+  "oid": "df26b335-6f9f-44c4-b83a-1001018e5ccc",
+  "version": "1.0.1",
+  "last_modified_date": "2026-11-02T16:28:37.742Z",
+  "state": "Draft",
+  "library_name": "Workflow Test Library",
+  "library_oid": "d21dc150-6763-4abe-8f15-548946b47ec1",
+  "steps": [
+    {
+      "local_id": "START",
+      "oid": "320003741249982464",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "START",
+      "position": {
+        "x": 100,
+        "y": -140
+      }
+    },
+    {
+      "local_id": "END",
+      "oid": "320003751110791168",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "END",
+      "position": {
+        "x": 55,
+        "y": 450
+      }
+    },
+    {
+      "local_id": "RETURN",
+      "oid": "320003998633447424",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "RETURN",
+      "return_config": {
+        "command": "GOTO",
+        "goto_step_oid": "323854001592356864"
+      },
+      "position": {
+        "x": 420,
+        "y": 370
+      }
+    },
+    {
+      "local_id": "Select the RETURN to Test",
+      "oid": "320004012197826560",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "Message",
+          "oid": "320586849271676928",
+          "description": "",
+          "default_value": "Message",
+          "value_type": "property"
+        },
+        {
+          "id": "Reason",
+          "oid": "320586882310209536",
+          "description": "",
+          "default_value": "Reason",
+          "value_type": "property"
+        },
+        {
+          "id": "Step",
+          "oid": "320586902556114944",
+          "description": "",
+          "default_value": "Step",
+          "value_type": "property"
+        },
+        {
+          "id": "StepID",
+          "oid": "320586923322114048",
+          "description": "",
+          "default_value": "StepID",
+          "value_type": "property"
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "WhichCatchReturn",
+          "oid": "320293039866118144",
+          "description": "",
+          "target": "WhichCatchReturn"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339054128154017794",
+                    "type": "text",
+                    "content": "<p>Entered CATCH with:</p><p>Message: {{Message}}</p><p>Reason: {{Reason}}</p><p>Step: {{Step}}</p><p>Step ID: {{StepID}}</p>",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "content-row-1",
+                "blocks": [
+                  {
+                    "id": "339054128154017792",
+                    "type": "radio",
+                    "fieldName": "Radio_465280",
+                    "options": [
+                      {
+                        "label": "ABANDON WORKFLOW",
+                        "value": "abandon"
+                      },
+                      {
+                        "label": "RESTART WORKFLOW",
+                        "value": "restart"
+                      },
+                      {
+                        "label": "GO TO STEP",
+                        "value": "goto"
+                      },
+                      {
+                        "label": "RETRY STEP",
+                        "value": "retry"
+                      },
+                      {
+                        "label": "COMPLETE STEP",
+                        "value": "complete"
+                      }
+                    ],
+                    "label": "How to return from CATCH",
+                    "outputParameter": "WhichCatchReturn",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375681504782581761",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375681504782581762",
+                "blocks": [
+                  {
+                    "id": "375681504782581760",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 350,
+        "y": 150
+      }
+    },
+    {
+      "local_id": "Action To Test TRY-CATCH",
+      "oid": "320289792862474240",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "ACTION PROXY",
+      "input_parameter_specifications": [
+        {
+          "id": "WaytoFail",
+          "oid": "320286888244019200",
+          "description": "none, error, timout, abort",
+          "default_value": "PickedReturnOption",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "Value",
+              "value": "none"
+            },
+            {
+              "name": "Description",
+              "value": "none, error, timout, abort"
+            }
+          ]
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "fb5cbf0e-d8fe-4d93-9bfe-d7777e7a99e5",
+        "environment_oid": "46a46dc8-3e51-4877-b792-56748ca05e2a",
+        "action_name": "Action To Test TRY-CATCH",
+        "environment_name": "TRY-CATCH Environment"
+      },
+      "try_specifications": [
+        {
+          "mode": "ERROR",
+          "catch_id": "123",
+          "release_on_catch": true
+        },
+        {
+          "mode": "ABORT",
+          "catch_id": "123",
+          "release_on_catch": true
+        },
+        {
+          "mode": "TIMEOUT",
+          "catch_id": "123",
+          "release_on_catch": true
+        }
+      ],
+      "position": {
+        "x": -5,
+        "y": 175
+      }
+    },
+    {
+      "local_id": "Continue Testing",
+      "oid": "320289885338488832",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "YES_NO",
+      "ui_parameter_specifications": [
+        {
+          "oid": "339054128166600712",
+          "type": "YesNoButtons",
+          "value": "Yes",
+          "value2": "No"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Yes",
+        "no_label": "No",
+        "yes_value": "true",
+        "no_value": "false"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339054128166600717",
+                    "type": "text",
+                    "content": "<p>Continue Testing</p>",
+                    "fontWeight": "bold",
+                    "align": "center",
+                    "size": "3xl",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375682413017169921",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375682413017169922",
+                "blocks": [
+                  {
+                    "id": "375682413017169920",
+                    "type": "button",
+                    "label": "",
+                    "job": "yes",
+                    "outputValue": "true",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#22c55e",
+                    "size": "xl"
+                  },
+                  {
+                    "id": "375682429278486528",
+                    "type": "button",
+                    "label": "",
+                    "job": "no",
+                    "outputValue": "false",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "color": "#ef4444",
+                    "size": "xl"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": -10,
+        "y": 340
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "320290283369549824",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 85,
+        "y": -65
+      }
+    },
+    {
+      "local_id": "SELECT 1",
+      "oid": "320292969577992192",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "SELECT 1",
+      "select1_config": {
+        "input_name": "WhichCatchReturn",
+        "input_value_type": "property",
+        "options": [
+          {
+            "id": "320293265960075264",
+            "label": "Retry",
+            "operator": "==",
+            "value": "retry",
+            "value_type": "literal",
+            "is_default": false
+          },
+          {
+            "id": "320295255259742208",
+            "label": "Restart",
+            "operator": "==",
+            "value": "restart",
+            "value_type": "literal",
+            "is_default": false
+          },
+          {
+            "id": "320381594550403072",
+            "label": "Abandon",
+            "operator": "==",
+            "value": "abandon",
+            "value_type": "literal",
+            "is_default": false
+          },
+          {
+            "id": "320382330365542400",
+            "label": "GO TO",
+            "operator": "==",
+            "value": "goto",
+            "value_type": "literal",
+            "is_default": false
+          },
+          {
+            "id": "323854369076281344",
+            "label": "Complete",
+            "operator": "==",
+            "value": "complete",
+            "value_type": "literal",
+            "is_default": true
+          }
+        ]
+      },
+      "position": {
+        "x": 380,
+        "y": 220
+      }
+    },
+    {
+      "local_id": "RETURN",
+      "oid": "320381559158886400",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "RETURN",
+      "return_config": {
+        "command": "RESTART",
+        "restart_mode": "CLEAN"
+      },
+      "position": {
+        "x": 360,
+        "y": 370
+      }
+    },
+    {
+      "local_id": "RETURN",
+      "oid": "320382322023092224",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "RETURN",
+      "return_config": {
+        "command": "RETRY"
+      },
+      "position": {
+        "x": 325,
+        "y": 315
+      }
+    },
+    {
+      "local_id": "CATCH",
+      "oid": "320586623823663104",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "CATCH",
+      "output_parameter_specifications": [
+        {
+          "id": "Message",
+          "oid": "349984062993072128",
+          "description": "Error message from the failed action (empty if none)",
+          "target": "Message"
+        },
+        {
+          "id": "Reason",
+          "oid": "349984062993072129",
+          "description": "Failure mode that fired: ERROR, ABORT, or TIMEOUT",
+          "target": "Reason"
+        },
+        {
+          "id": "Step",
+          "oid": "349984062993072130",
+          "description": "Label of the step whose TRY fired",
+          "target": "Step"
+        },
+        {
+          "id": "StepID",
+          "oid": "349984062993072131",
+          "description": "OID of the step whose TRY fired",
+          "target": "StepID"
+        }
+      ],
+      "catch_id": "123",
+      "position": {
+        "x": 395,
+        "y": 90
+      }
+    },
+    {
+      "local_id": "RETURN",
+      "oid": "320724664735256576",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "RETURN",
+      "return_config": {
+        "command": "ABANDON"
+      },
+      "position": {
+        "x": 390,
+        "y": 425
+      }
+    },
+    {
+      "local_id": "Target for GoTo Return",
+      "oid": "323854001592356864",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "USER_INTERACTION",
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "content",
+            "role": "content",
+            "rows": [
+              {
+                "id": "content-row-0",
+                "blocks": [
+                  {
+                    "id": "339054128174989314",
+                    "type": "text",
+                    "content": "Step to go to for the catch-return GOTO option.",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      }
+                    },
+                    "size": "2xl",
+                    "align": "center"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375682298068074497",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375682298068074498",
+                "blocks": [
+                  {
+                    "id": "375682298068074496",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": -5,
+        "y": 100
+      }
+    },
+    {
+      "local_id": "RETURN",
+      "oid": "323854453759299584",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "RETURN",
+      "return_config": {
+        "command": "COMPLETE"
+      },
+      "position": {
+        "x": 465,
+        "y": 315
+      }
+    },
+    {
+      "local_id": "Workflow CATCH",
+      "oid": "349661652456591360",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "CATCH",
+      "output_parameter_specifications": [
+        {
+          "id": "Message",
+          "oid": "349984062993072132",
+          "description": "Error message from the failed action (empty if none)",
+          "target": "Message"
+        },
+        {
+          "id": "Reason",
+          "oid": "349984062993072133",
+          "description": "Failure mode that fired: ERROR, ABORT, or TIMEOUT",
+          "target": "Reason"
+        },
+        {
+          "id": "Step",
+          "oid": "349984062993072134",
+          "description": "Label of the step whose TRY fired",
+          "target": "Step"
+        },
+        {
+          "id": "StepID",
+          "oid": "349984062993072135",
+          "description": "OID of the step whose TRY fired",
+          "target": "StepID"
+        }
+      ],
+      "catch_id": "456",
+      "position": {
+        "x": 570,
+        "y": 95
+      }
+    },
+    {
+      "local_id": "Inside Workflow TRY/CATCH",
+      "oid": "349661668575301632",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "USER_INTERACTION",
+      "input_parameter_specifications": [
+        {
+          "id": "Message",
+          "oid": "349732827954151424",
+          "description": "",
+          "default_value": "Message",
+          "value_type": "property"
+        },
+        {
+          "id": "Reason",
+          "oid": "349732894882660352",
+          "description": "",
+          "default_value": "Reason",
+          "value_type": "property"
+        },
+        {
+          "id": "Step",
+          "oid": "349732954940899328",
+          "description": "",
+          "default_value": "Step",
+          "value_type": "property"
+        },
+        {
+          "id": "StepID",
+          "oid": "349733016072880128",
+          "description": "",
+          "default_value": "StepID",
+          "value_type": "property"
+        }
+      ],
+      "output_parameter_specifications": [
+        {
+          "id": "",
+          "oid": "349732823520772096",
+          "description": "",
+          "target": ""
+        }
+      ],
+      "ui_parameter_specifications": [
+        {
+          "oid": "349662542181695488",
+          "type": "Button",
+          "value": "Continue"
+        }
+      ],
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "349661940345208832",
+            "role": "content",
+            "rows": [
+              {
+                "id": "349661992379744257",
+                "blocks": [
+                  {
+                    "id": "349661992379744256",
+                    "type": "header",
+                    "content": "Header",
+                    "fontWeight": "bold",
+                    "size": "xl"
+                  }
+                ]
+              },
+              {
+                "id": "349662018673836033",
+                "blocks": [
+                  {
+                    "id": "349662018673836032",
+                    "type": "header",
+                    "content": "Inside the Workflow TRY/CATCH",
+                    "fontWeight": "bold",
+                    "size": "xl",
+                    "align": "center"
+                  }
+                ]
+              },
+              {
+                "id": "349662208143130625",
+                "blocks": [
+                  {
+                    "id": "349662208143130624",
+                    "type": "text",
+                    "content": "You should get here when an action fails, and there is no step specific TRY/CATCH error handling."
+                  }
+                ]
+              },
+              {
+                "id": "349733115926675457",
+                "blocks": [
+                  {
+                    "id": "349733115926675456",
+                    "type": "text",
+                    "content": "<p>Message: {{Message}}</p><p>Reason: {{Reason}}</p><p>Step: {{Step}}</p><p>StepID: {{StepID}}</p>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375681397555200001",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375681397555200002",
+                "blocks": [
+                  {
+                    "id": "375681397555200000",
+                    "type": "button",
+                    "label": "",
+                    "job": "continue",
+                    "outputValue": "continue",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 12
+                      },
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 525,
+        "y": 155
+      }
+    },
+    {
+      "local_id": "RETURN",
+      "oid": "349661698342277120",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "RETURN",
+      "return_config": {
+        "command": "COMPLETE"
+      },
+      "position": {
+        "x": 570,
+        "y": 225
+      }
+    },
+    {
+      "local_id": "Pick the Failue Mode and Test",
+      "oid": "349662770980999168",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "YES_NO",
+      "output_parameter_specifications": [
+        {
+          "id": "PickedReturnOption",
+          "oid": "349662937532596224",
+          "description": "",
+          "target": "PickedReturnOption"
+        }
+      ],
+      "ui_parameter_specifications": [
+        {
+          "oid": "349663129178734592",
+          "type": "YesNoButtons",
+          "value": "Step",
+          "value2": "Workflow"
+        }
+      ],
+      "yes_no_config": {
+        "yes_label": "Step",
+        "no_label": "Workflow",
+        "yes_value": "true",
+        "no_value": "false"
+      },
+      "form_document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "349663057581965312",
+            "role": "content",
+            "rows": [
+              {
+                "id": "349663227015069697",
+                "blocks": [
+                  {
+                    "id": "349663227015069696",
+                    "type": "text",
+                    "content": "Pick the error type",
+                    "size": "3xl",
+                    "align": "left"
+                  }
+                ]
+              },
+              {
+                "id": "349663340366135297",
+                "blocks": [
+                  {
+                    "id": "349663340366135296",
+                    "type": "radio",
+                    "fieldName": "Radio_135296",
+                    "label": "Pick the Error to simulate",
+                    "options": [
+                      {
+                        "label": "none",
+                        "value": "none"
+                      },
+                      {
+                        "label": "Timeout",
+                        "value": "timeout"
+                      },
+                      {
+                        "label": "Abort",
+                        "value": "abort"
+                      },
+                      {
+                        "label": "Error",
+                        "value": "error"
+                      },
+                      {
+                        "label": "Hold",
+                        "value": "hold"
+                      }
+                    ],
+                    "outputParameter": "PickedReturnOption",
+                    "size": "xl"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "375681665034354689",
+            "role": "footer",
+            "rows": [
+              {
+                "id": "375681665034354690",
+                "blocks": [
+                  {
+                    "id": "375681665034354688",
+                    "type": "button",
+                    "label": "",
+                    "job": "yes",
+                    "outputValue": "true",
+                    "emphasis": "primary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "size": "lg"
+                  },
+                  {
+                    "id": "375682107608924160",
+                    "type": "button",
+                    "label": "",
+                    "job": "no",
+                    "outputValue": "false",
+                    "emphasis": "secondary",
+                    "layout": {
+                      "span": {
+                        "base": 6
+                      },
+                      "align": "center"
+                    },
+                    "size": "lg",
+                    "color": "#22c55e"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "position": {
+        "x": 55,
+        "y": 15
+      }
+    },
+    {
+      "local_id": "WAIT ANY",
+      "oid": "349662798751485952",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "WAIT ANY",
+      "position": {
+        "x": 20,
+        "y": 260
+      }
+    },
+    {
+      "local_id": "Action To Test TRY-CATCH",
+      "oid": "349664468013174784",
+      "version": "1.0.0",
+      "last_modified_date": "2026-11-02T16:28:43.877Z",
+      "step_type": "ACTION PROXY",
+      "input_parameter_specifications": [
+        {
+          "id": "WaytoFail",
+          "oid": "320286888244019200",
+          "description": "none, error, timout, abort",
+          "default_value": "PickedReturnOption",
+          "value_type": "property",
+          "entries": [
+            {
+              "name": "Value",
+              "value": "none"
+            },
+            {
+              "name": "Description",
+              "value": "none, error, timout, abort"
+            }
+          ]
+        }
+      ],
+      "action_visibility": "opaque",
+      "action_proxy_config": {
+        "action_oid": "fb5cbf0e-d8fe-4d93-9bfe-d7777e7a99e5",
+        "environment_oid": "46a46dc8-3e51-4877-b792-56748ca05e2a",
+        "action_name": "Action To Test TRY-CATCH",
+        "environment_name": "TRY-CATCH Environment"
+      },
+      "position": {
+        "x": 140,
+        "y": 175
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from_step_id": "320289885338488832",
+      "to_step_id": "320003751110791168",
+      "source_handle_id": "no"
+    },
+    {
+      "from_step_id": "320003741249982464",
+      "to_step_id": "320290283369549824"
+    },
+    {
+      "from_step_id": "320004012197826560",
+      "to_step_id": "320292969577992192"
+    },
+    {
+      "from_step_id": "320289885338488832",
+      "to_step_id": "320290283369549824",
+      "source_handle_id": "yes",
+      "waypoints": [
+        {
+          "x": -190,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "from_step_id": "320292969577992192",
+      "to_step_id": "320382322023092224",
+      "connection_id": "320293265960075264",
+      "source_handle_id": "320293265960075264"
+    },
+    {
+      "from_step_id": "320292969577992192",
+      "to_step_id": "320381559158886400",
+      "connection_id": "320295255259742208",
+      "source_handle_id": "320295255259742208"
+    },
+    {
+      "from_step_id": "320292969577992192",
+      "to_step_id": "320003998633447424",
+      "connection_id": "320382330365542400",
+      "source_handle_id": "320382330365542400"
+    },
+    {
+      "from_step_id": "320586623823663104",
+      "to_step_id": "320004012197826560"
+    },
+    {
+      "from_step_id": "320292969577992192",
+      "to_step_id": "320724664735256576",
+      "connection_id": "320381594550403072",
+      "source_handle_id": "320381594550403072"
+    },
+    {
+      "from_step_id": "323854001592356864",
+      "to_step_id": "320289792862474240"
+    },
+    {
+      "from_step_id": "320292969577992192",
+      "to_step_id": "323854453759299584",
+      "connection_id": "323854369076281344",
+      "source_handle_id": "323854369076281344"
+    },
+    {
+      "from_step_id": "349661652456591360",
+      "to_step_id": "349661668575301632"
+    },
+    {
+      "from_step_id": "349661668575301632",
+      "to_step_id": "349661698342277120"
+    },
+    {
+      "from_step_id": "320290283369549824",
+      "to_step_id": "349662770980999168"
+    },
+    {
+      "from_step_id": "349662770980999168",
+      "to_step_id": "323854001592356864",
+      "source_handle_id": "yes"
+    },
+    {
+      "from_step_id": "320289792862474240",
+      "to_step_id": "349662798751485952"
+    },
+    {
+      "from_step_id": "349662798751485952",
+      "to_step_id": "320289885338488832"
+    },
+    {
+      "from_step_id": "349664468013174784",
+      "to_step_id": "349662798751485952"
+    },
+    {
+      "from_step_id": "349662770980999168",
+      "to_step_id": "349664468013174784",
+      "source_handle_id": "no"
+    }
+  ],
+  "try_specifications": [
+    {
+      "mode": "ERROR",
+      "catch_id": "456",
+      "release_on_catch": true
+    },
+    {
+      "mode": "ABORT",
+      "catch_id": "456",
+      "release_on_catch": true
+    },
+    {
+      "mode": "TIMEOUT",
+      "catch_id": "456",
+      "release_on_catch": true
+    }
+  ],
+  "output_parameter_specifications": [
+    {
+      "id": "",
+      "oid": "320287915546509312",
+      "description": "",
+      "target": ""
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "environment_specifications": [
+    {
+      "local_id": "TRY-CATCH Environment",
+      "oid": "46a46dc8-3e51-4877-b792-56748ca05e2a",
+      "version": "1.0.0",
+      "last_modified_date": "2026-09-02T19:08:43.396Z",
+      "library_name": "First Environment Library",
+      "library_oid": "68d51585-9f25-4c10-91f3-b14d00b5f472",
+      "state": "Draft",
+      "included_actions": [
+        {
+          "action_library": "First Action Library",
+          "action_name": "Action To Test TRY-CATCH",
+          "local_id": "Action To Test TRY-CATCH",
+          "oid": "fb5cbf0e-d8fe-4d93-9bfe-d7777e7a99e5",
+          "version": "1.0.0",
+          "last_modified_date": "2026-09-05T22:38:31.400Z",
+          "input_parameter_specifications": [
+            {
+              "id": "WaytoFail",
+              "oid": "320286888244019200",
+              "description": "none, error, timout, abort",
+              "default_value": "none",
+              "entries": [
+                {
+                  "name": "Value",
+                  "value": "none"
+                },
+                {
+                  "name": "Description",
+                  "value": "none, error, timout, abort"
+                }
+              ]
+            }
+          ],
+          "action_visibility": "observable"
+        }
+      ],
+      "action_property_specifications": [
+        {
+          "name": "GateCheck",
+          "oid": "353572481723793408",
+          "entries": [
+            {
+              "name": "GateOpen",
+              "value": "False"
+            },
+            {
+              "name": "Description",
+              "value": "True if gate value open, False if not"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

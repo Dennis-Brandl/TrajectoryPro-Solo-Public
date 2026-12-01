@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "sections": [
+    {
+      "id": "c-empty",
+      "role": "content",
+      "rows": []
+    },
+    {
+      "id": "f-buttons",
+      "role": "footer",
+      "rows": [
+        {
+          "id": "fr1",
+          "blocks": [
+            {
+              "id": "fb1",
+              "type": "button",
+              "label": "Continue",
+              "outputValue": "continue",
+              "job": "continue"
+            },
+            {
+              "id": "fb2",
+              "type": "button",
+              "label": "Cancel",
+              "outputValue": "cancel",
+              "emphasis": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f-mixed",
+      "role": "footer",
+      "rows": [
+        {
+          "id": "fr2",
+          "blocks": [
+            {
+              "id": "ft1",
+              "type": "text",
+              "content": "Footnote"
+            },
+            {
+              "id": "fb3",
+              "type": "button",
+              "label": "Yes",
+              "outputValue": "true",
+              "job": "yes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
