@@ -71,7 +71,7 @@ data class DocumentPlan(val content: List<SectionPlan>, val footer: List<Section
  * order. A row whose cells are all hidden is kept with zero cells (the renderer gives it no height).
  */
 fun planDocument(doc: FormDocument, tier: Tier): DocumentPlan {
-    val plans = doc.sections.map { s ->
+    val plans = doc.sections.filter { it.role != SectionRole.NOTE }.map { s ->
         s.role to SectionPlan(
             s.id,
             resolveSectionRows(s, tier).map { RowPlan(it.id, it.gap ?: SpaceToken.MD, placeRow(it, tier)) },

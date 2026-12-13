@@ -146,4 +146,20 @@ class ParserTest {
             assertTrue(unknown.isEmpty(), "$path has unknown blocks: $unknown")
         }
     }
+ 
+    @Test
+    fun `a note section parses with its role and title and notes() finds it`() {
+        val doc = parse(
+            """{"sections":[{"id":"c","role":"content","rows":[]},
+            {"id":"n1","role":"note","title":"Why","rows":[]},
+            {"id":"n2","role":"note","title":"  ","rows":[]},
+            {"id":"n3","role":"note","rows":[]}]}""",
+        )
+        assertEquals(listOf(SectionRole.CONTENT, SectionRole.NOTE, SectionRole.NOTE, SectionRole.NOTE), doc.sections.map { it.role })
+        assertEquals("Why", doc.sections[1].title)
+        assertEquals(listOf("n1"), doc.notes().map { it.id })
+        assertEquals("n1", doc.note("n1")?.id)
+        assertNull(doc.note("c"))
+        assertNull(doc.note("zz"))
+    }
 }

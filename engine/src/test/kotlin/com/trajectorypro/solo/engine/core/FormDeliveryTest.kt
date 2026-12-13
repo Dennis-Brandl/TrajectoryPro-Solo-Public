@@ -178,4 +178,12 @@ internal class FormDeliveryTest : EngineTestBase() {
         val id = run(wf("wf-plain", listOf(step("s", "START"), step("ui", "USER_INTERACTION"), step("e", "END")), listOf(conn("s", "ui"), conn("ui", "e"))))
         assertNull(engine.deliveredForm(id, engine.waitingSteps(id).single().stepRowId))
     }
+ 
+    @Test
+    fun substitutesTokensInATextBlockInsideANoteSection() {
+        val d = json("""{"version":2,"sections":[{"id":"n","role":"note","title":"T","rows":[{"id":"r","blocks":[{"id":"b","type":"text","content":"Part {{PartNo}}"}]}]}]}""")
+        val out = FormDelivery.substitute(d, p("PartNo" to "P-7"), null) as JsonObject
+        val b = ((((out["sections"] as JsonArray)[0] as JsonObject)["rows"] as JsonArray)[0] as JsonObject)["blocks"] as JsonArray
+        assertEquals("Part P-7", str(b[0] as JsonObject, "content"))
+    }
 }

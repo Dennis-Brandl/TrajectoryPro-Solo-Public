@@ -1,5 +1,6 @@
 package com.trajectorypro.solo.formkit.richtext
 
+import com.trajectorypro.solo.formkit.model.TypeToken
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import org.jsoup.nodes.Node
@@ -18,9 +19,9 @@ object RichTextParser {
     private val SCHEME = Regex("^([a-zA-Z][a-zA-Z0-9+.-]*):")
     private val WS_RUN = Regex("[ \\t\\n\\r\\u000C]+")
 
-    fun parse(html: String, preserveWhitespace: Boolean): RichText = try {
+    fun parse(html: String, preserveWhitespace: Boolean, noteIds: Set<String> = emptySet()): RichText = try {
         val body = Jsoup.parseBodyFragment(html).body()
-        val w = Walker(preserveWhitespace)
+        val w = Walker(preserveWhitespace, noteIds)
         w.children(body, Style(), Ctx())
         w.flush()
         RichText(w.out.toList())
@@ -34,12 +35,29 @@ object RichTextParser {
         val bold: Boolean = false, val italic: Boolean = false, val strike: Boolean = false,
         val underline: Boolean = false, val code: Boolean = false, val link: String? = null,
         val color: String? = null,
-    )
+        val size: TypeToken? = null, val note: String? = null,
+        val sizeTablet: TypeToken? = null, val sizePhone: TypeToken? = null,
+    ) {
+        /**
+         * The style inside an element carrying [desktop], [tablet] and [phone] (each already checked;
+         * null when absent). The element's own value wins on each screen (phone ?? tablet ?? desktop),
+         * and a screen it sets nothing for keeps this style's value, as the CSS does for a nested span.
+         * Tablet/phone are stored only where they differ from the screen above, so a desktop-only span
+         * stays `Span(size = …)`.
+         */
+        fun withSizes(desktop: TypeToken?, tablet: TypeToken?, phone: TypeToken?): Style {
+            if (desktop == null && tablet == null && phone == null) return this
+            val d = desktop ?: size
+            val t = tablet ?: desktop ?: (sizeTablet ?: size)
+            val p = phone ?: tablet ?: desktop ?: (sizePhone ?: sizeTablet ?: size)
+            return copy(size = d, sizeTablet = t.takeIf { it != d }, sizePhone = p.takeIf { it != t })
+        }
+    }
 
     /** Block context: the kind a paragraph gets when none is opened explicitly, list depth, and pre. */
     private data class Ctx(val base: ParaKind = ParaKind.P, val listDepth: Int = 0, val inPre: Boolean = false)
 
-    private class Walker(val preserve: Boolean) {
+    private class Walker(val preserve: Boolean, val noteIds: Set<String>) {
         val out = ArrayList<RichBlock>()
         private val buf = ArrayList<Span>()
         private var kind: ParaKind? = null
@@ -89,7 +107,7 @@ object RichTextParser {
         }
 
         private fun span(t: String, s: Style) =
-            Span(t, s.bold, s.italic, s.strike, s.underline, s.code, s.link, s.color)
+            Span(t, s.bold, s.italic, s.strike, s.underline, s.code, s.link, s.color, s.size, s.note, s.sizeTablet, s.sizePhone)
 
         private fun element(e: Element, parent: Style, ctx: Ctx, listNo: Int) {
             val tag = e.normalName()
@@ -101,8 +119,16 @@ object RichTextParser {
                 "s" -> st = st.copy(strike = true)
                 "u" -> st = st.copy(underline = true)
                 "code" -> st = st.copy(code = true)
-                "a" -> st = st.copy(link = safeHref(e.attr("href")))
+                "a" -> st = if (e.hasAttr("data-note")) {
+                    val id = e.attr("data-note")
+                    st.copy(note = if (id in noteIds) id else null, link = null)
+                } else {
+                    st.copy(link = safeHref(e.attr("href")))
+                }
             }
+            // Inline size per screen: each attribute is checked on its own (a value outside the seven
+            // steps is ignored, the others kept).
+            st = st.withSizes(sizeAttr(e, "data-size"), sizeAttr(e, "data-size-tablet"), sizeAttr(e, "data-size-phone"))
             // The colour declaration is honoured on any element.
             styleColor(e.attr("style"))?.let { st = st.copy(color = it) }
 
@@ -198,6 +224,9 @@ object RichTextParser {
             }
         }
     }
+
+    private fun sizeAttr(e: Element, name: String): TypeToken? =
+        if (e.hasAttr(name)) TypeToken.fromKey(e.attr(name)) else null
 
     internal fun safeHref(raw: String): String? {
         // Like a browser: trim leading/trailing C0 controls and spaces, and drop tab/CR/LF anywhere. Inner

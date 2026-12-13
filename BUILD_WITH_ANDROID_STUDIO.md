@@ -31,12 +31,12 @@ The source code is on GitHub: <https://github.com/Dennis-Brandl/TrajectoryPro-So
 
 Use a **released version**, not whatever is newest on the main branch:
 
-1. On the GitHub page, click **Releases** (right side) and open the newest release, for example `v1.1.2`.
+1. On the GitHub page, click **Releases** (right side) and open the newest release, for example `v1.2.0`.
 2. Under **Assets**, download **Source code (zip)**.
 3. Unzip it to a short folder path with no spaces, for example `C:\Builds\MissionSolo` on Windows or
    `~/Builds/MissionSolo` on a Mac. Long or deep Windows paths can break the build.
 
-If you use Git you can instead run `git clone --branch v1.1.2 https://github.com/Dennis-Brandl/TrajectoryPro-Solo-Public.git`.
+If you use Git you can instead run `git clone --branch v1.2.0 https://github.com/Dennis-Brandl/TrajectoryPro-Solo-Public.git`.
 
 ## 3. Install Android Studio
 

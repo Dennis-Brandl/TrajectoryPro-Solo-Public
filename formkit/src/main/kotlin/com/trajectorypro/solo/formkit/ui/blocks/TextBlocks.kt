@@ -47,7 +47,9 @@ internal fun TextBlockView(block: TextBlock, sizing: BlockSizing) {
     val env = LocalFormEnv.current
     val style = textStyleOf(env, block.size, block.sizeAt, env.tier, TypeToken.MD, block.fontWeight == FontWeight.BOLD)
         .copy(textAlign = block.align.compose())
-    val rich = remember(block.content) { RichTextParser.parse(block.content, preserveWhitespace = true) }
+    val rich = remember(block.content, env.noteIds) {
+        RichTextParser.parse(block.content, preserveWhitespace = true, noteIds = env.noteIds)
+    }
     val cap = sizing.maxWidth ?: (chWidth(style) * FormMetrics.TEXT_MEASURE_CH)
     val boxAlign = when (block.align) {
         TextAlign.CENTER -> Alignment.TopCenter
@@ -73,7 +75,9 @@ internal fun HeaderBlockView(block: HeaderBlock, sizing: BlockSizing) {
     val env = LocalFormEnv.current
     val style = textStyleOf(env, block.size, block.sizeAt, env.tier, TypeToken.XL, block.fontWeight != FontWeight.NORMAL)
         .copy(textAlign = block.align.compose(), lineHeight = FormMetrics.LINE_HEIGHT_HEADING.em)
-    val rich = remember(block.content) { RichTextParser.parse(block.content, preserveWhitespace = false) }
+    val rich = remember(block.content, env.noteIds) {
+        RichTextParser.parse(block.content, preserveWhitespace = false, noteIds = env.noteIds)
+    }
     val color = env.authoredColor(block.color) ?: env.colors.text
     var m = Modifier.semantics(mergeDescendants = true) { heading() }
     if (sizing.maxWidth != null) m = m.widthIn(max = sizing.maxWidth)

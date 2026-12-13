@@ -73,4 +73,11 @@ class ImageResolutionTest {
             imageRefs(obj("""{"steps":[null,1,{"ui_parameter_specifications":"x","form_document":{"sections":[{"rows":5}]}}],"children":[3]}""")).isEmpty(),
         )
     }
+ 
+    @Test fun anImageInsideANoteSectionIsFound() {
+        val spec = obj(
+            """{"steps":[{"form_document":{"sections":[{"id":"n","role":"note","title":"T","rows":[{"rows":[],"blocks":[{"type":"image","src":"note.png","imageOid":"4"}]}]}]}}]}""",
+        )
+        assertEquals(listOf(ImageRef("note.png", "4")), imageRefs(spec))
+    }
 }

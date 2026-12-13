@@ -10,8 +10,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.trajectorypro.solo.formkit.color.CssColor
+import com.trajectorypro.solo.formkit.color.LinkColor
+import com.trajectorypro.solo.formkit.color.Rgba
 import com.trajectorypro.solo.formkit.model.SpaceToken
 import com.trajectorypro.solo.formkit.model.TypeToken
+import kotlin.math.roundToInt
 
 /**
  * The FormKit colour tokens (`form.json`, spec T.1). [surfaceHex] is the same surface as a CSS
@@ -55,6 +59,16 @@ data class FormColors(
 
 /** The colours in use. Defaults to [FormColors.Light] outside a [FormTheme]. */
 val LocalFormColors = staticCompositionLocalOf { FormColors.Light }
+
+/**
+ * The link colour (spec T.6): [accent] when it reads at 4.5:1 on [surface], else accent mixed toward
+ * [text] in OKLab in tenths until it does, else [text]. Same rule and rounding as the web's
+ * `linkColor` ([LinkColor]); alpha is ignored, theme colours are opaque.
+ */
+fun linkColor(accent: Color, text: Color, surface: Color): Color =
+    LinkColor.of(accent.rgba(), text.rgba(), surface.rgba()).let { Color(CssColor.toArgb(it)) }
+
+private fun Color.rgba(): Rgba = Rgba((red * 255).roundToInt(), (green * 255).roundToInt(), (blue * 255).roundToInt(), 1.0)
 
 /** Type scale in sp (spec T.1): 1 rem = 16 sp, so the system font scale applies (spec T.3). */
 fun TypeToken.sp(): TextUnit = when (this) {

@@ -30,7 +30,12 @@ object FormDocumentParser {
 
     private fun section(o: JsonObject) = Section(
         id = o.str("id") ?: "",
-        role = if (o.str("role") == "footer") SectionRole.FOOTER else SectionRole.CONTENT,
+        role = when (o.str("role")) {
+            "footer" -> SectionRole.FOOTER
+            "note" -> SectionRole.NOTE
+            else -> SectionRole.CONTENT
+        },
+        title = o.str("title"),
         rows = (o["rows"] as? JsonArray).objects().map(::row),
         rowsAt = (o["rowsAt"] as? JsonObject)?.let(::rowsAt),
     )

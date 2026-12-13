@@ -12,8 +12,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsPropertyKey
@@ -26,6 +31,8 @@ import com.trajectorypro.solo.formkit.layout.tierFor
 import com.trajectorypro.solo.formkit.model.FormDocument
 import com.trajectorypro.solo.formkit.model.SpaceToken
 import com.trajectorypro.solo.formkit.model.UnknownBlock
+import com.trajectorypro.solo.formkit.model.note
+import com.trajectorypro.solo.formkit.model.notes
 import com.trajectorypro.solo.formkit.state.StepFormState
 
 /** The tier the viewport draws at (`base`, `tablet`, `phone`), for tests and hosts. */
@@ -37,6 +44,8 @@ object FormTags {
     const val VIEWPORT = "form:viewport"
     const val SCROLL = "form:scroll"
     const val FOOTER_RULE = "form:footer-rule"
+    /** The note popup's panel (spec R.14). */
+    const val NOTE_POPUP = "note:popup"
     fun section(id: String) = "section:$id"
     fun row(id: String) = "row:$id"
     fun block(id: String) = "block:$id"
@@ -58,7 +67,14 @@ fun FormDocumentView(state: StepFormState, host: FormHost, modifier: Modifier = 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val tier = tierFor(maxWidth.value)
         val plan = remember(doc, tier) { planDocument(doc, tier) }
-        val env = remember(state, host, tier, colors) { FormEnv(state, host, tier, colors) }
+        // Note links resolve against the document's notes and open the note popup (spec R.14).
+        var openNoteId by rememberSaveable { mutableStateOf<String?>(null) }
+        val noteIds = remember(doc) { doc.notes().mapTo(HashSet()) { it.id } }
+        val openNote = remember { { id: String -> openNoteId = id } }
+        val env = remember(state, host, tier, colors, noteIds) { FormEnv(state, host, tier, colors, noteIds, openNote) }
+        val openedNote = openNoteId?.let { doc.note(it) }
+        // A note that goes away while open closes (spec R.14); it does not come back on its own.
+        LaunchedEffect(openNoteId, openedNote) { if (openNoteId != null && openedNote == null) openNoteId = null }
         val scroll = rememberScrollState()
         CompositionLocalProvider(LocalFormEnv provides env) {
             Column(
@@ -80,6 +96,7 @@ fun FormDocumentView(state: StepFormState, host: FormHost, modifier: Modifier = 
                 }
                 if (host.footerMode == FooterMode.STICKY) Footer(plan.footer)
             }
+            if (openedNote != null) NoteSheet(openedNote) { openNoteId = null }
         }
     }
 }

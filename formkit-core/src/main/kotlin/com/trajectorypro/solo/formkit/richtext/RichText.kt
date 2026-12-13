@@ -1,6 +1,14 @@
 package com.trajectorypro.solo.formkit.richtext
 
-/** One run of text with its inline styling. [color] is the raw authored value; the UI guards it. */
+import com.trajectorypro.solo.formkit.layout.Tier
+import com.trajectorypro.solo.formkit.model.TypeToken
+
+/**
+ * One run of text with its inline styling. [color] is the raw authored value; the UI guards it.
+ * The inline size (spec R.1) is per screen, like a block's `size`/`sizeAt`: [size] is desktop
+ * (`data-size`), [sizeTablet] and [sizePhone] the values that differ on a tablet and a phone
+ * (`data-size-tablet`, `data-size-phone`); read it with [sizeAt]. Null everywhere: the block's size.
+ */
 data class Span(
     val text: String,
     val bold: Boolean = false,
@@ -10,7 +18,18 @@ data class Span(
     val code: Boolean = false,
     val link: String? = null,
     val color: String? = null,
-)
+    val size: TypeToken? = null,
+    val note: String? = null,
+    val sizeTablet: TypeToken? = null,
+    val sizePhone: TypeToken? = null,
+) {
+    /** The inline size on [tier]: phone ?? tablet ?? desktop, the cascade of `resolveSize`; null is the block's size. */
+    fun sizeAt(tier: Tier): TypeToken? = when (tier) {
+        Tier.BASE -> size
+        Tier.TABLET -> sizeTablet ?: size
+        Tier.PHONE -> sizePhone ?: sizeTablet ?: size
+    }
+}
 
 sealed interface ParaKind {
     data object P : ParaKind

@@ -25,8 +25,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import com.trajectorypro.solo.formkit.layout.Tier
+import com.trajectorypro.solo.formkit.model.TypeToken
 import com.trajectorypro.solo.formkit.richtext.ParaKind
 import com.trajectorypro.solo.formkit.richtext.RichBlock
 import com.trajectorypro.solo.formkit.richtext.RichText
@@ -41,14 +45,27 @@ sealed interface RichSegment {
 /**
  * Maps [RichText] to annotated strings (spec R.1). Every span carries an explicit colour: its
  * authored colour after [guard] (spec T.4: a dropped colour leaves the text and its other styling),
- * else [baseColor], the block's own (guarded) colour or the theme text colour. Links become
- * [LinkAnnotation.Url]; the parser has already dropped every scheme but http, https and mailto.
+ * else [baseColor], the block's own (guarded) colour or the theme text colour. A sized span takes
+ * [sizeOf] its token on [tier] (spec R.1 inline size, per screen like the block's size). Web links become [LinkAnnotation.Url] (the parser has
+ * already dropped every scheme but http, https and mailto); note links, which the parser keeps only
+ * for a known note id, become [LinkAnnotation.Clickable] tagged `note:<id>` that call [openNote].
+ * Both are underlined in [linkColor] unless the author coloured the text (spec T.6). [style] is the
+ * block's text style; with it, a paragraph holding a larger sized span gets a taller line.
  */
-fun RichText.toSegments(guard: (String?) -> Color?, baseColor: Color, linkColor: Color): List<RichSegment> {
+fun RichText.toSegments(
+    guard: (String?) -> Color?,
+    baseColor: Color,
+    linkColor: Color,
+    sizeOf: (TypeToken) -> TextUnit,
+    openNote: (String) -> Unit,
+    style: TextStyle? = null,
+    tier: Tier = Tier.BASE,
+): List<RichSegment> {
+    val look = Look(guard, baseColor, linkColor, sizeOf, openNote, style, tier)
     val out = ArrayList<RichSegment>()
     var pending = ArrayList<RichBlock.Para>()
     fun flush() {
-        if (pending.isNotEmpty()) out.add(RichSegment.Text(paragraphs(pending, guard, baseColor, linkColor)))
+        if (pending.isNotEmpty()) out.add(RichSegment.Text(paragraphs(pending, look)))
         pending = ArrayList()
     }
     for (b in blocks) when (b) {
@@ -71,20 +88,47 @@ private fun headingEm(level: Int) = when (level) {
 
 private const val LIST_INDENT_EM = 1.5f
 
-private fun paragraphs(
-    paras: List<RichBlock.Para>,
-    guard: (String?) -> Color?,
-    baseColor: Color,
-    linkColor: Color,
-): AnnotatedString = buildAnnotatedString {
+/** What [toSegments] draws with. */
+private class Look(
+    val guard: (String?) -> Color?,
+    val baseColor: Color,
+    val linkColor: Color,
+    val sizeOf: (TypeToken) -> TextUnit,
+    val openNote: (String) -> Unit,
+    val style: TextStyle?,
+    /** The screen the form is drawn for: picks each span's inline size (spec R.1). */
+    val tier: Tier,
+) {
+    /**
+     * A paragraph holding a span larger than the block's font gets the block's line height (in em)
+     * of that larger size, so the big text has room as a CSS line box would give it. Compose's line
+     * height is per paragraph, not per line: every line of that paragraph grows. `Unspecified` keeps
+     * the block's own line height.
+     */
+    fun lineHeightOf(spans: List<Span>): TextUnit {
+        val base = style?.fontSize ?: return TextUnit.Unspecified
+        val factor = style.lineHeight
+        if (!base.isSp || !factor.isEm) return TextUnit.Unspecified
+        val largest = spans.mapNotNull { s -> s.sizeAt(tier)?.let(sizeOf)?.takeIf { it.isSp }?.value }.maxOrNull()
+        if (largest == null || largest <= base.value) return TextUnit.Unspecified
+        return (largest * factor.value).sp
+    }
+}
+
+private fun paragraphs(paras: List<RichBlock.Para>, look: Look): AnnotatedString = buildAnnotatedString {
+    val baseColor = look.baseColor
     for (p in paras) {
         val kind = p.kind
+        val lineHeight = look.lineHeightOf(p.spans)
         val paraStyle = when (kind) {
             is ParaKind.LI -> {
                 val start = (kind.depth * LIST_INDENT_EM)
-                ParagraphStyle(textIndent = TextIndent(firstLine = start.em, restLine = (start + LIST_INDENT_EM).em))
+                ParagraphStyle(
+                    textIndent = TextIndent(firstLine = start.em, restLine = (start + LIST_INDENT_EM).em),
+                    lineHeight = lineHeight,
+                )
             }
-            else -> ParagraphStyle()
+            else -> ParagraphStyle(lineHeight = lineHeight)
         }
         val blockStyle = when (kind) {
             is ParaKind.H -> SpanStyle(fontSize = headingEm(kind.level).em, fontWeight = FontWeight.Bold)
@@ -96,31 +140,37 @@ private fun paragraphs(
             if (kind is ParaKind.LI) {
                 withStyle(SpanStyle(color = baseColor)) { append(if (kind.ordered) "${kind.number}. " else "• ") }
             }
-            for (s in p.spans) span(s, guard, baseColor, linkColor)
+            for (s in p.spans) span(s, look)
             if (blockStyle != null) pop()
         }
     }
 }
 
-private fun AnnotatedString.Builder.span(s: Span, guard: (String?) -> Color?, baseColor: Color, linkColor: Color) {
+private fun AnnotatedString.Builder.span(s: Span, look: Look) {
     val decorations = listOfNotNull(
         TextDecoration.LineThrough.takeIf { s.strike },
         TextDecoration.Underline.takeIf { s.underline },
     )
-    val authored = s.color?.let(guard)
+    val authored = s.color?.let(look.guard)
     val style = SpanStyle(
-        color = authored ?: baseColor,
+        color = authored ?: look.baseColor,
+        fontSize = s.sizeAt(look.tier)?.let(look.sizeOf) ?: TextUnit.Unspecified,
         fontWeight = if (s.bold) FontWeight.Bold else null,
         fontStyle = if (s.italic) FontStyle.Italic else null,
         fontFamily = if (s.code) FontFamily.Monospace else null,
         textDecoration = if (decorations.isEmpty()) null else TextDecoration.combine(decorations),
     )
-    if (s.link != null) {
-        // A link keeps an authored colour; otherwise it takes the accent and is underlined.
-        val linkStyle = SpanStyle(color = authored ?: linkColor, textDecoration = TextDecoration.Underline)
-        withLink(LinkAnnotation.Url(s.link!!, TextLinkStyles(style = linkStyle))) {
-            withStyle(style.copy(color = authored ?: linkColor)) { append(s.text) }
-        }
+    // A link keeps an authored colour; otherwise it takes the link colour. It is always underlined.
+    val linkColor = authored ?: look.linkColor
+    val linkStyles = TextLinkStyles(style = SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline))
+    val note = s.note
+    val link = when {
+        note != null -> LinkAnnotation.Clickable(tag = "note:$note", styles = linkStyles) { look.openNote(note) }
+        s.link != null -> LinkAnnotation.Url(s.link!!, linkStyles)
+        else -> null
+    }
+    if (link != null) {
+        withLink(link) { withStyle(style.copy(color = linkColor)) { append(s.text) } }
     } else {
         withStyle(style) { append(s.text) }
     }
@@ -139,8 +189,8 @@ fun RichTextView(
 ) {
     val env = LocalFormEnv.current
     val colors = env.colors
-    val segments = remember(rich, env, baseColor) {
-        rich.toSegments(env::authoredColor, baseColor, colors.accent)
+    val segments = remember(rich, env, baseColor, style) {
+        rich.toSegments(env::authoredColor, baseColor, env.linkColor, { it.sp() }, env.openNote, style, env.tier)
     }
     val drawStyle = style.copy(color = baseColor)
     when {

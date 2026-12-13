@@ -133,4 +133,17 @@ class GridTest {
         assertEquals(1, rows.size)
         assertEquals(0, rows[0].cells.size)
     }
+ 
+    @Test
+    fun `a note section is never planned`() {
+        val doc = FormDocumentParser.parse(
+            Json.parseToJsonElement(
+                """{"sections":[{"id":"c","role":"content","rows":[{"id":"r","blocks":[{"id":"t","type":"text","content":"x"}]}]},
+                {"id":"n","role":"note","title":"T","rows":[{"id":"nr","blocks":[{"id":"nt","type":"text","content":"y"}]}]}]}""",
+            ) as JsonObject,
+        )
+        val plan = planDocument(doc, Tier.BASE)
+        assertEquals(listOf("c"), plan.content.map { it.id })
+        assertEquals(emptyList<String>(), plan.footer.map { it.id })
+    }
 }

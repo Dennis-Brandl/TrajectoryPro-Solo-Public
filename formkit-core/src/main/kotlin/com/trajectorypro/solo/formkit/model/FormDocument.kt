@@ -9,7 +9,13 @@ data class Section(
     val role: SectionRole,
     val rows: List<Row>,
     val rowsAt: RowsAt? = null,
+    val title: String? = null,
 )
+
+/** The popup notes: sections with role NOTE and a non-blank title. They are never drawn as part of the form. */
+fun FormDocument.notes(): List<Section> = sections.filter { it.role == SectionRole.NOTE && !it.title.isNullOrBlank() }
+
+fun FormDocument.note(id: String): Section? = notes().firstOrNull { it.id == id }
 
 data class Row(val id: String, val gap: SpaceToken? = null, val blocks: List<Block>)
 

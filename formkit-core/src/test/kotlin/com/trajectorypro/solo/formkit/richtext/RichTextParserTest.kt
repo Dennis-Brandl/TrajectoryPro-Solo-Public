@@ -94,4 +94,87 @@ class RichTextParserTest {
     @Test fun blockSeparatorWhitespaceDropped() {
         assertEquals(2, paras("<p>a</p>\n  <p>b</p>", ws = true).size)
     }
+ 
+    private fun parseSpans(html: String, ids: Set<String> = emptySet()) =
+        (RichTextParser.parse(html, false, ids).blocks.single() as RichBlock.Para).spans
+
+    @Test fun dataSizeIsRead() {
+        assertEquals(com.trajectorypro.solo.formkit.model.TypeToken.LG, parseSpans("<span data-size=\"lg\">x</span>").single().size)
+    }
+
+    @Test fun unknownDataSizeIsIgnored() {
+        assertNull(parseSpans("<span data-size=\"huge\">x</span>").single().size)
+    }
+
+    // ── Inline size per screen (data-size-tablet, data-size-phone) ──
+
+    private val LG = com.trajectorypro.solo.formkit.model.TypeToken.LG
+    private val MD = com.trajectorypro.solo.formkit.model.TypeToken.MD
+    private val SM = com.trajectorypro.solo.formkit.model.TypeToken.SM
+    private val XL = com.trajectorypro.solo.formkit.model.TypeToken.XL
+    private val BASE = com.trajectorypro.solo.formkit.layout.Tier.BASE
+    private val TABLET = com.trajectorypro.solo.formkit.layout.Tier.TABLET
+    private val PHONE = com.trajectorypro.solo.formkit.layout.Tier.PHONE
+
+    private fun sizesOf(html: String) = parseSpans(html).single().let { s -> listOf(s.sizeAt(BASE), s.sizeAt(TABLET), s.sizeAt(PHONE)) }
+
+    @Test fun allThreeScreensAreRead() {
+        val s = parseSpans("<span data-size=\"lg\" data-size-tablet=\"md\" data-size-phone=\"sm\">x</span>").single()
+        assertEquals(Span("x", size = LG, sizeTablet = MD, sizePhone = SM), s)
+        assertEquals(listOf(LG, MD, SM), sizesOf("<span data-size=\"lg\" data-size-tablet=\"md\" data-size-phone=\"sm\">x</span>"))
+    }
+
+    @Test fun desktopOnlyIsUnchangedAndAppliesEverywhere() {
+        assertEquals(Span("x", size = LG), parseSpans("<span data-size=\"lg\">x</span>").single())
+        assertEquals(listOf(LG, LG, LG), sizesOf("<span data-size=\"lg\">x</span>"))
+    }
+
+    @Test fun phoneInheritsTabletThenDesktop() {
+        assertEquals(listOf(XL, MD, MD), sizesOf("<span data-size=\"xl\" data-size-tablet=\"md\">x</span>"))
+        assertEquals(listOf(XL, XL, SM), sizesOf("<span data-size=\"xl\" data-size-phone=\"sm\">x</span>"))
+    }
+
+    @Test fun anOverrideAloneLeavesTheOtherScreensAtTheBlockSize() {
+        assertEquals(listOf(null, null, MD), sizesOf("<span data-size-phone=\"md\">x</span>"))
+        assertEquals(listOf(null, SM, SM), sizesOf("<span data-size-tablet=\"sm\">x</span>"))
+    }
+
+    @Test fun anInvalidScreenValueIsDroppedAndTheOthersKept() {
+        assertEquals(listOf(LG, LG, SM), sizesOf("<span data-size=\"lg\" data-size-tablet=\"huge\" data-size-phone=\"sm\">x</span>"))
+        assertEquals(listOf(null, null, null), sizesOf("<span data-size=\"a\" data-size-tablet=\"b\" data-size-phone=\"\">x</span>"))
+    }
+
+    @Test fun aNestedSpanWinsOnTheScreensItSetsAndInheritsTheRest() {
+        // Like the CSS: the inner span's own rule applies where it has one; elsewhere the outer size shows.
+        val html = "<span data-size=\"xl\" data-size-tablet=\"lg\"><span data-size-phone=\"sm\">x</span></span>"
+        assertEquals(listOf(XL, LG, SM), sizesOf(html))
+        val inner = "<span data-size-tablet=\"md\"><span data-size=\"sm\">x</span></span>"
+        assertEquals(listOf(SM, SM, SM), sizesOf(inner))
+    }
+
+    @Test fun noteLinkWithKnownIdBecomesNote() {
+        val s = parseSpans("<a data-note=\"n1\">x</a>", setOf("n1")).single()
+        assertEquals("n1", s.note)
+        assertNull(s.link)
+    }
+
+    @Test fun noteLinkWithUnknownIdIsPlainText() {
+        val s = parseSpans("<a data-note=\"n1\">x</a>").single()
+        assertNull(s.note)
+        assertNull(s.link)
+        val t = parseSpans("<a href=\"https://x.y\" data-note=\"n2\">x</a>", setOf("n1")).single()
+        assertNull(t.note)
+        assertNull(t.link)
+    }
+
+    @Test fun noteWinsOverHref() {
+        val s = parseSpans("<a href=\"https://x.y\" data-note=\"n1\">x</a>", setOf("n1")).single()
+        assertEquals("n1", s.note)
+        assertNull(s.link)
+    }
+
+    @Test fun webLinkStillWorksAndUnsafeHrefIsPlain() {
+        assertEquals("https://x.y", parseSpans("<a href=\"https://x.y\">x</a>").single().link)
+        assertNull(parseSpans("<a href=\"javascript:alert(1)\">x</a>").single().link)
+    }
 }

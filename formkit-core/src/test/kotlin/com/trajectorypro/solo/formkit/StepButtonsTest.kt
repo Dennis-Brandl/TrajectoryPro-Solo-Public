@@ -147,4 +147,17 @@ class StepButtonsTest {
         assertEquals(0, prepareStepDocument(JsonPrimitive("junk"), StepKind.YESNO, true).sections.size)
         assertNotNull(prepareStepDocument(JsonPrimitive("junk"), StepKind.YESNO, false))
     }
+ 
+    @Test
+    fun `a content plus note form gains a footer and keeps its note`() {
+        val doc = obj(
+            """{"version":2,"sections":[{"id":"c","role":"content","rows":[{"id":"r1","blocks":[$field]}]},
+            {"id":"n","role":"note","title":"T","rows":[{"id":"nr","blocks":[{"id":"nt","type":"text","content":"y"}]}]}]}""",
+        )
+        val out = StepButtons.withStepButtons(doc, StepKind.CONTINUE)
+        val roles = sections(out).map { (it["role"] as JsonPrimitive).content }
+        assertEquals(listOf("content", "note", "footer"), roles)
+        assertEquals(1, buttons(out).size)
+        assertEquals("T", (sections(out)[1]["title"] as JsonPrimitive).content)
+    }
 }

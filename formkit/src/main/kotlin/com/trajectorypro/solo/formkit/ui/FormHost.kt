@@ -74,7 +74,14 @@ class FormEnv internal constructor(
     val host: FormHost,
     val tier: Tier,
     val colors: FormColors,
+    /** Ids of the document's notes (spec R.14): a note link to any other id is plain text. Empty inside a note. */
+    val noteIds: Set<String> = emptySet(),
+    /** Opens the note with this id (spec R.14). A no-op inside a note. */
+    val openNote: (String) -> Unit = {},
 ) {
+    /** The colour of web and note links (spec T.6), from the theme's accent, text and surface. */
+    val linkColor: Color = linkColor(colors.accent, colors.text, colors.surface)
+
     /** The surface the guard judges against. */
     val guardSurface: String get() = host.guardSurface ?: colors.surfaceHex
 

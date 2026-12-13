@@ -45,7 +45,7 @@ enum class StepKind(val key: String) {
     }
 }
 
-enum class SectionRole(val key: String) { CONTENT("content"), FOOTER("footer") }
+enum class SectionRole(val key: String) { CONTENT("content"), FOOTER("footer"), NOTE("note") }
 
 /** Block alignment inside its grid cell (layout.align). */
 enum class CellAlign(val key: String) {
