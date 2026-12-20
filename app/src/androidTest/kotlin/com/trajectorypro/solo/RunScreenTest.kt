@@ -59,8 +59,8 @@ class RunScreenTest {
     private val runs = FakeRunGateway()
     private lateinit var nav: NavHostController
 
-    /** The run route of `i1` in a nav graph whose start is a stand-in Running tab, drawn [width] wide. */
-    private fun show(width: Dp, step: String? = null) {
+    /** The run route of [instance] in a nav graph whose start is a stand-in Running tab, drawn [width] wide. */
+    private fun show(width: Dp, step: String? = null, instance: String = "i1") {
         compose.setContent {
             val n = rememberNavController().also { nav = it }
             Box(Modifier.fillMaxSize().wrapContentWidth(Alignment.Start, unbounded = true).requiredWidth(width)) {
@@ -70,7 +70,7 @@ class RunScreenTest {
                     runRoute(n, runs, StubLibrary(), onLeave = { n.popBackStack(Routes.RUNNING, inclusive = false) })
                 }
             }
-            LaunchedEffect(Unit) { n.navigate(Routes.run("i1", step)) }
+            LaunchedEffect(Unit) { n.navigate(Routes.run(instance, step)) }
         }
     }
 
@@ -357,6 +357,112 @@ class RunScreenTest {
         assertTrue("a short drag stays", titleIs("Step s1"))
         tag("step-swipe").performTouchInput { swipeRight() } // before the first: the last (the other run's step)
         compose.waitUntil(5_000) { titleIs("Step t1") }
+    }
+
+    // ── swipe across every live run: a run with no waiting user step is a place too ──
+
+    /** `i1` waits on the form `s1`; `i2` has no user step: [other] (default a timed gate `g1`). */
+    private fun formAndStateRun(other: com.trajectorypro.solo.engine.core.ActiveStep = activeStep("g1", state = StepState.WAITING_GATE, type = StepType.GATE)) {
+        runs.liveRuns = listOf(liveRun("i1", "running", activeStep("s1")), liveRun("i2", "running", other))
+        runs.stepViews["i1" to "s1"] = stepView("i1", "s1")
+        runs.specs["i1"] = JsonObject(emptyMap())
+        runs.specs["i2"] = JsonObject(emptyMap())
+    }
+
+    @Test
+    fun aSwipeFromAFormReachesARunThatIsWaiting() {
+        formAndStateRun()
+        show(400.dp)
+        compose.waitUntil(5_000) { titleIs("Step s1") }
+        tag("switcher-position").assertTextEquals("1 of 2")
+        tag("step-swipe").performTouchInput { swipeLeft() }
+        waitFor("waiting:g1")
+        compose.waitUntil(5_000) { titleIs("RW-i2") }
+    }
+
+    @Test
+    fun aWaitingScreenSwipesBackToTheOtherRunsForm() {
+        formAndStateRun()
+        show(400.dp, instance = "i2")
+        waitFor("waiting:g1")
+        waitFor("switcher")
+        tag("state-swipe").performTouchInput { swipeRight() }
+        compose.waitUntil(5_000) { titleIs("Step s1") }
+        // The switch replaced the run screen: system Back goes to Running, not to the waiting run.
+        assertEquals(Routes.RUNNING, nav.previousBackStackEntry?.destination?.route)
+    }
+
+    @Test
+    fun aWaitingScreenShowsTheSwitcherAndItsArrowOpensTheOtherRun() {
+        formAndStateRun()
+        show(400.dp, instance = "i2")
+        waitFor("switcher")
+        tag("switcher-position").assertTextEquals("2 of 2")
+        tag("switcher-current-label").assertTextEquals("Waiting · RW-i2")
+        click("switch-next") // past the last: the first
+        compose.waitUntil(5_000) { titleIs("Step s1") }
+    }
+
+    @Test
+    fun aWorkingScreenSwipesToo() {
+        formAndStateRun(activeStep("a1", state = StepState.READY, type = StepType.SCRIPT))
+        show(400.dp, instance = "i2")
+        waitFor("run-working")
+        waitFor("switcher")
+        tag("switcher-current-label").assertTextEquals("Working · RW-i2")
+        tag("state-swipe").performTouchInput { swipeLeft() }
+        compose.waitUntil(5_000) { titleIs("Step s1") }
+    }
+
+    @Test
+    fun aLoneWaitingRunHasNoSwitcherAndDoesNotSwipe() {
+        formAndStateRun()
+        runs.liveRuns = runs.liveRuns.drop(1)
+        show(400.dp, instance = "i2")
+        waitFor("waiting:g1")
+        assertEquals(0, count("switcher"))
+        tag("state-swipe").performTouchInput { swipeLeft() }
+        compose.waitForIdle()
+        assertEquals(1, count("waiting:g1"))
+        assertTrue(titleIs("RW-i2"))
+    }
+
+    @Test
+    fun theSwitcherLeavesTheWaitingScreenWhenTheOtherRunEnds() {
+        formAndStateRun()
+        show(400.dp, instance = "i2")
+        waitFor("switcher")
+        runs.liveRuns = runs.liveRuns.drop(1)
+        runs.emitChange()
+        compose.waitUntil(5_000) { count("switcher") == 0 }
+        assertEquals(1, count("waiting:g1"))
+    }
+
+    @Test
+    fun withAnotherRunToSwipeToThePullStillOpensTheWaitingRunsDiagram() {
+        formAndStateRun()
+        runs.diagrams["i2" to "g1"] = diagramOfG1()
+        show(400.dp, instance = "i2")
+        waitFor("switcher")
+        tag("run-waiting").performTouchInput {
+            down(Offset(centerX, 20f)); moveBy(Offset(0f, 150.dp.toPx()), delayMillis = 200); moveBy(Offset(0f, 100.dp.toPx()), delayMillis = 200); up()
+        }
+        waitFor("diagram-node:oid-sc")
+        assertTrue(titleIs("RW-i2"))
+    }
+
+    @Test
+    fun withAnotherRunToSwipeToThePullStillOpensTheWorkingRunsDiagramAndADiagonalPullDoesNotSwitch() {
+        formAndStateRun(activeStep("a1", state = StepState.READY, type = StepType.SCRIPT))
+        runs.diagrams["i2" to "a1"] = diagramOfG1()
+        show(400.dp, instance = "i2")
+        waitFor("switcher")
+        // Mostly down, a little sideways: the pull, never the swipe.
+        tag("run-working").performTouchInput {
+            down(center); moveBy(Offset(-40.dp.toPx(), 150.dp.toPx()), delayMillis = 200); moveBy(Offset(-20.dp.toPx(), 100.dp.toPx()), delayMillis = 200); up()
+        }
+        waitFor("diagram-node:oid-a")
+        assertTrue(titleIs("RW-i2"))
     }
 
     @Test

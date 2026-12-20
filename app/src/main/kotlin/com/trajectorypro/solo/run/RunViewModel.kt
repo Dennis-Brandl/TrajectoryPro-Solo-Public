@@ -71,6 +71,14 @@ class RunViewModel(
     /** The run's label and workflow name as last read (the state screens' title); empty until the first read finds them. */
     val title: StateFlow<RunTitle> = _title
 
+    private val _places = MutableStateFlow(SwitchPlaces())
+
+    /** The switcher of the Waiting / Working / resource-wait screens; empty on every other screen (a step has its own). */
+    val places: StateFlow<SwitchPlaces> = _places
+
+    /** The run on screen. */
+    val shownInstanceId: String get() = instanceId
+
     private val _notices = MutableSharedFlow<String>(extraBufferCapacity = 16)
 
     /** Toasts. "Step changed" ones are followed by a reload. */
@@ -136,6 +144,7 @@ class RunViewModel(
             if (id != instanceId) return requestReload()
             h?.let { _title.value = RunTitle(it.runtimeLabel, it.masterName) }
             dropSlot()
+            _places.value = SwitchPlaces()
             _ui.value = if (st == null && h == null) RunUi.Gone else RunUi.Finished(st ?: h!!.finalState, h?.id)
             return
         }
@@ -161,8 +170,9 @@ class RunViewModel(
             followOn?.cancel()
             followOnUntil = 0L
             val live = runs.firstOrNull { it.instanceId == id }
-            val waiting = waitingInOrder(runs, view.activation, answered)
-            val (previous, next) = swipeNeighbours(waiting, view.activation)
+            val waiting = waitingInOrder(runs, view.activation, id, answered)
+            val (previous, next) = swipeNeighbours(waiting, id, view.stepRowId)
+            _places.value = SwitchPlaces()
             _ui.value = RunUi.Step(
                 view, s.form, s.kind, s.bar, images, locked(view), switchTargets(runs, view.activation, answered),
                 live?.runtimeLabel.orEmpty(), paused(view), s.signatureField != null,
@@ -178,6 +188,9 @@ class RunViewModel(
         // Nothing to do here and nothing timed: name the resources the run is queued for, if any.
         val waits = if (screen == RunUi.Working) orLogged(TAG, "resource waits read failed", emptyList()) { gateway.resourceWaits(id) } else emptyList()
         if (id != instanceId) return requestReload()
+        val places = waitingInOrder(runs, null, id, answered)
+        val (previous, next) = swipeNeighbours(places, id, null)
+        _places.value = SwitchPlaces(places, previous, next)
         _ui.value = if (waits.isNotEmpty()) RunUi.ResourceWait(waits) else screen
     }
 
@@ -537,7 +550,8 @@ class RunViewModel(
      * the source of the run.
      */
     fun select(stepRowId: String) {
-        val target = (_ui.value as? RunUi.Step)?.others?.firstOrNull { it.stepRowId == stepRowId }
+        val known = (_ui.value as? RunUi.Step)?.others ?: _places.value.waiting
+        val target = known.firstOrNull { it.stepRowId == stepRowId }
         if (target != null && target.instanceId != instanceId) return
         requested = stepRowId
         preferNewest = false

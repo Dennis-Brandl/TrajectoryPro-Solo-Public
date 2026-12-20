@@ -89,8 +89,18 @@ sealed interface DiagramLoad {
 /** The run's frozen runtime label and its workflow's name ([RunViewModel.title]). */
 data class RunTitle(val runtimeLabel: String, val masterName: String)
 
-/** A switcher entry, drawn `{stepName} · {runtimeLabel}`. */
-data class SwitchTarget(val instanceId: String, val stepRowId: String, val stepName: String, val runtimeLabel: String)
+/**
+ * A switcher entry, drawn `{stepName} · {runtimeLabel}`. A null [stepRowId] is a run with no waiting user step (its
+ * Waiting / Working screen); [stepName] is then the state word ([RunCopy.SWITCH_WAITING] / [RunCopy.SWITCH_WORKING]).
+ */
+data class SwitchTarget(val instanceId: String, val stepRowId: String?, val stepName: String, val runtimeLabel: String)
+
+/** The switcher of a state screen ([RunViewModel.places]): every place, and the ones a swipe right / left opens. */
+data class SwitchPlaces(
+    val waiting: List<SwitchTarget> = emptyList(),
+    val previous: SwitchTarget? = null,
+    val next: SwitchTarget? = null,
+)
 
 /** One step activation (design call V.5 / P4): the row and its `startedAt`. */
 internal data class Activation(val instanceId: String, val stepRowId: String, val startedAt: Long?)
@@ -133,22 +143,31 @@ internal fun diagramAnchor(steps: List<ActiveStep>): String? =
     (steps.firstOrNull { it.stepType != StepType.WORKFLOW_PROXY } ?: steps.firstOrNull())?.stepRowId
 
 /**
- * Every waiting user step in the switcher's order (every live run's, oldest run first), [shown] included and the
- * other answered ones left out.
+ * Every place the switcher moves between, in its order (every live run, oldest first). A run gives its waiting user
+ * steps ([shown] included, the other answered ones left out); a run with none gives one entry for its state screen.
+ * [shown] is null while the run on screen ([shownInstanceId]) shows its state screen.
  */
-internal fun waitingInOrder(runs: List<LiveRun>, shown: Activation, answered: Set<Activation>): List<SwitchTarget> =
+internal fun waitingInOrder(runs: List<LiveRun>, shown: Activation?, shownInstanceId: String, answered: Set<Activation>): List<SwitchTarget> =
     runs.flatMap { r ->
-        r.activeSteps.filter { it.isUserWaiting }
-            .filter { r.instanceId == shown.instanceId && it.stepRowId == shown.stepRowId || Activation(r.instanceId, it.stepRowId, it.startedAt) !in answered }
+        val steps = r.activeSteps.filter { it.isUserWaiting }
+            .filter {
+                shown != null && r.instanceId == shownInstanceId && it.stepRowId == shown.stepRowId ||
+                    Activation(r.instanceId, it.stepRowId, it.startedAt) !in answered
+            }
             .map { SwitchTarget(r.instanceId, it.stepRowId, it.stepName, r.runtimeLabel) }
+        steps.ifEmpty {
+            val word = if (stateScreen(r.activeSteps) is RunUi.Waiting) RunCopy.SWITCH_WAITING else RunCopy.SWITCH_WORKING
+            listOf(SwitchTarget(r.instanceId, null, word, r.runtimeLabel))
+        }
     }
 
 /**
- * The steps of [waiting] just before and after [shown], wrapping round (second phone pass: past the last comes the
- * first, before the first the last). Null, null when [shown] is not among them or is the only one.
+ * The places of [waiting] just before and after the one on screen ([stepRowId] null: the run's state screen),
+ * wrapping round (second phone pass: past the last comes the first, before the first the last). Null, null when it
+ * is not among them or is the only one.
  */
-internal fun swipeNeighbours(waiting: List<SwitchTarget>, shown: Activation): Pair<SwitchTarget?, SwitchTarget?> {
-    val i = waiting.indexOfFirst { it.instanceId == shown.instanceId && it.stepRowId == shown.stepRowId }
+internal fun swipeNeighbours(waiting: List<SwitchTarget>, instanceId: String, stepRowId: String?): Pair<SwitchTarget?, SwitchTarget?> {
+    val i = waiting.indexOfFirst { it.instanceId == instanceId && it.stepRowId == stepRowId }
     if (i < 0 || waiting.size < 2) return null to null
     return waiting[(i - 1 + waiting.size) % waiting.size] to waiting[(i + 1) % waiting.size]
 }

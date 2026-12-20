@@ -177,6 +177,31 @@ class RunViewModelTest {
     private fun RunViewModel.awaitUnlocked() = waitUntil("unlocked") { (ui.value as? RunUi.Step)?.locked == false }
 
     @Test
+    fun aWaitingRunPublishesTheOtherRunsStepAsItsNeighbour() {
+        runs.liveRuns = listOf(
+            liveRun("i1", "running", activeStep("g1", state = StepState.WAITING_GATE, type = StepType.GATE)),
+            liveRun("i2", "running", activeStep("t1")),
+        )
+        val vm = vm()
+        waitUntil("waiting") { vm.ui.value is RunUi.Waiting && vm.places.value.waiting.size == 2 }
+        val t1 = SwitchTarget("i2", "t1", "Step t1", "RW-i2")
+        assertEquals(t1, vm.places.value.next)
+        assertEquals(t1, vm.places.value.previous)
+        assertEquals(SwitchTarget("i1", null, "Waiting", "RW-i1"), vm.places.value.waiting.first())
+    }
+
+    @Test
+    fun aStepScreenPublishesNoPlaces() {
+        waiting(stepView("i1", "s1"))
+        runs.liveRuns = runs.liveRuns + liveRun("i2", "running", activeStep("g1", state = StepState.WAITING_GATE, type = StepType.GATE))
+        val vm = vm()
+        val step = vm.awaitStep("s1")
+        assertEquals(2, step.waiting.size)
+        assertEquals(SwitchTarget("i2", null, "Waiting", "RW-i2"), step.next)
+        assertTrue(vm.places.value.waiting.isEmpty())
+    }
+
+    @Test
     fun aDoublePressSendsOneSubmit() {
         waiting(stepView("i1", "s1"))
         runs.writeDelayMs = 300 // the first answer is still in flight when the second tap lands

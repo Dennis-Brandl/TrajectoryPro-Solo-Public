@@ -77,7 +77,8 @@ private val FORM_MAX_WIDTH = 1088.dp
  *
  * - [scriptsUnavailable]: the shared `Scripts can't run…` banner shows here too (workflows with script steps stop
  *   at those steps, so the run screen is where it matters).
- * - [onOpenRun]: a switcher chip of ANOTHER run (the caller navigates, replacing this run's route).
+ * - [onOpenRun]: a switcher entry of ANOTHER run (the caller navigates, replacing this run's route); a null step is
+ *   a run with no waiting user step.
  * - [onHistory]: `View in History`. [onLeave]: back to Running (system Back when the step's Back is not offered).
  *
  * Back and Stop appear exactly once: `compact` (top bar narrower than 600 dp) puts Back in the top bar and Stop in
@@ -89,7 +90,7 @@ private val FORM_MAX_WIDTH = 1088.dp
 fun RunScreen(
     vm: RunViewModel,
     scriptsUnavailable: String?,
-    onOpenRun: (instanceId: String, stepRowId: String) -> Unit,
+    onOpenRun: (instanceId: String, stepRowId: String?) -> Unit,
     onHistory: (historyId: String) -> Unit,
     onLeave: () -> Unit,
     onHome: (() -> Unit)? = null,
@@ -140,6 +141,15 @@ fun RunScreen(
                         actions = { if (live) RunStateMenu(onDiagram = { diagram = true }) },
                     )
                     ScriptsBanner(scriptsUnavailable)
+                    // The other runs and waiting steps: the same switcher and swipe as on a form.
+                    val places by vm.places.collectAsStateWithLifecycle()
+                    val open = { t: SwitchTarget -> openPlace(vm, t, onOpenRun) }
+                    if (live) {
+                        RunSwitcher(
+                            places.waiting, vm.shownInstanceId, null, places.previous, places.next, open,
+                            modifier = Modifier.padding(vertical = 2.dp),
+                        )
+                    }
                     // Pull down for the diagram, as on a form: the waiting list scrolls, the centred messages are dragged.
                     val pull = rememberPullToDiagram { diagram = true }
                     val pullable = when {
@@ -147,7 +157,8 @@ fun RunScreen(
                         live -> Modifier.pullToDiagramDrag(pull)
                         else -> Modifier
                     }
-                    Box(Modifier.weight(1f).fillMaxWidth().then(pullable)) {
+                    val swipeable = if (live) Modifier.testTag("state-swipe").stepSwipe(places.previous, places.next, true, open) else Modifier
+                    Box(Modifier.weight(1f).fillMaxWidth().then(swipeable).then(pullable)) {
                         when (u) {
                             RunUi.Loading -> StateMessage(RunCopy.LOADING, "run-loading")
                             RunUi.Failed -> StateMessage(RunCopy.LOAD_FAILED, "run-failed")
@@ -169,6 +180,12 @@ fun RunScreen(
     }
 }
 
+/** Open a switcher entry: a step of the run on screen is selected in place; anything else is navigated to. */
+private fun openPlace(vm: RunViewModel, t: SwitchTarget, onOpenRun: (String, String?) -> Unit) {
+    val row = t.stepRowId
+    if (t.instanceId == vm.shownInstanceId && row != null) vm.select(row) else onOpenRun(t.instanceId, row)
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun StepScreen(
@@ -178,7 +195,7 @@ private fun StepScreen(
     wide: Boolean,
     short: Boolean,
     scriptsUnavailable: String?,
-    onOpenRun: (String, String) -> Unit,
+    onOpenRun: (String, String?) -> Unit,
     onLeave: () -> Unit,
     onHome: (() -> Unit)?,
 ) {
@@ -218,7 +235,7 @@ private fun StepScreen(
         },
     ) {
         Row(Modifier.fillMaxSize()) {
-            val openTarget = { t: SwitchTarget -> if (t.instanceId == view.instanceId) vm.select(t.stepRowId) else onOpenRun(t.instanceId, t.stepRowId) }
+            val openTarget = { t: SwitchTarget -> openPlace(vm, t, onOpenRun) }
             val pull = rememberPullToDiagram { diagram = true }
             Box(
                 Modifier.weight(1f).fillMaxSize().testTag("step-swipe")
@@ -263,7 +280,7 @@ private fun StepHeader(
     showBack: Boolean,
     stopInMenu: Boolean,
     scriptsUnavailable: String?,
-    onOpenRun: (String, String) -> Unit,
+    onOpenRun: (String, String?) -> Unit,
     onWhere: () -> Unit,
     onAbort: () -> Unit,
     onStop: () -> Unit,
@@ -322,7 +339,7 @@ private fun StepHeader(
     }
     RunSwitcher(
         u.waiting, view.instanceId, view.stepRowId, u.previous, u.next,
-        onSelect = { t -> if (t.instanceId == view.instanceId) vm.select(t.stepRowId) else onOpenRun(t.instanceId, t.stepRowId) },
+        onSelect = { t -> openPlace(vm, t, onOpenRun) },
         modifier = Modifier.padding(vertical = 2.dp),
     )
 }

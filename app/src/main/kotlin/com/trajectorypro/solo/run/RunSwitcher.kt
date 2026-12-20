@@ -29,6 +29,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
+/** In a test tag, the step-row part of a run entry (a run with no waiting user step). */
+internal const val RUN_ENTRY = "run"
+
 /** A switcher entry's words: `{stepName} · {runtimeLabel}` (design call P14). */
 fun switchLabel(t: SwitchTarget): String = "${t.stepName} · ${t.runtimeLabel}"
 
@@ -44,7 +47,7 @@ fun switchLabel(t: SwitchTarget): String = "${t.stepName} · ${t.runtimeLabel}"
 internal fun RunSwitcher(
     waiting: List<SwitchTarget>,
     instanceId: String,
-    stepRowId: String,
+    stepRowId: String?,
     previous: SwitchTarget?,
     next: SwitchTarget?,
     onSelect: (SwitchTarget) -> Unit,
@@ -79,10 +82,10 @@ internal fun RunSwitcher(
                 for (t in waiting) {
                     val here = t === current
                     DropdownMenuItem(
-                        text = { Text(switchLabel(t), Modifier.testTag("switch-label:${t.instanceId}:${t.stepRowId}"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        text = { Text(switchLabel(t), Modifier.testTag("switch-label:${t.instanceId}:${t.stepRowId ?: RUN_ENTRY}"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         onClick = { open = false; if (!here) onSelect(t) },
                         leadingIcon = { if (here) Icon(Icons.Default.Check, contentDescription = RunCopy.YOU_ARE_HERE) else Box(Modifier.size(24.dp)) },
-                        modifier = Modifier.testTag("switch:${t.instanceId}:${t.stepRowId}"),
+                        modifier = Modifier.testTag("switch:${t.instanceId}:${t.stepRowId ?: RUN_ENTRY}"),
                     )
                 }
             }

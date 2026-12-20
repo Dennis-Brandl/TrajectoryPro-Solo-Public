@@ -30,10 +30,13 @@ object RunCopy {
     const val YOU_ARE_HERE = "You are here"
 
     /** The waiting-step switcher (second phone pass). */
-    const val SWITCH_PREVIOUS = "Previous waiting step"
-    const val SWITCH_NEXT = "Next waiting step"
+    const val SWITCH_PREVIOUS = "Previous step or workflow"
+    const val SWITCH_NEXT = "Next step or workflow"
+    /** A run with no waiting user step, in the switcher: `Waiting · {runtimeLabel}` / `Working · {runtimeLabel}`. */
+    const val SWITCH_WAITING = "Waiting"
+    const val SWITCH_WORKING = "Working"
     fun switcherPosition(index: Int, count: Int): String = "$index of $count"
-    fun switcherDescription(label: String, index: Int, count: Int): String = "$label, waiting step $index of $count. Show all waiting steps"
+    fun switcherDescription(label: String, index: Int, count: Int): String = "$label, $index of $count. Show all"
 
     /** The workflow diagram (phone pass). */
     const val DIAGRAM = "Diagram"
