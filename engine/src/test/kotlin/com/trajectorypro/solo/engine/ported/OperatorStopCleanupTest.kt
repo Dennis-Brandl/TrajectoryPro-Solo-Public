@@ -35,15 +35,6 @@ internal class OperatorStopCleanupTest : ControlTestBase() {
         return spec(oid, main.first + cleanup.first, main.second + cleanup.second, x)
     }
 
-    /** Run to the first park, Stop it as Jane Doe, pump. */
-    private fun runAndStop(spec: JsonElement): String {
-        val id = start(spec)
-        assertEquals("running", status(id))
-        accepted(engine.stop(id, actor = JANE))
-        pump()
-        return id
-    }
-
     private val todayStopTrace = listOf(Triple("start", "COMPLETED", null), Triple("wait", "EXECUTING", null))
     private val startedBy = Triple(null, "OPERATOR", "Operator Stop cleanup started [by $JANE]")
     private fun ended(why: String) = Triple(null, "OPERATOR", "Operator Stop cleanup ended: $why")

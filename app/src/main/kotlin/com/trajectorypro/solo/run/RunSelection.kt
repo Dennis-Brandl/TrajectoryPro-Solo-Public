@@ -125,6 +125,14 @@ internal fun stateScreen(steps: List<ActiveStep>): RunUi {
 }
 
 /**
+ * The step row whose (sub-)workflow the run's diagram draws when no step is on screen: the oldest active step that
+ * is not a sub-workflow call (a WORKFLOW PROXY row starts before its child's steps and stays active while they run,
+ * so it would always draw the parent). Only calls active: the oldest of them. None active: null (the top level).
+ */
+internal fun diagramAnchor(steps: List<ActiveStep>): String? =
+    (steps.firstOrNull { it.stepType != StepType.WORKFLOW_PROXY } ?: steps.firstOrNull())?.stepRowId
+
+/**
  * Every waiting user step in the switcher's order (every live run's, oldest run first), [shown] included and the
  * other answered ones left out.
  */

@@ -59,7 +59,7 @@ internal val HELP = listOf(
             "A signature box: tap it and confirm with your fingerprint, face or screen lock.",
             "The microphone in a field: dictate instead of typing.",
             "⋯ menu: Where you are (all the steps and which are done), Home, and Stop workflow.",
-            "Pull the step down to see the workflow's diagram; swipe up to return.",
+            "Pull the screen down, or use ⋯ → Diagram, to see the workflow's diagram at any point in a run; swipe up to return.",
             "With several steps waiting, swipe left or right, or use ‹ › at the top, to move between them.",
             "You can leave a step at any time. What you typed is kept, and a notification tells you when a step " +
                 "is waiting.",

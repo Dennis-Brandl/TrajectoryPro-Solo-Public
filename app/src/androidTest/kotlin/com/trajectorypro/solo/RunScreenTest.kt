@@ -449,6 +449,152 @@ class RunScreenTest {
         compose.waitUntil(5_000) { count("diagram") == 0 }
     }
 
+    // ── the diagram from the waiting and working screens ──
+
+    private fun gateRun() {
+        runs.liveRuns = listOf(liveRun("i1", "running", activeStep("g1", state = StepState.WAITING_GATE, type = StepType.GATE)))
+    }
+
+    private fun diagramOfG1() = com.trajectorypro.solo.engine.core.WorkflowDiagram(
+        "Master",
+        listOf(
+            com.trajectorypro.solo.engine.core.DiagramNode("oid-a", "Mix", "USER_INTERACTION", 100.0, 0.0, StepState.COMPLETED, false),
+            // The engine marks the row it was asked for; the run diagram must not show it as "You are here".
+            com.trajectorypro.solo.engine.core.DiagramNode("oid-sc", "Heat", "SCRIPT", 100.0, 120.0, StepState.WAITING_SCRIPT, true),
+            com.trajectorypro.solo.engine.core.DiagramNode("oid-n", "Next", "USER_INTERACTION", 100.0, 240.0, "IDLE", false),
+        ),
+        listOf(com.trajectorypro.solo.engine.core.DiagramEdge("oid-a", "oid-sc"), com.trajectorypro.solo.engine.core.DiagramEdge("oid-sc", "oid-n")),
+    )
+
+    private fun openRunDiagram() { waitFor("run-menu"); click("run-menu"); waitFor("menu:diagram"); click("menu:diagram") }
+    private fun textCount(t: String) = compose.onAllNodes(androidx.compose.ui.test.hasText(t), useUnmergedTree = true).fetchSemanticsNodes().size
+
+    @Test
+    fun aWaitingRunOpensItsDiagramFromTheMenuWithTheActiveStepNamedByItsState() {
+        gateRun()
+        runs.diagrams["i1" to "g1"] = diagramOfG1()
+        show(400.dp)
+        waitFor("run-waiting")
+        openRunDiagram()
+        waitFor("diagram-node:oid-sc")
+        assertEquals("Running script", nodeState("oid-sc"))
+        assertEquals(0, textCount(RunCopy.YOU_ARE_HERE))
+        assertEquals(1, textCount("Running script"))
+        assertEquals(1, descCount(RunCopy.DIAGRAM_CLOSE_RUN))
+        assertEquals(1, textCount(RunCopy.DIAGRAM_HINT_RUN))
+        click("diagram-close")
+        compose.waitUntil(5_000) { count("diagram") == 0 }
+        waitFor("run-waiting")
+    }
+
+    @Test
+    fun aWorkingRunWithNoActiveStepShowsTheTopLevelDiagram() {
+        runs.liveRuns = listOf(liveRun("i1", "running"))
+        runs.diagrams["i1" to null] = diagramOfG1()
+        show(400.dp)
+        waitFor("run-working")
+        openRunDiagram()
+        waitFor("diagram-node:oid-a")
+    }
+
+    @Test
+    fun aRunQueuedForAResourceOffersTheDiagram() {
+        runs.liveRuns = listOf(liveRun("i1", "running"))
+        runs.resourceWaits["i1"] = listOf("Press")
+        runs.diagrams["i1" to null] = diagramOfG1()
+        show(400.dp)
+        waitFor("run-resource-wait")
+        openRunDiagram()
+        waitFor("diagram-node:oid-a")
+    }
+
+    @Test
+    fun backClosesTheRunDiagramAndStaysOnTheRun() {
+        gateRun()
+        runs.diagrams["i1" to "g1"] = diagramOfG1()
+        show(400.dp)
+        openRunDiagram()
+        waitFor("diagram-node:oid-sc")
+        Espresso.pressBack()
+        compose.waitUntil(5_000) { count("diagram") == 0 }
+        assertEquals(1, count("run-waiting"))
+    }
+
+    @Test
+    fun theRunDiagramClosesWhenTheRunFinishesAndAFinishedRunOffersNone() {
+        gateRun()
+        runs.diagrams["i1" to "g1"] = diagramOfG1()
+        show(400.dp)
+        openRunDiagram()
+        waitFor("diagram-node:oid-sc")
+        runs.liveRuns = emptyList()
+        runs.statuses["i1"] = "completed"
+        runs.emitChange()
+        compose.waitUntil(5_000) { count("diagram") == 0 }
+        waitFor("run-finished")
+        assertEquals(0, count("run-menu"))
+    }
+
+    @Test
+    fun aGateWaitingInsideASubWorkflowDrawsThatSubWorkflow() {
+        // The parent's WORKFLOW PROXY row started first and stays active while its child runs.
+        val proxy = activeStep("p1", startedAt = 50L, state = StepState.WAITING_ACTION, type = StepType.WORKFLOW_PROXY)
+        val gate = activeStep("g1", startedAt = 100L, state = StepState.WAITING_GATE, type = StepType.GATE)
+        runs.liveRuns = listOf(liveRun("i1", "running", proxy, gate))
+        runs.diagrams["i1" to "g1"] = diagramOfG1()
+        show(400.dp)
+        waitFor("run-waiting")
+        openRunDiagram()
+        waitFor("diagram-node:oid-sc")
+    }
+
+    @Test
+    fun anActiveGateCarriesItsStateWordUnderIt() {
+        gateRun()
+        runs.diagrams["i1" to "g1"] = com.trajectorypro.solo.engine.core.WorkflowDiagram(
+            "Master",
+            listOf(
+                com.trajectorypro.solo.engine.core.DiagramNode("oid-a", "Mix", "USER_INTERACTION", 100.0, 0.0, StepState.COMPLETED, false),
+                com.trajectorypro.solo.engine.core.DiagramNode("oid-g", "Cure", "GATE", 130.0, 120.0, StepState.WAITING_GATE, false),
+                com.trajectorypro.solo.engine.core.DiagramNode("oid-p", "Split", "PARALLEL", 130.0, 260.0, "IDLE", false),
+            ),
+            listOf(com.trajectorypro.solo.engine.core.DiagramEdge("oid-a", "oid-g"), com.trajectorypro.solo.engine.core.DiagramEdge("oid-g", "oid-p")),
+        )
+        show(400.dp)
+        openRunDiagram()
+        waitFor("diagram-node:oid-g")
+        assertEquals("Waiting on gate", nodeState("oid-g"))
+        assertEquals(1, count("diagram-state:oid-g"))
+        assertEquals(0, count("diagram-state:oid-p"))
+    }
+
+    @Test
+    fun pullingTheWaitingListDownOpensTheDiagram() {
+        gateRun()
+        runs.diagrams["i1" to "g1"] = diagramOfG1()
+        show(400.dp)
+        waitFor("run-waiting")
+        tag("run-waiting").performTouchInput {
+            down(Offset(centerX, 20f)); moveBy(Offset(0f, 150.dp.toPx()), delayMillis = 200); moveBy(Offset(0f, 100.dp.toPx()), delayMillis = 200); up()
+        }
+        waitFor("diagram-node:oid-sc")
+    }
+
+    @Test
+    fun pullingTheWorkingScreenDownOpensTheDiagramAndAShortPullDoesNot() {
+        runs.liveRuns = listOf(liveRun("i1", "running"))
+        runs.diagrams["i1" to null] = diagramOfG1()
+        show(400.dp)
+        waitFor("run-working")
+        tag("run-working").performTouchInput { down(center); moveBy(Offset(0f, 40.dp.toPx()), delayMillis = 200); up() }
+        compose.waitForIdle()
+        assertEquals(0, count("diagram"))
+        tag("run-working").performTouchInput {
+            down(center); moveBy(Offset(0f, 150.dp.toPx()), delayMillis = 200); moveBy(Offset(0f, 100.dp.toPx()), delayMillis = 200); up()
+        }
+        waitFor("diagram-node:oid-a")
+    }
+
     @Test
     fun workingAndGone() {
         runs.liveRuns = listOf(liveRun("i1", "running", activeStep("a1", state = StepState.EXECUTING, type = StepType.SCRIPT)))

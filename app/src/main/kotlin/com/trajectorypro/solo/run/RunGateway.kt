@@ -36,8 +36,8 @@ interface RunGateway {
     suspend fun resourceWaits(instanceId: String): List<String> = emptyList()
     suspend fun stepView(instanceId: String, stepRowId: String): StepView?
     suspend fun whereYouAre(instanceId: String, stepRowId: String): List<WhereItem>
-    /** The diagram of the (sub-)workflow holding [stepRowId]; null when it cannot be read. */
-    suspend fun diagram(instanceId: String, stepRowId: String): WorkflowDiagram? = null
+    /** The diagram of the (sub-)workflow holding [stepRowId], or the top-level one with none; null when it cannot be read. */
+    suspend fun diagram(instanceId: String, stepRowId: String?): WorkflowDiagram? = null
     suspend fun instanceSpec(instanceId: String): JsonObject?
     suspend fun instanceStatus(instanceId: String): String?
 

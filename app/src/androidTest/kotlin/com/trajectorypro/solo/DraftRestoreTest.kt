@@ -21,7 +21,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.trajectorypro.solo.engine.core.isUserWaiting
 import com.trajectorypro.solo.formkit.model.ButtonJob
 import com.trajectorypro.solo.formkit.ui.StepBarTags
 import com.trajectorypro.solo.run.DraftStore
@@ -76,22 +75,19 @@ class DraftRestoreTest {
 
     private val bar = """"button_bar":{"format":"fixed"}"""
 
-    private fun step(oid: String, type: String, extra: String = "") =
-        """{"local_id":"$oid","oid":"$oid","step_type":"$type","version":"1.0.0","last_modified_date":"2026-01-01"${if (extra.isEmpty()) "" else ",$extra"}}"""
-
     /** START, "Enter name" (text input), "Again" (Yes: END; No: back to "Enter name", the loop's next pass). */
     private val spec: JsonObject = Json.parseToJsonElement(
         """{"local_id":"wf","oid":"wf-draft","version":"1.0.0","last_modified_date":"2026-01-01","schemaVersion":"5.0","steps":[""" +
             listOf(
-                step("s", "START"),
-                step(
+                stepJson("s", "START"),
+                stepJson(
                     "Enter name", "USER_INTERACTION",
                     """$bar,"form_document":{"version":2,"sections":[{"id":"sec","role":"content","rows":[{"id":"r","blocks":[""" +
                         """{"id":"q","type":"textInput","label":"Name","fieldName":"name","outputParameter":"Response.Name"}]}]}]},""" +
                         """"output_parameter_specifications":[{"id":"Response.Name","target":"Response.Name"}]""",
                 ),
-                step("Again", "YES_NO", """$bar,"yes_no_config":{"yes_value":"yes","no_value":"no"}"""),
-                step("e", "END"),
+                stepJson("Again", "YES_NO", """$bar,"yes_no_config":{"yes_value":"yes","no_value":"no"}"""),
+                stepJson("e", "END"),
             ).joinToString(",") +
             """],"connections":[{"from_step_id":"s","to_step_id":"Enter name"},{"from_step_id":"Enter name","to_step_id":"Again"},""" +
             """{"from_step_id":"Again","to_step_id":"e","source_handle_id":"yes"},""" +
@@ -137,14 +133,10 @@ class DraftRestoreTest {
         MessageDigest.getInstance("SHA-256").digest(rowId.toByteArray()).joinToString("") { "%02x".format(it) },
     )
 
-    private fun waitingRow(instanceId: String, stepOid: String): String = runBlocking {
-        gw.activeSteps(instanceId).single { it.stepOid == stepOid && it.isUserWaiting }.stepRowId
-    }
-
     @Test
     fun typingSurvivesTheProcessIsDeletedWhenAnsweredAndANewPassStartsEmpty() {
         val run = runBlocking { gw.start(spec, emptyMap()) }
-        val row = waitingRow(run.instanceId, "Enter name")
+        val row = gw.waitingRow(run.instanceId, "Enter name")
         show()
         compose.runOnIdle { nav.navigate(Routes.run(run.instanceId)) }
         awaitTitle("Enter name")
@@ -181,7 +173,7 @@ class DraftRestoreTest {
     @Test
     fun aDraftOfAnEarlierActivationIsNotShown() {
         val run = runBlocking { gw.start(spec, emptyMap()) }
-        val row = waitingRow(run.instanceId, "Enter name")
+        val row = gw.waitingRow(run.instanceId, "Enter name")
         val first = runBlocking { gw.activeSteps(run.instanceId).single { it.stepRowId == row } }
         // What a crash between a submit and its delete would leave: a draft of the row's earlier activation.
         runBlocking { drafts.save(row, (first.startedAt ?: 0L) - 1, mapOf("name" to JsonPrimitive("old pass"))) }
@@ -195,7 +187,7 @@ class DraftRestoreTest {
     @Test
     fun theSweepDeletesTheDraftOfAStepThatNoLongerWaits() {
         val run = runBlocking { gw.start(spec, emptyMap()) }
-        val row = waitingRow(run.instanceId, "Enter name")
+        val row = gw.waitingRow(run.instanceId, "Enter name")
         val gone = "gone-row-${UUID.randomUUID()}"
         runBlocking {
             drafts.save(row, 1L, mapOf("name" to JsonPrimitive("x")))

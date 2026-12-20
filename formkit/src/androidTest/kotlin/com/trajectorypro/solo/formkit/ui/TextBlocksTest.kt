@@ -7,13 +7,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextLayoutResult
@@ -124,17 +122,6 @@ class TextBlocksTest {
         rule.waitForIdle()
     }
 
-    /** Taps the middle of the first character of [word] in the text node holding it. */
-    private fun tapOn(word: String) {
-        val node = rule.onNode(hasText(word, substring = true))
-        val layouts = mutableListOf<TextLayoutResult>()
-        node.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
-        val i = node.annotated().text.indexOf(word)
-        val box = layouts.single().getBoundingBox(i)
-        node.performTouchInput { click(box.center) }
-        rule.waitForIdle()
-    }
-
     private fun AnnotatedString.noteTags(): List<String> =
         getLinkAnnotations(0, length).map { (it.item as LinkAnnotation.Clickable).tag }
 
@@ -177,7 +164,7 @@ class TextBlocksTest {
         val opened = mutableListOf<String>()
         showBlock(withNote(text("""See <a data-note="n1">the note</a> now""")), setOf("n1")) { opened.add(it) }
         assertEquals(listOf("note:n1"), rule.onNode(hasText("the note", substring = true)).annotated().noteTags())
-        tapOn("the note")
+        rule.tapOn("the note")
         assertEquals(listOf("n1"), opened)
     }
 
@@ -186,7 +173,7 @@ class TextBlocksTest {
         val opened = mutableListOf<String>()
         showBlock(Docs.oneRow(text("""See <a data-note="n9">the note</a> now""")), emptySet()) { opened.add(it) }
         assertTrue(rule.onNode(hasText("the note", substring = true)).annotated().noteTags().isEmpty())
-        tapOn("the note")
+        rule.tapOn("the note")
         assertTrue(opened.isEmpty())
     }
 

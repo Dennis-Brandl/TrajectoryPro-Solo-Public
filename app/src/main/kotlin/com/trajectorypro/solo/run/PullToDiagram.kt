@@ -1,5 +1,8 @@
 package com.trajectorypro.solo.run
 
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +35,16 @@ internal class PullToDiagram(private val threshold: Float, private val open: () 
     var pulled by mutableFloatStateOf(0f)
         private set
     val armed get() = pulled >= threshold
+
+    /** A drag of [dy] px on a body that does not scroll: down adds to the pull, up takes it back. */
+    fun drag(dy: Float) { pulled = (pulled + dy).coerceAtLeast(0f) }
+
+    /** The finger left: open when pulled far enough; the pull is over either way. */
+    fun release() {
+        val go = armed
+        pulled = 0f
+        if (go) open()
+    }
 
     val connection = object : NestedScrollConnection {
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -67,6 +80,14 @@ internal fun rememberPullToDiagram(onOpen: () -> Unit): PullToDiagram {
     val open by rememberUpdatedState(onOpen)
     return remember(threshold) { PullToDiagram(threshold) { open() } }
 }
+
+/** Pull down to see the diagram on a body that does not scroll (`Working…`, `Waiting for …`). */
+@Composable
+internal fun Modifier.pullToDiagramDrag(pull: PullToDiagram): Modifier = draggable(
+    state = rememberDraggableState { pull.drag(it) },
+    orientation = Orientation.Vertical,
+    onDragStopped = { pull.release() },
+)
 
 /** The line at the top of the form while it is pulled. */
 @Composable

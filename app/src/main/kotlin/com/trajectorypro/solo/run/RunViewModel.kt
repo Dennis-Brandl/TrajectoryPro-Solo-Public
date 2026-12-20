@@ -503,13 +503,25 @@ class RunViewModel(
     }
 
     /** The workflow diagram for [stepRowId], re-read on every change while collected (only while it shows). */
+    fun diagram(stepRowId: String): Flow<DiagramLoad> = diagramFlow { id -> gateway.diagram(id, stepRowId) }
+
+    /**
+     * The diagram for a run with no step on screen (waiting on gates or scripts, working, queued): the (sub-)workflow
+     * holding the run's oldest active step, re-chosen on every change, or the top-level workflow with none. No step is
+     * marked current; the screen marks the active ones by their state.
+     */
+    fun runDiagram(): Flow<DiagramLoad> = diagramFlow { id ->
+        val row = diagramAnchor(gateway.activeSteps(id))
+        gateway.diagram(id, row)?.let { d -> d.copy(nodes = d.nodes.map { it.copy(current = false) }) }
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun diagram(stepRowId: String): Flow<DiagramLoad> {
+    private fun diagramFlow(read: suspend (instanceId: String) -> com.trajectorypro.solo.engine.core.WorkflowDiagram?): Flow<DiagramLoad> {
         val id = instanceId
         return gateway.changes.onStart { emit(Unit) }
             .mapLatest<Unit, DiagramLoad> {
                 orLogged(TAG, "diagram failed", DiagramLoad.Unavailable) {
-                    gateway.diagram(id, stepRowId)?.let { DiagramLoad.Loaded(it) } ?: DiagramLoad.Unavailable
+                    read(id)?.let { DiagramLoad.Loaded(it) } ?: DiagramLoad.Unavailable
                 }
             }
             .catch { e -> if (e is CancellationException) throw e; Log.e(TAG, "change feed failed", e); emit(DiagramLoad.Unavailable) }

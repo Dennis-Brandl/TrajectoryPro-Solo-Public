@@ -62,6 +62,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -200,8 +201,12 @@ internal fun routeDiagram(d: WorkflowDiagram, boxes: List<NodeBox>): List<List<O
  * zoomed in, one finger pans. Not zoomed in, a swipe up returns to the step, as do the handle, the close button and Back.
  */
 @Composable
-internal fun DiagramScreen(vm: RunViewModel, stepRowId: String, runtimeLabel: String, onClose: () -> Unit) {
-    val load by remember(vm, stepRowId) { vm.diagram(stepRowId) }.collectAsStateWithLifecycle(DiagramLoad.Loading)
+internal fun DiagramScreen(vm: RunViewModel, stepRowId: String?, runtimeLabel: String, onClose: () -> Unit) {
+    // No step row: the run's diagram, opened from a waiting or working run. No step is "here"; the active ones stand out.
+    val ofRun = stepRowId == null
+    val closeLabel = if (ofRun) RunCopy.DIAGRAM_CLOSE_RUN else RunCopy.DIAGRAM_CLOSE
+    val load by remember(vm, stepRowId) { if (stepRowId == null) vm.runDiagram() else vm.diagram(stepRowId) }
+        .collectAsStateWithLifecycle(DiagramLoad.Loading)
     BackHandler(onBack = onClose)
     Surface(Modifier.fillMaxSize().testTag("diagram"), color = MaterialTheme.colorScheme.surface) {
         // In the app the shell has already used up the system-bar insets; anywhere else this keeps clear of the bars.
@@ -214,26 +219,26 @@ internal fun DiagramScreen(vm: RunViewModel, stepRowId: String, runtimeLabel: St
                     style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 IconButton(onClick = onClose, modifier = Modifier.testTag("diagram-close")) {
-                    Icon(Icons.Default.Close, contentDescription = RunCopy.DIAGRAM_CLOSE)
+                    Icon(Icons.Default.Close, contentDescription = closeLabel)
                 }
             }
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 when (val l = load) {
                     DiagramLoad.Loading -> Text(RunCopy.WHERE_LOADING, Modifier.testTag("diagram-loading"))
                     DiagramLoad.Unavailable -> Text(RunCopy.DIAGRAM_FAILED, Modifier.testTag("diagram-failed"))
-                    is DiagramLoad.Loaded -> DiagramCanvas(l.diagram, onClose, Modifier.fillMaxSize())
+                    is DiagramLoad.Loaded -> DiagramCanvas(l.diagram, onClose, Modifier.fillMaxSize(), markActive = ofRun)
                 }
             }
             // The handle: a swipe up (or a tap) here always returns, zoomed in or not.
             Box(
                 Modifier.fillMaxWidth().height(48.dp).testTag("diagram-handle")
-                    .clickable(onClickLabel = RunCopy.DIAGRAM_CLOSE, onClick = onClose)
+                    .clickable(onClickLabel = closeLabel, onClick = onClose)
                     .pointerInput(Unit) { swipeUpToClose(onClose, threshold = 32.dp.toPx()) },
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Box(Modifier.size(width = 32.dp, height = 4.dp).background(MaterialTheme.colorScheme.outline, RoundedCornerShape(2.dp)))
-                    Text(RunCopy.DIAGRAM_HINT, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(if (ofRun) RunCopy.DIAGRAM_HINT_RUN else RunCopy.DIAGRAM_HINT, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -254,7 +259,7 @@ private suspend fun PointerInputScope.swipeUpToClose(onClose: () -> Unit, thresh
 }
 
 @Composable
-private fun DiagramCanvas(d: WorkflowDiagram, onClose: () -> Unit, modifier: Modifier) {
+private fun DiagramCanvas(d: WorkflowDiagram, onClose: () -> Unit, modifier: Modifier, markActive: Boolean) {
     val boxes = remember(d) { layoutDiagram(d) }
     val routes = remember(d, boxes) { routeDiagram(d, boxes) }
     // Pilot's view box (each slot plus room for a name under it), widened to any line that loops outside it.
@@ -346,18 +351,28 @@ private fun DiagramCanvas(d: WorkflowDiagram, onClose: () -> Unit, modifier: Mod
                         drawPath(head, outline)
                     }
                 }
-                for (b in boxes) DiagramNodeBox(b, b.x - left, b.y - top)
+                for (b in boxes) DiagramNodeBox(b, b.x - left, b.y - top, markActive)
             }
         }
     }
 }
 
+/** A step still in play: it has a row that has not ended (not idle, completed, cancelled, errored or aborted). */
+internal fun isActiveState(state: String): Boolean =
+    state != IDLE_STATE && state != StepState.COMPLETED && state != StepState.CANCELLED &&
+        state != StepState.ERRORED && state != StepState.ABORTED
+
+/**
+ * One step. [markActive] (the run's diagram, no step on screen): every active step is drawn as the current step is
+ * on a form's diagram, with its state word where `You are here` goes.
+ */
 @Composable
-private fun DiagramNodeBox(b: NodeBox, x: Float, y: Float) {
+private fun DiagramNodeBox(b: NodeBox, x: Float, y: Float, markActive: Boolean) {
     val n = b.node
     val c = MaterialTheme.colorScheme
+    val marked = n.current || (markActive && isActiveState(n.state))
     val (fill, text, border) = when {
-        n.current -> Triple(c.primaryContainer, c.onPrimaryContainer, c.primary)
+        marked -> Triple(c.primaryContainer, c.onPrimaryContainer, c.primary)
         n.state == StepState.COMPLETED -> Triple(c.secondaryContainer, c.onSecondaryContainer, c.outline)
         n.state == StepState.ERRORED || n.state == StepState.ABORTED -> Triple(c.errorContainer, c.onErrorContainer, c.error)
         n.state == IDLE_STATE || n.state == StepState.CANCELLED -> Triple(c.surface, c.onSurface, c.outline)
@@ -379,7 +394,7 @@ private fun DiagramNodeBox(b: NodeBox, x: Float, y: Float) {
             .offset((x + (b.w - b.drawnW) / 2).dp, y.dp)
             .size(b.drawnW.dp, b.h.dp)
             .background(fill, shape)
-            .border(if (n.current) 3.dp else 1.dp, border, shape)
+            .border(if (marked) 3.dp else 1.dp, border, shape)
             .padding(horizontal = if (rect) 4.dp else 0.dp, vertical = 2.dp)
             .testTag("diagram-node:${n.stepOid}")
             .semantics(mergeDescendants = true) {
@@ -392,28 +407,48 @@ private fun DiagramNodeBox(b: NodeBox, x: Float, y: Float) {
             rect -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     name, color = text, fontSize = 10.sp, lineHeight = 12.sp,
-                    maxLines = if (n.current) 1 else 3, overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center, fontWeight = if (n.current) FontWeight.Bold else FontWeight.Medium,
+                    maxLines = if (marked) 1 else 3, overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center, fontWeight = if (marked) FontWeight.Bold else FontWeight.Medium,
                     modifier = Modifier.width((b.drawnW - 8).dp),
                 )
-                if (n.current) Text(RunCopy.YOU_ARE_HERE, color = text, fontSize = 8.sp, lineHeight = 10.sp, maxLines = 1)
+                if (marked) Text(word, color = text, fontSize = 8.sp, lineHeight = 10.sp, maxLines = 1)
             }
             b.shape == NodeShape.GATE -> Text("GATE", color = text, fontSize = 8.sp, lineHeight = 10.sp, maxLines = 1)
         }
     }
-    // Shapes too small for a name carry it underneath (Pilot); a GATE has none.
-    if (!rect && b.shape != NodeShape.GATE) {
+    // Shapes too small for a name carry it underneath (Pilot); a GATE has none. An active step of the run's diagram
+    // carries its state word there too (a GATE: only the word); the node itself already speaks it.
+    val named = b.shape != NodeShape.GATE
+    val worded = marked && !n.current
+    if (!rect && (named || worded)) {
         // On a plate of the page colour, so the line leaving the shape's bottom does not run through the words.
-        Box(
+        Column(
             Modifier.offset((x + b.w / 2 - LABEL_W / 2).dp, (y + b.h + 2f).dp).width(LABEL_W.dp).clearAndSetSemantics { },
-            contentAlignment = Alignment.TopCenter,
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(
-                name, color = c.onSurfaceVariant, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1,
-                overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
-                fontWeight = if (n.current) FontWeight.Bold else FontWeight.Normal,
-                modifier = Modifier.background(c.surface, RoundedCornerShape(2.dp)).padding(horizontal = 2.dp),
-            )
+            val plate = Modifier.background(c.surface, RoundedCornerShape(2.dp)).padding(horizontal = 2.dp)
+            if (named) {
+                Text(
+                    name, color = c.onSurfaceVariant, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1,
+                    overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+                    fontWeight = if (marked) FontWeight.Bold else FontWeight.Normal,
+                    modifier = plate,
+                )
+            }
+        }
+        if (worded) {
+            // Its own tagged box (the plate above hides its words from the screen reader, tags included).
+            Box(
+                Modifier.offset((x + b.w / 2 - LABEL_W / 2).dp, (y + b.h + (if (named) 15f else 2f)).dp).width(LABEL_W.dp)
+                    .clearAndSetSemantics { testTag = "diagram-state:${n.stepOid}" },
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                Text(
+                    word, color = c.primary, fontSize = 8.sp, lineHeight = 10.sp, maxLines = 1,
+                    textAlign = TextAlign.Center, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.background(c.surface, RoundedCornerShape(2.dp)).padding(horizontal = 2.dp),
+                )
+            }
         }
     }
 }

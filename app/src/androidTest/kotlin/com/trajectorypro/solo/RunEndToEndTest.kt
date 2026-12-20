@@ -17,7 +17,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.trajectorypro.solo.engine.core.isUserWaiting
 import com.trajectorypro.solo.formkit.model.ButtonJob
 import com.trajectorypro.solo.formkit.ui.StepBarTags
 import com.trajectorypro.solo.run.RunCopy
@@ -64,22 +63,19 @@ class RunEndToEndTest {
 
     private val bar = """"button_bar":{"format":"fixed"}"""
 
-    private fun step(oid: String, type: String, extra: String = "") =
-        """{"local_id":"$oid","oid":"$oid","step_type":"$type","version":"1.0.0","last_modified_date":"2026-01-01"${if (extra.isEmpty()) "" else ",$extra"}}"""
-
     /** START → "Enter name" (a text input bound to `Response.Name`) → "Check" (no form) → END, both fixed-row screens. */
     private val spec: JsonObject = Json.parseToJsonElement(
         """{"local_id":"wf","oid":"wf-run-e2e","version":"1.0.0","last_modified_date":"2026-01-01","schemaVersion":"5.0","steps":[""" +
             listOf(
-                step("s", "START"),
-                step(
+                stepJson("s", "START"),
+                stepJson(
                     "Enter name", "USER_INTERACTION",
                     """$bar,"form_document":{"version":2,"sections":[{"id":"sec","role":"content","rows":[{"id":"r","blocks":[""" +
                         """{"id":"q","type":"textInput","label":"Name","fieldName":"name","outputParameter":"Response.Name"}]}]}]},""" +
                         """"output_parameter_specifications":[{"id":"Response.Name","target":"Response.Name"}]""",
                 ),
-                step("Check", "USER_INTERACTION", bar),
-                step("e", "END"),
+                stepJson("Check", "USER_INTERACTION", bar),
+                stepJson("e", "END"),
             ).joinToString(",") +
             """],"connections":[{"from_step_id":"s","to_step_id":"Enter name"},{"from_step_id":"Enter name","to_step_id":"Check"},""" +
             """{"from_step_id":"Check","to_step_id":"e"}]}""",
@@ -133,10 +129,6 @@ class RunEndToEndTest {
         (record.stepRuns.single { it.stepOid == "Enter name" }.outputParameters?.get("Response.Name") as? JsonPrimitive)?.content
     }
 
-    private fun waitingRow(instanceId: String, stepOid: String): String = runBlocking {
-        gw.activeSteps(instanceId).single { it.stepOid == stepOid && it.isUserWaiting }.stepRowId
-    }
-
     @Test
     fun oneRunFromStartToFinished() {
         val run = runBlocking { gw.start(spec, emptyMap()) }
@@ -155,7 +147,7 @@ class RunEndToEndTest {
     fun twoRunsAtOnceKeepTheirOwnAnswers() {
         val one = runBlocking { gw.start(spec, emptyMap()) }
         val two = runBlocking { gw.start(spec, emptyMap()) }
-        val twoFirst = waitingRow(two.instanceId, "Enter name")
+        val twoFirst = gw.waitingRow(two.instanceId, "Enter name")
         show(one.instanceId)
         awaitTitle("Enter name")
         // The first run's screen offers the second run's step in the switcher's list.
@@ -173,7 +165,7 @@ class RunEndToEndTest {
         answer("Two") // run two, first step
         awaitTitle("Check")
         // Run one's second step is now in the switcher.
-        val oneCheck = waitingRow(one.instanceId, "Check")
+        val oneCheck = gw.waitingRow(one.instanceId, "Check")
         openSwitcherFor("switch:${one.instanceId}:$oneCheck")
         Espresso.pressBack()
         answer() // run two, second step

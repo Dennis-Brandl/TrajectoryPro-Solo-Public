@@ -41,7 +41,7 @@ class RuntimeRunGateway(private val runtime: EngineRuntime) : RunGateway {
     override suspend fun stepView(instanceId: String, stepRowId: String): StepView? = runtime.read { stepView(instanceId, stepRowId) }
     override suspend fun whereYouAre(instanceId: String, stepRowId: String): List<WhereItem> =
         runtime.read { whereYouAre(instanceId, stepRowId) }
-    override suspend fun diagram(instanceId: String, stepRowId: String): WorkflowDiagram? = runtime.read { diagram(instanceId, stepRowId) }
+    override suspend fun diagram(instanceId: String, stepRowId: String?): WorkflowDiagram? = runtime.read { diagram(instanceId, stepRowId) }
     override suspend fun instanceSpec(instanceId: String): JsonObject? = runtime.read { instance(instanceId)?.specJson }
     override suspend fun instanceStatus(instanceId: String): String? = runtime.read { instance(instanceId)?.status }
 

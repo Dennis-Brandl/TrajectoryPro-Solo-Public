@@ -22,14 +22,8 @@ class SplashTest {
 
     private val target = InstrumentationRegistry.getInstrumentation().targetContext
 
-    /** B9: granted, so MainActivity's one-time permission ask does not put the system dialog over the app. */
-    @Before
-    fun grantNotifications() {
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            InstrumentationRegistry.getInstrumentation().uiAutomation
-                .grantRuntimePermission(target.packageName, android.Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }
+    @Before fun grantNotifications() = grantNotificationPermission()
+
     private fun splashShown() = compose.onAllNodes(hasTestTag("splash")).fetchSemanticsNodes().isNotEmpty()
 
     @Test

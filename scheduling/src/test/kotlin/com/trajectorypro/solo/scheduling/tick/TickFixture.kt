@@ -1,9 +1,9 @@
 package com.trajectorypro.solo.scheduling.tick
 
 import com.trajectorypro.solo.engine.core.InstanceStatus
-import com.trajectorypro.solo.engine.store.InstanceRow
 import com.trajectorypro.solo.scheduling.EngineAdapter
 import com.trajectorypro.solo.scheduling.FakeCatalog
+import com.trajectorypro.solo.scheduling.ScheduleFixtureRows
 import com.trajectorypro.solo.scheduling.definition.DefinitionParse
 import com.trajectorypro.solo.scheduling.definition.parseScheduleDefinition
 import com.trajectorypro.solo.scheduling.enable.enableMasterSchedule
@@ -13,11 +13,7 @@ import com.trajectorypro.solo.scheduling.ports.CatalogWorkflow
 import com.trajectorypro.solo.scheduling.ports.ScheduleActor
 import com.trajectorypro.solo.scheduling.ports.ScheduleRunEnding
 import com.trajectorypro.solo.scheduling.ports.ZoneProvider
-import com.trajectorypro.solo.scheduling.store.InMemoryScheduleStore
 import com.trajectorypro.solo.scheduling.store.ItemRunRow
-import com.trajectorypro.solo.scheduling.store.OccurrenceRow
-import com.trajectorypro.solo.scheduling.store.RuntimeItemRow
-import com.trajectorypro.solo.scheduling.store.RuntimeScheduleRow
 import com.trajectorypro.solo.scheduling.store.ScheduleEventRow
 import java.time.Instant
 import java.time.ZoneId
@@ -31,13 +27,12 @@ import kotlinx.serialization.json.JsonPrimitive
  * run on a real engine whose endings the test sets ([EndingEngine]), behind a [FlakyEngine] and a
  * [FaultyStore] for fault injection. The phone zone is [phoneZone] (UTC unless a test moves it).
  */
-internal class TickFixture(adapter: EngineAdapter = EngineAdapter()) {
-    val memory = InMemoryScheduleStore()
+internal class TickFixture(adapter: EngineAdapter = EngineAdapter()) : ScheduleFixtureRows() {
     val store = FaultyStore(memory)
     val catalog = FakeCatalog()
     val endings = EndingEngine(adapter)
     val engine = FlakyEngine(endings)
-    val adapter get() = endings.adapter
+    override val adapter get() = endings.adapter
     val logs = ArrayList<String>()
     private val onceLog = OnceLog { logs += it }
     var phoneZone: ZoneId = ZoneOffset.UTC
@@ -73,25 +68,9 @@ internal class TickFixture(adapter: EngineAdapter = EngineAdapter()) {
     fun fire(now: Long = at("08:00")) = ctx.fireDueSlots(now)
     fun process(now: Long = NOW) = ctx.processEndedRuns(now)
 
-    fun rowOf(id: String): RuntimeScheduleRow = memory.read { runtime(id)!! }
-    fun setRuntime(id: String, f: (RuntimeScheduleRow) -> RuntimeScheduleRow) = memory.transaction { updateRuntime(f(runtime(id)!!)) }
-    fun itemsOf(id: String): List<RuntimeItemRow> = memory.read { runtimeItems(id) }
-    fun itemNamed(id: String, name: String) = itemsOf(id).single { it.masterName == name }
     fun setDisabled(id: String, name: String) = memory.transaction { updateRuntimeItem(itemNamed(id, name).copy(disabled = true)) }
-    fun setItemRun(row: ItemRunRow) = memory.transaction { updateItemRun(row) }
-    fun occurrences(id: String): List<OccurrenceRow> = memory.read { occurrences(id, Int.MAX_VALUE) }.sortedBy { it.scheduledAt }
     fun events(id: String): List<ScheduleEventRow> = memory.read { events(id, Int.MAX_VALUE) }.reversed()
 
-    /** The item runs of one Runtime (of its first occurrence unless told otherwise), by workflow name. */
-    fun runs(id: String, occurrenceIndex: Int = 0): Map<String, ItemRunRow> {
-        val occ = occurrences(id)[occurrenceIndex]
-        val items = itemsOf(id)
-        return memory.read { itemRunsOfOccurrence(occ.id) }.associateBy { r -> items.single { it.id == r.itemId }.masterName }
-    }
-
-    fun statuses(id: String, occurrenceIndex: Int = 0): Map<String, String> = runs(id, occurrenceIndex).mapValues { it.value.status }
-
-    fun instanceOf(run: ItemRunRow): InstanceRow = adapter.engine.instance(run.workflowInstanceId!!)!!
     fun paramsOf(run: ItemRunRow): Map<String, String> =
         instanceOf(run).startingParams?.mapValues { (it.value as JsonPrimitive).content } ?: emptyMap()
 

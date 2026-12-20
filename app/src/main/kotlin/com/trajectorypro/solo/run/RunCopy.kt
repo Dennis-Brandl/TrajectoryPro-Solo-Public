@@ -40,6 +40,9 @@ object RunCopy {
     const val DIAGRAM_CLOSE = "Back to the step"
     const val DIAGRAM_FAILED = "The diagram is unavailable right now."
     const val DIAGRAM_HINT = "Swipe up to return to the step"
+    /** The same two on the diagram opened from a waiting or working run (no step is on screen). */
+    const val DIAGRAM_CLOSE_RUN = "Back to the run"
+    const val DIAGRAM_HINT_RUN = "Swipe up to return to the run"
     const val DIAGRAM_PULL = "Pull down to see the diagram"
     const val DIAGRAM_RELEASE = "Release to see the diagram"
     fun diagramTitle(runtimeLabel: String, workflowName: String?): String =

@@ -41,14 +41,6 @@ internal class OperatorCleanupEdgesTest : ControlTestBase() {
         return steps.toMutableList() to chain(*oids.toTypedArray()).toMutableList()
     }
 
-    private fun runAndStop(spec: JsonElement): String {
-        val id = start(spec)
-        assertEquals("running", status(id))
-        accepted(engine.stop(id, actor = JANE))
-        pump()
-        return id
-    }
-
     // ── C6 / U3 ──
 
     @Test

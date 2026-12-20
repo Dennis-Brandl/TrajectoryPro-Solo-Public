@@ -48,9 +48,6 @@ class RunGatewayTest {
         dbNames.forEach { ctx.deleteDatabase(it) }
     }
 
-    private fun step(oid: String, type: String, extra: String = "") =
-        """{"local_id":"$oid","oid":"$oid","step_type":"$type","version":"1.0.0","last_modified_date":"2026-01-01"${if (extra.isEmpty()) "" else ",$extra"}}"""
-
     private fun spec(oid: String, steps: List<String>, connections: List<Pair<String, String>>): JsonObject = Json.parseToJsonElement(
         """{"local_id":"wf","oid":"$oid","version":"1.0.0","last_modified_date":"2026-01-01","schemaVersion":"5.0",""" +
             """"steps":[${steps.joinToString(",")}],""" +
@@ -62,10 +59,10 @@ class RunGatewayTest {
         return spec(oid, steps.toList(), oids.zipWithNext())
     }
 
-    private fun ui(oid: String) = step(oid, "USER_INTERACTION",
+    private fun ui(oid: String) = stepJson(oid, "USER_INTERACTION",
         """"form_layout_config":[{"deviceType":"phone","canvasWidth":390,"canvasHeight":844,"elements":[{"type":"textInput","x":0,"y":0,"width":300,"height":40,"fieldName":"name","outputParameter":"Response.Name"}]}],"output_parameter_specifications":[{"id":"Response.Name","target":"Response.Name"}]""")
 
-    private val uiSpec = chain("wf-gateway-ui", step("s", "START"), ui("ui"), step("e", "END"))
+    private val uiSpec = chain("wf-gateway-ui", stepJson("s", "START"), ui("ui"), stepJson("e", "END"))
 
     private val name = mapOf("name" to JsonPrimitive("Ada"))
 
@@ -123,9 +120,9 @@ class RunGatewayTest {
         val spec = spec(
             "wf-gateway-busy",
             listOf(
-                step("s", "START"), step("p", "PARALLEL"), ui("u1"), ui("u2"),
-                step("sc", "SCRIPT", """"script_config":{"source":$busyWait},"output_parameter_specifications":[{"id":"done","target":"Result.Done"}]"""),
-                step("w", "WAIT ALL"), step("e", "END"),
+                stepJson("s", "START"), stepJson("p", "PARALLEL"), ui("u1"), ui("u2"),
+                stepJson("sc", "SCRIPT", """"script_config":{"source":$busyWait},"output_parameter_specifications":[{"id":"done","target":"Result.Done"}]"""),
+                stepJson("w", "WAIT ALL"), stepJson("e", "END"),
             ),
             listOf("s" to "p", "p" to "u1", "p" to "u2", "u1" to "sc", "sc" to "w", "u2" to "w", "w" to "e"),
         )
@@ -184,9 +181,9 @@ class RunGatewayTest {
         assertEquals("no QuickJS", rt.scriptsUnavailable)
         assertEquals("no QuickJS", gw.scriptsUnavailable)
         val scriptSpec = chain("wf-gateway-noscript",
-            step("s", "START"),
-            step("sc", "SCRIPT", """"script_config":{"source":"output.x = 1;"},"output_parameter_specifications":[{"id":"x","target":"Result.X"}]"""),
-            step("e", "END"),
+            stepJson("s", "START"),
+            stepJson("sc", "SCRIPT", """"script_config":{"source":"output.x = 1;"},"output_parameter_specifications":[{"id":"x","target":"Result.X"}]"""),
+            stepJson("e", "END"),
         )
         val id = gw.start(scriptSpec, emptyMap()).instanceId
         awaitStatus(gw, id, "errored", "completed", "stopped", "aborted")

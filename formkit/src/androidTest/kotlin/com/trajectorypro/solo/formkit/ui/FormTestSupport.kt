@@ -8,6 +8,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.unit.Dp
@@ -99,4 +101,15 @@ fun SemanticsNodeInteraction.layoutBounds(): DpRect {
     return with(density) {
         DpRect(pos.x.toDp(), pos.y.toDp(), (pos.x + node.size.width).toDp(), (pos.y + node.size.height).toDp())
     }
+}
+
+/** Taps the middle of the first character of [word] in the text node holding it. */
+fun androidx.compose.ui.test.junit4.ComposeTestRule.tapOn(word: String) {
+    val node = onNode(androidx.compose.ui.test.hasText(word, substring = true))
+    val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+    node.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
+    val i = node.annotated().text.indexOf(word)
+    val box = layouts.single().getBoundingBox(i)
+    node.performTouchInput { click(box.center) }
+    waitForIdle()
 }

@@ -8,10 +8,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -20,9 +18,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -70,17 +66,6 @@ class NoteSheetTest {
         rule.waitForIdle()
     }
 
-    /** Taps the middle of the first character of [word] in the text node holding it. */
-    private fun tapOn(word: String) {
-        val node = rule.onNode(hasText(word, substring = true))
-        val layouts = mutableListOf<TextLayoutResult>()
-        node.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
-        val i = node.annotated().text.indexOf(word)
-        val box = layouts.single().getBoundingBox(i)
-        node.performTouchInput { click(box.center) }
-        rule.waitForIdle()
-    }
-
     /** Runs `input keyevent BACK` and waits for it to finish (closing the pipe early can abort it). */
     private fun systemBack() {
         val pfd = InstrumentationRegistry.getInstrumentation().uiAutomation
@@ -92,7 +77,7 @@ class NoteSheetTest {
 
     private fun open() {
         show()
-        tapOn("the coupling note")
+        rule.tapOn("the coupling note")
         assertEquals(1, titleCount())
     }
 
@@ -146,7 +131,7 @@ class NoteSheetTest {
         open()
         val inner = rule.onNode(hasText("again", substring = true)).annotated()
         assertTrue(inner.getLinkAnnotations(0, inner.length).none { it.item is LinkAnnotation.Clickable })
-        tapOn("again")
+        rule.tapOn("again")
         assertEquals(1, titleCount())
     }
 
@@ -218,7 +203,7 @@ class NoteSheetTest {
         var current by mutableStateOf(withNote)
         rule.setContent { Forced(400.dp) { FormDocumentView(current, FormHost()) } }
         rule.waitForIdle()
-        tapOn("the coupling note")
+        rule.tapOn("the coupling note")
         assertEquals(1, titleCount())
 
         rule.runOnIdle { current = withoutNote }

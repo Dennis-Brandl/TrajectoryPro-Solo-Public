@@ -66,13 +66,14 @@ internal fun diagramOf(owner: MasterWorkflowSpecification, states: Map<String, S
 
 /**
  * [MissionEngine.diagram]: the workflow that owns step row [stepRowId] (the same owner as [readWhereYouAre]), every
- * step including START and END. Null when the instance or the row is gone or the spec cannot be read.
+ * step including START and END. Null when the instance or the row is gone or the spec cannot be read. With no
+ * [stepRowId]: the run's top-level workflow, no step marked current.
  */
-internal fun readDiagram(tx: StoreTx, instanceId: String, stepRowId: String): WorkflowDiagram? {
+internal fun readDiagram(tx: StoreTx, instanceId: String, stepRowId: String?): WorkflowDiagram? {
     val inst = tx.instance(instanceId) ?: return null
     val rows = tx.steps(instanceId)
-    val target = rows.firstOrNull { it.id == stepRowId } ?: return null
+    val target = if (stepRowId == null) null else rows.firstOrNull { it.id == stepRowId } ?: return null
     val spec = try { SpecJson.parseElement(inst.specJson) } catch (e: Exception) { return null }
-    val owner = findSpecByOid(spec, target.nodeOid) ?: findStepInSpec(spec, target.stepOid)?.first ?: spec
-    return diagramOf(owner, rows.associate { it.stepOid to it.state }, target.stepOid)
+    val owner = if (target == null) spec else findSpecByOid(spec, target.nodeOid) ?: findStepInSpec(spec, target.stepOid)?.first ?: spec
+    return diagramOf(owner, rows.associate { it.stepOid to it.state }, target?.stepOid)
 }

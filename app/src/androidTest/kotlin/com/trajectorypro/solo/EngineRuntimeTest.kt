@@ -46,8 +46,6 @@ class EngineRuntimeTest {
         ctx.deleteDatabase(dbName)
     }
 
-    private fun step(oid: String, type: String, extra: String = "") =
-        """{"local_id":"$oid","oid":"$oid","step_type":"$type","version":"1.0.0","last_modified_date":"2026-01-01"${if (extra.isEmpty()) "" else ",$extra"}}"""
     private fun conn(from: String, to: String) = """{"from_step_id":"$from","to_step_id":"$to"}"""
     private fun spec(oid: String, vararg steps: String): JsonElement {
         val oids = steps.map { Json.parseToJsonElement(it).let { e -> (e as kotlinx.serialization.json.JsonObject)["oid"]!!.toString().trim('"') } }
@@ -58,9 +56,9 @@ class EngineRuntimeTest {
     }
 
     private val uiSpec = spec("wf-runtime-ui",
-        step("s", "START"),
-        step("ui", "USER_INTERACTION", """"form_layout_config":[{"deviceType":"phone","canvasWidth":390,"canvasHeight":844,"elements":[{"type":"textInput","x":0,"y":0,"width":300,"height":40,"fieldName":"name","outputParameter":"Response.Name"}]}],"output_parameter_specifications":[{"id":"Response.Name","target":"Response.Name"}]"""),
-        step("e", "END"),
+        stepJson("s", "START"),
+        stepJson("ui", "USER_INTERACTION", """"form_layout_config":[{"deviceType":"phone","canvasWidth":390,"canvasHeight":844,"elements":[{"type":"textInput","x":0,"y":0,"width":300,"height":40,"fieldName":"name","outputParameter":"Response.Name"}]}],"output_parameter_specifications":[{"id":"Response.Name","target":"Response.Name"}]"""),
+        stepJson("e", "END"),
     )
 
     @Test
@@ -75,7 +73,7 @@ class EngineRuntimeTest {
     @Test
     fun aTwoSecondTimerGateCompletesWithinFiveSecondsWithNoFurtherCalls() = runBlocking {
         val rt = newRuntime()
-        val gate = spec("wf-runtime-gate", step("s", "START"), step("g", "GATE", """"gate_config":{"mode":"timer","delay_seconds":2}"""), step("e", "END"))
+        val gate = spec("wf-runtime-gate", stepJson("s", "START"), stepJson("g", "GATE", """"gate_config":{"mode":"timer","delay_seconds":2}"""), stepJson("e", "END"))
         val t0 = System.currentTimeMillis()
         val id = rt.write { createInstance(gate, emptyMap()) }
         assertEquals("running", rt.read { instance(id) }!!.status)
@@ -85,7 +83,7 @@ class EngineRuntimeTest {
         assertTrue("completed no earlier than the gate", System.currentTimeMillis() - t0 >= 2_000)
     }
 
-    private val oneSecondGate = spec("wf-runtime-gate-1s", step("s", "START"), step("g", "GATE", """"gate_config":{"mode":"timer","delay_seconds":1}"""), step("e", "END"))
+    private val oneSecondGate = spec("wf-runtime-gate-1s", stepJson("s", "START"), stepJson("g", "GATE", """"gate_config":{"mode":"timer","delay_seconds":1}"""), stepJson("e", "END"))
 
     private suspend fun awaitCompleted(rt: EngineRuntime, id: String, withinMs: Long) = withTimeout(withinMs) {
         while (rt.read { instance(id) }!!.status != "completed") delay(50)
@@ -94,7 +92,7 @@ class EngineRuntimeTest {
     @Test
     fun wakesReportsATimerGateAndClearsWhenItEnds() = runBlocking {
         val rt = newRuntime()
-        val gate = spec("wf-runtime-wakes-gate", step("s", "START"), step("g", "GATE", """"gate_config":{"mode":"timer","delay_seconds":2}"""), step("e", "END"))
+        val gate = spec("wf-runtime-wakes-gate", stepJson("s", "START"), stepJson("g", "GATE", """"gate_config":{"mode":"timer","delay_seconds":2}"""), stepJson("e", "END"))
         val id = rt.write { createInstance(gate, emptyMap()) }
         val now = System.currentTimeMillis()
         val at = withTimeout(1_000) { rt.wakes.filterNotNull().first { it.engineAt != null } }.engineAt!!

@@ -107,6 +107,11 @@ fun RunScreen(
             is RunUi.Step -> StepScreen(vm, u, compact, wide, short, scriptsUnavailable, onOpenRun, onLeave, onHome)
             else -> {
                 BackHandler(onBack = onLeave)
+                // A run that is still going (waiting on gates or scripts, working, queued) offers its diagram.
+                val live = u is RunUi.Waiting || u == RunUi.Working || u is RunUi.ResourceWait
+                var diagram by rememberSaveable { mutableStateOf(false) }
+                // Loading comes first after a rotation: only a state that has no diagram takes it down.
+                if (!live && u != RunUi.Loading) diagram = false
                 Column(Modifier.fillMaxSize()) {
                     TopAppBar(
                         modifier = Modifier.testTag("appbar"),
@@ -132,9 +137,17 @@ fun RunScreen(
                                 }
                             }
                         },
+                        actions = { if (live) RunStateMenu(onDiagram = { diagram = true }) },
                     )
                     ScriptsBanner(scriptsUnavailable)
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                    // Pull down for the diagram, as on a form: the waiting list scrolls, the centred messages are dragged.
+                    val pull = rememberPullToDiagram { diagram = true }
+                    val pullable = when {
+                        u is RunUi.Waiting -> Modifier.nestedScroll(pull.connection)
+                        live -> Modifier.pullToDiagramDrag(pull)
+                        else -> Modifier
+                    }
+                    Box(Modifier.weight(1f).fillMaxWidth().then(pullable)) {
                         when (u) {
                             RunUi.Loading -> StateMessage(RunCopy.LOADING, "run-loading")
                             RunUi.Failed -> StateMessage(RunCopy.LOAD_FAILED, "run-failed")
@@ -145,7 +158,11 @@ fun RunScreen(
                             is RunUi.Finished -> FinishedState(u, onHistory)
                             is RunUi.Step -> Unit
                         }
+                        if (live) PullToDiagramHint(pull)
                     }
+                }
+                AnimatedVisibility(diagram && live, enter = slideInVertically { -it }, exit = slideOutVertically { -it }) {
+                    DiagramScreen(vm, null, title.runtimeLabel, onClose = { diagram = false })
                 }
             }
         }
@@ -425,6 +442,24 @@ private fun MoreMenu(
                     modifier = Modifier.testTag("menu:abort"),
                 )
             }
+        }
+    }
+}
+
+/** The ⋯ menu of a run with no step on screen (waiting, working, queued): the diagram. */
+@Composable
+private fun RunStateMenu(onDiagram: () -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }, modifier = Modifier.testTag("run-menu")) {
+            Icon(Icons.Default.MoreVert, contentDescription = "More actions")
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text(RunCopy.DIAGRAM) },
+                onClick = { open = false; onDiagram() },
+                modifier = Modifier.testTag("menu:diagram"),
+            )
         }
     }
 }

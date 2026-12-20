@@ -69,6 +69,17 @@ internal class DiagramTest : EngineTestBase() {
     }
 
     @Test
+    fun noRowDrawsTheTopLevelWorkflowWithNothingCurrent() {
+        val spec = wf("wf-d5", listOf(step("s1", "START"), step("a", "USER_INTERACTION"), step("e1", "END")), listOf(conn("s1", "a"), conn("a", "e1")))
+        val id = run(spec)
+        val d = engine.diagram(id, null)!!
+        assertEquals(listOf("s1", "a", "e1"), d.nodes.map { it.stepOid })
+        assertEquals(StepState.WAITING_USER, d.nodes.single { it.stepOid == "a" }.state)
+        assertEquals(emptyList<String>(), d.nodes.filter { it.current }.map { it.stepOid })
+        assertNull(engine.diagram("no-such-run", null))
+    }
+
+    @Test
     fun noDisplayStyleIsAFlowchart() {
         val spec = wf("wf-d4", listOf(step("s1", "START"), step("a", "USER_INTERACTION"), step("e1", "END")), listOf(conn("s1", "a"), conn("a", "e1")))
         val id = run(spec)

@@ -6,12 +6,15 @@ import com.trajectorypro.solo.engine.core.BPMN
 import com.trajectorypro.solo.engine.core.DiagramEdge
 import com.trajectorypro.solo.engine.core.DiagramNode
 import com.trajectorypro.solo.engine.core.IDLE_STATE
+import com.trajectorypro.solo.engine.core.StepState
 import com.trajectorypro.solo.engine.core.WorkflowDiagram
 import com.trajectorypro.solo.engine.spec.Point
+import com.trajectorypro.solo.run.isActiveState
 import com.trajectorypro.solo.run.layoutDiagram
 import com.trajectorypro.solo.run.routeDiagram
 import com.trajectorypro.solo.run.routePoints
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -76,5 +79,12 @@ class DiagramRoutingTest {
         assertEquals(Offset(111f, 25f), line.first())
         assertEquals(Offset(209f, 105f), line.last())
         assertOrthogonal(line)
+    }
+
+    @Test
+    fun activeStatesAreTheOnesStillInPlay() {
+        listOf(StepState.READY, StepState.EXECUTING, StepState.WAITING_ACTION, StepState.WAITING_USER, StepState.PAUSED,
+            StepState.WAITING_GATE, StepState.WAITING_PROPERTIES, StepState.WAITING_SCRIPT).forEach { assertTrue(it, isActiveState(it)) }
+        listOf(IDLE_STATE, StepState.COMPLETED, StepState.CANCELLED, StepState.ERRORED, StepState.ABORTED).forEach { assertFalse(it, isActiveState(it)) }
     }
 }

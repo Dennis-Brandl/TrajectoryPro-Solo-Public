@@ -1,9 +1,9 @@
 package com.trajectorypro.solo.scheduling.controls
 
 import com.trajectorypro.solo.engine.core.InstanceStatus
-import com.trajectorypro.solo.engine.store.InstanceRow
 import com.trajectorypro.solo.scheduling.EngineAdapter
 import com.trajectorypro.solo.scheduling.FakeCatalog
+import com.trajectorypro.solo.scheduling.ScheduleFixtureRows
 import com.trajectorypro.solo.scheduling.definition.DefinitionParse
 import com.trajectorypro.solo.scheduling.definition.parseScheduleDefinition
 import com.trajectorypro.solo.scheduling.enable.enableMasterSchedule
@@ -13,11 +13,8 @@ import com.trajectorypro.solo.scheduling.ports.CatalogWorkflow
 import com.trajectorypro.solo.scheduling.ports.ScheduleActor
 import com.trajectorypro.solo.scheduling.ports.ScheduleError
 import com.trajectorypro.solo.scheduling.ports.ZoneProvider
-import com.trajectorypro.solo.scheduling.store.InMemoryScheduleStore
 import com.trajectorypro.solo.scheduling.store.ItemRunRow
 import com.trajectorypro.solo.scheduling.store.OccurrenceRow
-import com.trajectorypro.solo.scheduling.store.RuntimeItemRow
-import com.trajectorypro.solo.scheduling.store.RuntimeScheduleRow
 import com.trajectorypro.solo.scheduling.store.ScheduleEventRow
 import com.trajectorypro.solo.scheduling.tick.EndingEngine
 import com.trajectorypro.solo.scheduling.tick.FaultyStore
@@ -43,13 +40,12 @@ import org.junit.jupiter.api.assertThrows
  * own store transaction, as the app's engine-thread write does. The reference's `person` (an API
  * client named ERP) is the user `ERP` (S3).
  */
-internal class ControlsFixture {
-    val memory = InMemoryScheduleStore()
+internal class ControlsFixture : ScheduleFixtureRows() {
     val store = FaultyStore(memory)
     val catalog = FakeCatalog()
     val endings = EndingEngine(EngineAdapter())
     val engine = FlakyEngine(endings)
-    val adapter get() = endings.adapter
+    override val adapter get() = endings.adapter
     val logs = ArrayList<String>()
     val ctx = TickContext(store, engine, ZoneProvider { ZONE }, 15 * MINUTE, OnceLog { logs += it })
     private val ticker = ScheduleTick(ctx)
@@ -98,13 +94,7 @@ internal class ControlsFixture {
 
     // ---------------------------------------------------------------- rows
 
-    fun rowOf(id: String): RuntimeScheduleRow = memory.read { runtime(id)!! }
-    fun setRuntime(id: String, f: (RuntimeScheduleRow) -> RuntimeScheduleRow) = memory.transaction { updateRuntime(f(runtime(id)!!)) }
-    fun itemsOf(id: String): List<RuntimeItemRow> = memory.read { runtimeItems(id) }
-    fun itemNamed(id: String, name: String) = itemsOf(id).single { it.masterName == name }
-    fun occurrences(id: String): List<OccurrenceRow> = memory.read { occurrences(id, Int.MAX_VALUE) }.sortedBy { it.scheduledAt }
     fun slotTimes(id: String): List<String> = occurrences(id).map { isoMillis(it.scheduledAt) }
-    fun setItemRun(row: ItemRunRow) = memory.transaction { updateItemRun(row) }
     fun insertItemRun(row: ItemRunRow) = memory.transaction { insertItemRun(row) }
 
     /** The reference's `rawDb.insert(scheduleOccurrence)`. */
@@ -113,17 +103,6 @@ internal class ControlsFixture {
         memory.transaction { insertOccurrence(row) }
         return row
     }
-
-    /** The item runs of one occurrence of a Runtime, by workflow name. */
-    fun runs(id: String, occurrenceIndex: Int = 0): Map<String, ItemRunRow> {
-        val occ = occurrences(id)[occurrenceIndex]
-        val items = itemsOf(id)
-        return memory.read { itemRunsOfOccurrence(occ.id) }.associateBy { r -> items.single { it.id == r.itemId }.masterName }
-    }
-
-    fun statuses(id: String, occurrenceIndex: Int = 0): Map<String, String> = runs(id, occurrenceIndex).mapValues { it.value.status }
-
-    fun instanceOf(run: ItemRunRow): InstanceRow = adapter.engine.instance(run.workflowInstanceId!!)!!
 
     data class Queued(val name: String, val params: Map<String, String>, val status: String)
 

@@ -144,8 +144,6 @@ class BackgroundCoordinatorTest {
         ctx.deleteDatabase(dbName)
     }
 
-    private fun step(oid: String, type: String, extra: String = "") =
-        """{"local_id":"$oid","oid":"$oid","step_type":"$type","version":"1.0.0","last_modified_date":"2026-01-01"${if (extra.isEmpty()) "" else ",$extra"}}"""
     private fun conn(from: String, to: String) = """{"from_step_id":"$from","to_step_id":"$to"}"""
     private fun spec(oid: String, vararg steps: String): JsonElement {
         val oids = steps.map { (Json.parseToJsonElement(it) as JsonObject)["oid"]!!.toString().trim('"') }
@@ -156,9 +154,9 @@ class BackgroundCoordinatorTest {
     }
 
     private fun gate(seconds: Int) =
-        spec("wf-coord-gate-$seconds", step("s", "START"), step("g", "GATE", """"gate_config":{"mode":"timer","delay_seconds":$seconds}"""), step("e", "END"))
+        spec("wf-coord-gate-$seconds", stepJson("s", "START"), stepJson("g", "GATE", """"gate_config":{"mode":"timer","delay_seconds":$seconds}"""), stepJson("e", "END"))
 
-    private val uiSpec = spec("wf-coord-ui", step("s", "START"), step("ask", "USER_INTERACTION"), step("e", "END"))
+    private val uiSpec = spec("wf-coord-ui", stepJson("s", "START"), stepJson("ask", "USER_INTERACTION"), stepJson("e", "END"))
 
     private suspend fun until(ms: Long = 5_000, what: String, check: () -> Boolean) {
         try {

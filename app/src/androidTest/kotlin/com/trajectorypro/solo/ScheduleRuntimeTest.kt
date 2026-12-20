@@ -84,15 +84,6 @@ class ScheduleRuntimeTest {
         File(ctx.filesDir, "datastore/$settingsFile.preferences_pb").delete()
     }
 
-    private fun step(oid: String, type: String) =
-        """{"local_id":"$oid","oid":"$oid","step_type":"$type","version":"1.0.0","last_modified_date":"2026-01-01"}"""
-
-    /** START -> USER_INTERACTION `ask` -> END: stays live until answered. */
-    private fun waitSpec(oid: String) =
-        """{"local_id":"$oid","oid":"$oid","version":"1.0.0","state":"Effective","last_modified_date":"2026-01-01","schemaVersion":"5.0",""" +
-            """"steps":[${step("start", "START")},${step("ask", "USER_INTERACTION")},${step("end", "END")}],""" +
-            """"connections":[{"from_step_id":"start","to_step_id":"ask"},{"from_step_id":"ask","to_step_id":"end"}]}"""
-
     private class Rig(val runtime: EngineRuntime, val gateway: RuntimeScheduleGateway, val library: RoomLibraryStore)
 
     private fun rig(): Rig {
@@ -104,7 +95,7 @@ class ScheduleRuntimeTest {
     private fun Rig.addWorkflow(oid: String, name: String): Long = library.transaction {
         insert(MasterRecord(
             id = 0, key = EntryKey(oid, "1.0.0", "Effective"), name = name, libraryName = null, description = null,
-            specJson = waitSpec(oid), contentHash = "hash-$oid", needsV2Reasons = emptyList(), warnings = emptyList(),
+            specJson = waitSpecJson(oid), contentHash = "hash-$oid", needsV2Reasons = emptyList(), warnings = emptyList(),
             importedAt = clock.nowMs(), sourceName = null,
         ))
     }

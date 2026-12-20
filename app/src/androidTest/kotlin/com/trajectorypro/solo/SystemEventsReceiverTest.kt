@@ -77,14 +77,6 @@ class SystemEventsReceiverTest {
 
     private fun newRuntime(): EngineRuntime = EngineRuntime(ctx, clock, dbName).also { runtimes += it }
 
-    private fun step(oid: String, type: String) =
-        """{"local_id":"$oid","oid":"$oid","step_type":"$type","version":"1.0.0","last_modified_date":"2026-01-01"}"""
-
-    private fun waitSpec(oid: String) =
-        """{"local_id":"$oid","oid":"$oid","version":"1.0.0","state":"Effective","last_modified_date":"2026-01-01","schemaVersion":"5.0",""" +
-            """"steps":[${step("start", "START")},${step("ask", "USER_INTERACTION")},${step("end", "END")}],""" +
-            """"connections":[{"from_step_id":"start","to_step_id":"ask"},{"from_step_id":"ask","to_step_id":"end"}]}"""
-
     private suspend fun awaitWakes(before: Int, count: Int) =
         withTimeout(20_000) { while (WakeRunner.finishedCountForTest() < before + count) delay(50) }
 
@@ -97,7 +89,7 @@ class SystemEventsReceiverTest {
         lib.transaction {
             insert(MasterRecord(
                 id = 0, key = EntryKey("wf-boot", "1.0.0", "Effective"), name = "Boot", libraryName = null, description = null,
-                specJson = waitSpec("wf-boot"), contentHash = "hash-boot", needsV2Reasons = emptyList(), warnings = emptyList(),
+                specJson = waitSpecJson("wf-boot"), contentHash = "hash-boot", needsV2Reasons = emptyList(), warnings = emptyList(),
                 importedAt = clock.nowMs(), sourceName = null,
             ))
         }

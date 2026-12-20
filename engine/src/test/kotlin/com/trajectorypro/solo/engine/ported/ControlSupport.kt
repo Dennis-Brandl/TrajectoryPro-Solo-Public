@@ -125,6 +125,15 @@ internal abstract class ControlTestBase {
         accepted(engine.submit(id, oid, action, index))
 
     protected fun accepted(o: SubmitOutcome) = assertEquals(SubmitOutcome.Accepted, o)
+
+    /** Run to the first park, Stop it as Jane Doe, pump. */
+    protected fun runAndStop(spec: JsonElement): String {
+        val id = start(spec)
+        assertEquals("running", status(id))
+        accepted(engine.stop(id, actor = JANE))
+        pump()
+        return id
+    }
     protected fun rejected(o: SubmitOutcome): String = (o as SubmitOutcome.Rejected).code
 
     /** The reference `db.transaction(tx => openContext(...))`: a context on the live row in one store transaction. */

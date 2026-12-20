@@ -351,8 +351,11 @@ class MissionEngine(
     /** [instanceId]'s rows in READY, EXECUTING, any WAITING_* or PAUSED, oldest `startedAt` first (empty when the instance is gone). */
     fun activeSteps(instanceId: String): List<ActiveStep> = store.read { readActiveSteps(this, instanceId) }
 
-    /** The diagram of the (sub-)workflow holding step row [stepRowId] ([WorkflowDiagram]); null when it cannot be read. */
-    fun diagram(instanceId: String, stepRowId: String): WorkflowDiagram? = store.read { readDiagram(this, instanceId, stepRowId) }
+    /**
+     * The diagram of the (sub-)workflow holding step row [stepRowId] ([WorkflowDiagram]), or of the top-level workflow
+     * with no [stepRowId]; null when it cannot be read.
+     */
+    fun diagram(instanceId: String, stepRowId: String?): WorkflowDiagram? = store.read { readDiagram(this, instanceId, stepRowId) }
 
     /** The resource names [instanceId]'s steps are queued for (any workflow level), first seen first. */
     fun resourceWaits(instanceId: String): List<String> = store.read { readResourceWaits(this, instanceId) }

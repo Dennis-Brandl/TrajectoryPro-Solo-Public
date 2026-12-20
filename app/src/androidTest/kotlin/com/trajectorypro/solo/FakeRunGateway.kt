@@ -102,8 +102,8 @@ class FakeRunGateway : RunGateway {
 
     override suspend fun liveRuns(): List<LiveRun> { check(); return liveRuns }
     val resourceWaits = ConcurrentHashMap<String, List<String>>()
-    val diagrams = ConcurrentHashMap<Pair<String, String>, com.trajectorypro.solo.engine.core.WorkflowDiagram>()
-    override suspend fun diagram(instanceId: String, stepRowId: String) = run { check(); diagrams[instanceId to stepRowId] }
+    val diagrams = ConcurrentHashMap<Pair<String, String?>, com.trajectorypro.solo.engine.core.WorkflowDiagram>()
+    override suspend fun diagram(instanceId: String, stepRowId: String?) = run { check(); diagrams[instanceId to stepRowId] }
     override suspend fun resourceWaits(instanceId: String): List<String> { check(); return resourceWaits[instanceId].orEmpty() }
     override suspend fun activeSteps(instanceId: String): List<ActiveStep> {
         check(); return activeSteps[instanceId] ?: liveRuns.firstOrNull { it.instanceId == instanceId }?.activeSteps.orEmpty()
