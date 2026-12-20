@@ -165,6 +165,15 @@ class InMemoryEngineStore : EngineStore {
 
         override fun historyByInstance(instanceId: String) = g { t.history[instanceId]?.let(HistorySummary::of) }
 
+        override fun deleteHistory(historyId: String): Boolean = g {
+            val instanceId = t.history.values.firstOrNull { it.id == historyId }?.instanceId ?: return@g false
+            t.history.remove(instanceId)
+            t.stepRuns.values.removeIf { it.instanceId == instanceId }
+            t.signatures.removeIf { it.instanceId == instanceId }
+            t.controlEvents.removeIf { it.instanceId == instanceId }
+            true
+        }
+
         override fun upsertStepRun(row: StepRunRow) = g {
             t.stepRuns[row.id] = JsonbRows.stepRun(row)
         }

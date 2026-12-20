@@ -32,7 +32,8 @@ internal val HELP = listOf(
             "Running: the workflows in progress. The number on the tab counts the steps waiting for you. Tap a " +
                 "workflow to go to its step.",
             "History: finished workflows. Tap one for its step log: when each step ran, what went in and out, and " +
-                "what you entered.",
+                "what you entered. Swipe a row left to delete it, or use Delete older records to remove everything " +
+                "in the current search that finished before a date.",
             "Schedules: workflows set to start by themselves at a time or on a repeat. A number on the tab means " +
                 "a schedule needs your decision.",
         ),

@@ -84,6 +84,8 @@ class RuntimeRunGateway(private val runtime: EngineRuntime) : RunGateway {
     override suspend fun historyRecord(id: String): HistoryRecord? = runtime.read { historyRecord(id) }
     override suspend fun historyOfInstance(instanceId: String): HistorySummary? = runtime.read { historyOfInstance(instanceId) }
 
+    override suspend fun deleteHistory(historyIds: Collection<String>): Int = runtime.write { deleteHistory(historyIds) }
+
     override suspend fun registry(): EnvResourceRegistry = runtime.read { resourceRegistry() }
 
     override suspend fun registryVerb(verb: RegistryVerb): Result<ResourceVerbResult> = runtime.write {

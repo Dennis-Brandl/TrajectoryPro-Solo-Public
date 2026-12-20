@@ -17,6 +17,7 @@ class ReadOnlyStoreTx(inner: StoreTx) : StoreTx by inner {
     override fun deleteStep(id: String) = refuse()
     override fun appendTrace(row: TraceRow): Long = refuse()
     override fun insertHistory(row: HistoryRow) = refuse()
+    override fun deleteHistory(historyId: String): Boolean = refuse()
     override fun upsertStepRun(row: StepRunRow) = refuse()
     override fun insertSignature(row: SignatureRow) = refuse()
     override fun supersedeSignatures(instanceId: String, stepOid: String, atMs: Long): Int = refuse()

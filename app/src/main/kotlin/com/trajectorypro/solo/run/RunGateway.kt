@@ -54,6 +54,9 @@ interface RunGateway {
     suspend fun historyRecord(id: String): HistoryRecord?
     suspend fun historyOfInstance(instanceId: String): HistorySummary?
 
+    /** Delete the history records with these history ids (and what they recorded); unknown ids are ignored. Returns how many were deleted. */
+    suspend fun deleteHistory(historyIds: Collection<String>): Int
+
     suspend fun registry(): EnvResourceRegistry
 
     /** One Resources verb; the engine's `ResourceVerbException` comes back as [Result.failure]. */

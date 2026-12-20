@@ -163,6 +163,9 @@ data class ScheduleEventRow(
     val detail: JsonObject?,
 )
 
+/** What finds a pass in History's search, without its workflows JSON. */
+data class ScheduleHistoryBrief(val id: String, val label: String, val scheduleName: String, val finishedAt: Long)
+
 /** One completed pass of a Runtime, frozen; outlives its Runtime and Master. */
 data class ScheduleHistoryRow(
     val id: String,

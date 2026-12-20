@@ -23,8 +23,9 @@ import kotlinx.serialization.json.JsonPrimitive
 
 // One completed schedule pass (Commander's ScheduleHistoryRecord.tsx / ScheduleHistoryDialog.tsx and MissionXO's
 // SchedulePassDetail.tsx): what was scheduled and when, then each workflow it started with its label, times, how it
-// ended and its starting values. Chained workflows sit under the run that started them. Solo has no History delete,
-// no work center and one zone (the phone's), so the reference's Delete button and "Work center" line are not here.
+// ended and its starting values. Chained workflows sit under the run that started them. Solo deletes a
+// pass from the History list (swipe), has no work center and one zone (the phone's), so the reference's Delete button
+// and "Work center" line are not here.
 
 const val PASS_FALLBACK_TITLE = "Schedule pass"
 const val PASS_DESCRIPTION = "Every workflow this schedule started in one pass, with its starting values."

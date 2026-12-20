@@ -52,6 +52,7 @@ object StoreContract {
         "storeFailurePoisonsTransaction" to { storeFailurePoisonsTransaction(newStore()) },
         "historySummariesOrderAndFilters" to { historySummariesOrderAndFilters(newStore()) },
         "historyByIdAndByInstance" to { historyByIdAndByInstance(newStore()) },
+        "deleteHistoryRemovesTheRecordOnly" to { deleteHistoryRemovesTheRecordOnly(newStore()) },
     )
 
     // ── row builders ──
@@ -311,6 +312,7 @@ object StoreContract {
             "deleteStep" to { deleteStep("a") },
             "appendTrace" to { appendTrace(traceRow("i1", null, 1)) },
             "insertHistory" to { insertHistory(historyRow("i1")) },
+            "deleteHistory" to { deleteHistory("h") },
             "upsertStepRun" to { upsertStepRun(stepRun("r", "i1")) },
             "insertSignature" to { insertSignature(signature("g", "i1", "s1")) },
             "supersedeSignatures" to { supersedeSignatures("i1", "s1", 1) },
@@ -533,5 +535,36 @@ object StoreContract {
             checkEquals(null, historyByInstance("nope"), "unknown instance")
         }
         checkEquals(summaryOf(h3), s.transaction { historyByInstance("i3") }, "historyByInstance inside a transaction")
+    }
+
+    /**
+     * deleteHistory by the row's own history id: the row and its instance's step runs, signatures and control events
+     * go; another record's stay; an unknown or already deleted id is false and removes nothing. Many deletes in one
+     * transaction work (no bind-variable limit).
+     */
+    private fun deleteHistoryRemovesTheRecordOnly(s: EngineStore) {
+        s.transaction {
+            insertHistory(fullHistoryRow("ia", "ha", "completed", "m1", 10))
+            insertHistory(fullHistoryRow("ib", "hb", "completed", "m1", 20))
+            for (i in listOf("ia", "ib")) {
+                upsertStepRun(stepRun("r-$i", i))
+                insertSignature(signature("g-$i", i, "s1"))
+                appendControlEvent(controlEvent(i))
+            }
+        }
+        checkEquals(true, s.transaction { deleteHistory("ha") }, "an existing record")
+        s.read {
+            checkEquals(null, historyById("ha"), "the row is gone")
+            checkEquals(null, history("ia"), "also by instance")
+            checkEquals(0, stepRuns("ia").size + signatures("ia").size + controlEvents("ia").size, "its audit rows are gone")
+            checkEquals("hb", historyById("hb")?.id, "the other record stays")
+            checkEquals(listOf(1, 1, 1), listOf(stepRuns("ib").size, signatures("ib").size, controlEvents("ib").size), "the other record's audit rows stay")
+        }
+        checkEquals(false, s.transaction { deleteHistory("ha") }, "already deleted")
+        checkEquals(false, s.transaction { deleteHistory("nope") }, "unknown id")
+        checkEquals(false, s.transaction { deleteHistory("ib") }, "not keyed by instance id")
+        s.transaction { for (n in 1..1200) insertHistory(fullHistoryRow("x$n", "hx$n", "completed", "m1", 5)) }
+        checkEquals(1200, s.transaction { (1..1200).count { deleteHistory("hx$it") } }, "many in one transaction")
+        checkEquals(listOf("hb"), s.read { historySummaries(null, null, 5000) }.map { it.id }, "only the other record is left")
     }
 }

@@ -9,6 +9,7 @@ import com.trajectorypro.solo.scheduling.store.OccurrenceRow
 import com.trajectorypro.solo.scheduling.store.RuntimeItemRow
 import com.trajectorypro.solo.scheduling.store.RuntimeScheduleRow
 import com.trajectorypro.solo.scheduling.store.ScheduleEventRow
+import com.trajectorypro.solo.scheduling.store.ScheduleHistoryBrief
 import com.trajectorypro.solo.scheduling.store.ScheduleHistoryRow
 import com.trajectorypro.solo.scheduling.store.ScheduleStore
 import kotlinx.serialization.json.JsonArray
@@ -32,6 +33,8 @@ object ScheduleStoreContract {
         "occurrenceTimesIsAnInclusiveRangeNewestFirst" to { occurrenceTimesIsAnInclusiveRangeNewestFirst(newStore()) },
         "occurrencesWithoutHistoryAreOldestFiredFirst" to { occurrencesWithoutHistoryAreOldestFiredFirst(newStore()) },
         "boundedReadsHonourTheirLimitAndKeepTheirOrder" to { boundedReadsHonourTheirLimitAndKeepTheirOrder(newStore()) },
+        "scheduleHistoryBeforeIsStrictAndBrief" to { scheduleHistoryBeforeIsStrictAndBrief(newStore()) },
+        "deleteScheduleHistoryRemovesOnlyThatPass" to { deleteScheduleHistoryRemovesOnlyThatPass(newStore()) },
     )
 
     private val EMPTY = JsonObject(emptyMap())
@@ -87,6 +90,26 @@ object ScheduleStoreContract {
         check(expected == actual) { "$what: expected $expected but was $actual" }
 
     // ── cases ──
+
+    private fun scheduleHistoryBeforeIsStrictAndBrief(s: ScheduleStore) {
+        s.transaction { insertScheduleHistory(history("h1", 5)); insertScheduleHistory(history("h2", 50)); insertScheduleHistory(history("h3", 20)) }
+        val full = s.read { scheduleHistory("h1") }!!
+        eq(listOf(ScheduleHistoryBrief("h1", full.label, full.scheduleName, 5)), s.read { scheduleHistoryBefore(20) }, "finishedAt strictly before")
+        eq(setOf("h1", "h3"), s.read { scheduleHistoryBefore(50) }.map { it.id }.toSet(), "two before 50")
+        eq(emptyList<ScheduleHistoryBrief>(), s.read { scheduleHistoryBefore(5) }, "none before the oldest")
+    }
+
+    private fun deleteScheduleHistoryRemovesOnlyThatPass(s: ScheduleStore) {
+        s.transaction { insertScheduleHistory(history("h1", 5)); insertScheduleHistory(history("h2", 50)) }
+        eq(true, s.transaction { deleteScheduleHistory("h1") }, "an existing pass")
+        eq(null, s.read { scheduleHistory("h1") }, "the pass is gone")
+        eq(listOf("h2"), s.read { scheduleHistory(10) }.map { it.id }, "the other pass stays")
+        eq(false, s.transaction { deleteScheduleHistory("h1") }, "already deleted")
+        eq(false, s.transaction { deleteScheduleHistory("nope") }, "unknown id")
+        val t = runCatching { s.read { deleteScheduleHistory("h2") } }.exceptionOrNull()
+        check(t is UnsupportedOperationException) { "a delete inside read is refused: got $t" }
+        eq(listOf("h2"), s.read { scheduleHistory(10) }.map { it.id }, "nothing removed by the refused delete")
+    }
 
     private fun boundedReadsHonourTheirLimitAndKeepTheirOrder(s: ScheduleStore) {
         s.transaction {

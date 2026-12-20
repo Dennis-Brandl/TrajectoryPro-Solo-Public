@@ -225,6 +225,9 @@ fun ScheduleTx.scheduleHistorySummaries(limit: Int): List<ScheduleHistorySummary
 
 fun ScheduleTx.scheduleHistoryDetail(id: String): ScheduleHistoryRow? = scheduleHistory(id)
 
+/** Delete the passes [ids] from History; ids with no pass are ignored. Returns how many were deleted. */
+fun ScheduleTx.deleteScheduleHistories(ids: Collection<String>): Int = ids.count { deleteScheduleHistory(it) }
+
 // -------------------------------------------------------------------------------------- event text
 
 private val IN_ZONE: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE MMM d, HH:mm", Locale.US)

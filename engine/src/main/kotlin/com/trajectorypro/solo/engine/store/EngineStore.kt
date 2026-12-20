@@ -149,6 +149,13 @@ interface StoreTx {
     /** [history] of [instanceId] as a [HistorySummary] (no JSON columns); null when the instance has no history row. */
     fun historyByInstance(instanceId: String): HistorySummary?
 
+    /**
+     * Delete the history row whose own [HistoryRow.id] is [historyId], with what its record is read from: the step
+     * runs, signatures and control events of its instance. False (nothing removed) when there is no such row. The
+     * instance row, its steps and its trace are not touched.
+     */
+    fun deleteHistory(historyId: String): Boolean
+
     fun upsertStepRun(row: StepRunRow)
     fun stepRuns(instanceId: String): List<StepRunRow>
     fun insertSignature(row: SignatureRow)

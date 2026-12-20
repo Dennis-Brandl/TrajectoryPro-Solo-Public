@@ -146,6 +146,20 @@ class FakeRunGateway : RunGateway {
     override suspend fun historyRecord(id: String): HistoryRecord? { check(); return historyRecords[id] }
     override suspend fun historyOfInstance(instanceId: String): HistorySummary? { check(); return history.firstOrNull { it.instanceId == instanceId } }
 
+    /** Each [deleteHistory] call's ids; the ids leave [history] and a change is emitted, as the engine does. */
+    val deletedHistory = CopyOnWriteArrayList<List<String>>()
+    /** When set, [deleteHistory] waits for it (a write queued behind a busy engine). */
+    @Volatile var deleteGate: kotlinx.coroutines.CompletableDeferred<Unit>? = null
+    override suspend fun deleteHistory(historyIds: Collection<String>): Int {
+        check(); failWrite("deleteHistory")
+        deleteGate?.await()
+        deletedHistory += historyIds.toList()
+        val before = history.size
+        history = history.filter { it.id !in historyIds }
+        emitChange()
+        return before - history.size
+    }
+
     override suspend fun registry(): EnvResourceRegistry { check(); return registry }
     override suspend fun registryVerb(verb: RegistryVerb): Result<ResourceVerbResult> {
         check(); registryVerbs += verb

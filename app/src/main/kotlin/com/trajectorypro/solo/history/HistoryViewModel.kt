@@ -14,7 +14,9 @@ import com.trajectorypro.solo.library.store.Category
 import com.trajectorypro.solo.run.RunGateway
 import com.trajectorypro.solo.running.statusWord
 import com.trajectorypro.solo.schedule.ScheduleGateway
+import com.trajectorypro.solo.scheduling.store.ScheduleHistoryBrief
 import com.trajectorypro.solo.scheduling.views.ScheduleHistorySummary
+import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -64,6 +66,9 @@ data class PassRowView(
 ) : HistoryEntry {
     override val key: String get() = "p:$id"
 }
+
+/** How a delete ended. [PARTLY_REMOVED]: the runs went, then the passes failed (two stores, two writes). */
+enum class DeleteOutcome { DONE, NOTHING_REMOVED, PARTLY_REMOVED }
 
 data class DayGroup(val label: String, val rows: List<HistoryEntry>)
 
@@ -133,6 +138,48 @@ fun keepsOid(choice: CategoryChoice, oid: String, lineages: List<LineageView>): 
     is CategoryChoice.Only -> lineages.any { it.oid == oid && it.categories.any { c -> c.id == choice.id } }
 }
 
+/** A chip on a category that was deleted meanwhile falls back to All. */
+fun effectiveChoice(c: CategoryChoice, categories: List<Category>): CategoryChoice =
+    if (c is CategoryChoice.Only && categories.none { it.id == c.id }) CategoryChoice.All else c
+
+/** Whether the list shows the run [s] under this search text and category chip. */
+fun keepsRun(s: HistorySummary, query: String, choice: CategoryChoice, lineages: List<LineageView>): Boolean =
+    keepsOid(choice, s.masterOid, lineages) && matches(query, listOf(s.masterName, s.runtimeLabel))
+
+/**
+ * Whether the list shows the pass [p]: found by its schedule name or label, and only under the All category chip
+ * (a pass belongs to no category: it can start workflows of several).
+ */
+fun keepsPass(p: ScheduleHistorySummary, query: String, choice: CategoryChoice): Boolean = keepsPass(p.scheduleName, p.label, query, choice)
+
+fun keepsPass(scheduleName: String, label: String, query: String, choice: CategoryChoice): Boolean =
+    choice == CategoryChoice.All && matches(query, listOf(scheduleName, label))
+
+/** What "Delete older records" would delete: history ids of runs and ids of schedule passes. */
+data class OlderRecords(val historyIds: List<String>, val passIds: List<String>) {
+    val count: Int get() = historyIds.size + passIds.size
+}
+
+/**
+ * Of [summaries] and [passes], the rows the list's search ([query], [choice]) shows that finished before the start
+ * of [before] in [zone]. Records that finished on [before] itself stay.
+ */
+fun olderRecords(
+    summaries: List<HistorySummary>,
+    passes: List<ScheduleHistoryBrief>,
+    query: String,
+    choice: CategoryChoice,
+    lineages: List<LineageView>,
+    before: LocalDate,
+    zone: ZoneId,
+): OlderRecords {
+    val cut = before.atStartOfDay(zone).toInstant().toEpochMilli()
+    return OlderRecords(
+        summaries.filter { it.finishedAt < cut && keepsRun(it, query, choice, lineages) }.map { it.id },
+        passes.filter { it.finishedAt < cut && keepsPass(it.scheduleName, it.label, query, choice) }.map { it.id },
+    )
+}
+
 /**
  * The list as shown: search and category applied, runs and schedule [passes] newest finished first, grouped by local
  * day of finishing. A pass is found by its schedule name or label; it belongs to no category, so only the All
@@ -149,7 +196,7 @@ fun historyGroups(
 ): List<DayGroup> {
     val today = localDate(now, zone)
     val runRows = summaries
-        .filter { keepsOid(choice, it.masterOid, lineages) && matches(query, listOf(it.masterName, it.runtimeLabel)) }
+        .filter { keepsRun(it, query, choice, lineages) }
         .map { s ->
             s.finishedAt to HistoryRowView(
                 s.id, "${s.masterName} v${s.masterVersion}", statusWord(s.finalState),
@@ -158,7 +205,7 @@ fun historyGroups(
             )
         }
     val passRows = passes
-        .filter { choice == CategoryChoice.All && matches(query, listOf(it.scheduleName, it.label)) }
+        .filter { keepsPass(it, query, choice) }
         .map { p ->
             val problems = (p.counts["problems"] ?: 0) > 0
             val title = passTitle(p.label, p.occurrenceNumber)
@@ -206,9 +253,7 @@ class HistoryViewModel(
             Fetched.Pending -> HistoryLoad.Loading
             Fetched.Failed -> HistoryLoad.Failed
             is Fetched.Ok -> {
-                // A chip on a category that was deleted meanwhile falls back to All.
-                val choice = if (c is CategoryChoice.Only && cats.none { it.id == c.id }) CategoryChoice.All else c
-                HistoryLoad.Loaded(historyGroups(f.summaries, q, choice, l, clock(), zone(), f.passes), f.capped)
+                HistoryLoad.Loaded(historyGroups(f.summaries, q, effectiveChoice(c, cats), l, clock(), zone(), f.passes), f.capped)
             }
         }
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, HistoryLoad.Loading)
@@ -241,6 +286,63 @@ class HistoryViewModel(
             } catch (e: Exception) {
                 Log.e(TAG, "lineages failed", e) // the list still works, without category mapping
             }
+        }
+    }
+
+    /** Today in the phone's zone ("Delete older records" starts from it). */
+    fun today(): LocalDate = localDate(clock(), zone())
+
+    /** Delete one listed row. The list re-reads on the gateway's change. */
+    suspend fun delete(entry: HistoryEntry): DeleteOutcome = try {
+        when (entry) {
+            is HistoryRowView -> runs.deleteHistory(listOf(entry.id))
+            is PassRowView -> checkNotNull(schedules) { "no schedule gateway" }.deleteScheduleHistory(listOf(entry.id))
+        }
+        DeleteOutcome.DONE
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.e(TAG, "delete failed", e)
+        DeleteOutcome.NOTHING_REMOVED
+    }
+
+    /**
+     * Every stored record the current search shows (text, Result chip, category chip) that finished before the start
+     * of [before]: not only the newest [HISTORY_CAP] the list holds. A Result filter shows workflow runs only, so it
+     * matches no passes. A failed read throws.
+     */
+    private suspend fun older(before: LocalDate): OlderRecords {
+        val filter = result.value
+        val all = runs.history(HistoryQuery(finalStates = filter.finalState?.let(::setOf), limit = Int.MAX_VALUE))
+        // Passes without their workflows JSON, and only the old ones: there can be very many.
+        val cut = before.atStartOfDay(zone()).toInstant().toEpochMilli()
+        val passes = if (filter == ResultFilter.ALL) schedules?.scheduleHistoryBefore(cut).orEmpty() else emptyList()
+        return olderRecords(all, passes, query.value, effectiveChoice(category.value, _categories.value), lineages.value, before, zone())
+    }
+
+    /** How many records "Delete older records" would delete for [before]; null when they could not be read. */
+    suspend fun countOlder(before: LocalDate): Int? = try {
+        older(before).count
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.e(TAG, "count of older records failed", e)
+        null
+    }
+
+    /** Delete what [countOlder] counted (matched again now, so a row added or removed meanwhile is right). */
+    suspend fun deleteOlder(before: LocalDate): DeleteOutcome {
+        var removed = false
+        return try {
+            val match = older(before)
+            if (match.historyIds.isNotEmpty()) removed = runs.deleteHistory(match.historyIds) > 0
+            if (match.passIds.isNotEmpty()) schedules?.deleteScheduleHistory(match.passIds)
+            DeleteOutcome.DONE
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "delete of older records failed", e)
+            if (removed) DeleteOutcome.PARTLY_REMOVED else DeleteOutcome.NOTHING_REMOVED
         }
     }
 

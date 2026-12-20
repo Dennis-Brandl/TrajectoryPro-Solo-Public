@@ -204,6 +204,15 @@ class RoomEngineStore(private val db: SoloDatabase) : EngineStore {
         override fun historyById(id: String) = s { dao.historyById(id)?.toRow() }
         override fun historyByInstance(instanceId: String) = s { dao.historyByInstance(instanceId)?.toSummary() }
 
+        override fun deleteHistory(historyId: String): Boolean = s {
+            val instanceId = dao.historyInstanceId(historyId) ?: return@s false
+            dao.deleteHistory(instanceId)
+            dao.deleteStepRuns(instanceId)
+            dao.deleteSignatures(instanceId)
+            dao.deleteControlEvents(instanceId)
+            true
+        }
+
         override fun upsertStepRun(row: StepRunRow) = s { dao.upsertStepRun(StepRunEntity.of(JsonbRows.stepRun(row))) }
         override fun stepRuns(instanceId: String) = s { dao.stepRuns(instanceId).map { it.toRow() } }
 

@@ -71,6 +71,7 @@ class RoomScheduleStore(private val db: SoloDatabase) : ScheduleStore {
         override fun updateItemRun(row: ItemRunRow) = refuse()
         override fun insertEvent(row: ScheduleEventRow) = refuse()
         override fun insertScheduleHistory(row: ScheduleHistoryRow) = refuse()
+        override fun deleteScheduleHistory(id: String): Boolean = refuse()
     }
 
     private class Tx(private val dao: ScheduleDao) : ScheduleTx {
@@ -211,6 +212,8 @@ class RoomScheduleStore(private val db: SoloDatabase) : ScheduleStore {
 
         override fun scheduleHistory(limit: Int) = dao.scheduleHistory(limit).map { it.toRow() }
         override fun scheduleHistory(id: String) = dao.scheduleHistory(id)?.toRow()
+        override fun scheduleHistoryBefore(finishedBefore: Long) = dao.scheduleHistoryBefore(finishedBefore)
+        override fun deleteScheduleHistory(id: String) = dao.deleteScheduleHistory(id) > 0
     }
 
     internal companion object {

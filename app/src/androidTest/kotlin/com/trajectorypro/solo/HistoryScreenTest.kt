@@ -9,7 +9,11 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -485,5 +489,186 @@ class HistoryScreenTest {
         showPass("gone")
         waitFor("pass-error")
         tag("pass-error").assertTextEquals("Could not load the record")
+    }
+
+    // ── delete (design 2026-12-19) ──
+
+    private fun swipeLeft(t: String) = tag(t).performTouchInput { swipeLeft() }
+
+    @Test fun swipeLeftAsksAndCancelKeepsTheRow() {
+        runs.history = listOf(summary("1", "A"), summary("2", "B"))
+        show()
+        waitFor("history:1")
+        swipeLeft("history:1")
+        waitFor("delete-dialog")
+        compose.onNodeWithText("Delete this record? This cannot be undone.").assertIsDisplayed()
+        tag("delete-cancel").performClick()
+        waitGone("delete-dialog")
+        tag("history:1").assertIsDisplayed()
+        assertTrue("nothing deleted", runs.deletedHistory.isEmpty())
+        assertEquals("the swipe did not open the record", null, opened)
+    }
+
+    @Test fun swipeLeftThenDeleteRemovesTheRun() {
+        runs.history = listOf(summary("1", "A"), summary("2", "B"))
+        show()
+        waitFor("history:1")
+        swipeLeft("history:1")
+        waitFor("delete-dialog")
+        tag("delete-confirm").performClick()
+        waitGone("history:1")
+        tag("history:2").assertIsDisplayed()
+        assertEquals(listOf(listOf("1")), runs.deletedHistory.toList())
+        assertTrue(schedules.deletedHistory.isEmpty())
+        assertTrue(!has("delete-dialog") && !has("delete-error"))
+    }
+
+    @Test fun aPassIsDeletedBySwipe() {
+        runs.history = listOf(summary("1", "A"))
+        schedules.history = listOf(pass("p1", at("2026-11-17T10:00:00Z")))
+        show()
+        waitFor("history-pass:p1")
+        swipeLeft("history-pass:p1")
+        waitFor("delete-dialog")
+        tag("delete-confirm").performClick()
+        compose.waitUntil(5_000) { schedules.deletedHistory.isNotEmpty() }
+        runs.emitChange() // the app has one change feed for both gateways (ScheduleGateway.changes = RunGateway.changes); the fakes have two
+        waitGone("history-pass:p1")
+        tag("history:1").assertIsDisplayed()
+        assertEquals(listOf(listOf("p1")), schedules.deletedHistory.toList())
+        assertTrue(runs.deletedHistory.isEmpty())
+    }
+
+    @Test fun aFailedDeleteSaysSoAndKeepsTheRow() {
+        runs.history = listOf(summary("1", "A"))
+        runs.failNextWrite["deleteHistory"] = IllegalStateException("disk")
+        show()
+        waitFor("history:1")
+        swipeLeft("history:1")
+        waitFor("delete-dialog")
+        tag("delete-confirm").performClick()
+        waitFor("delete-error")
+        tag("delete-error").assertTextEquals("Could not delete. Nothing was removed.")
+        tag("delete-error-ok").performClick()
+        waitGone("delete-error")
+        tag("history:1").assertIsDisplayed()
+    }
+
+    @Test fun deleteOlderCountsAndDeletesOnlyTheSearch() {
+        val old = at("2026-10-01T08:00:00Z")
+        runs.history = listOf(summary("new", "Alpha new"), summary("a", "Alpha", finishedAt = old), summary("b", "Beta", finishedAt = old))
+        schedules.history = listOf(pass("p1", old)) // "Morning bake": not in the search
+        show()
+        waitFor("history:a")
+        tag("history-search").performTextInput("alpha")
+        waitGone("history:b")
+        tag("delete-older").performClick()
+        waitFor("older-dialog")
+        tag("older-date").assertTextEquals("18 Oct 2026") // 30 days before 17 Nov 2026
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Delete 1 record finished before 18 Oct 2026? This cannot be undone."), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        tag("older-count").assertTextEquals("Delete 1 record finished before 18 Oct 2026? This cannot be undone.")
+        tag("older-confirm").assertIsEnabled().performClick()
+        waitGone("older-dialog")
+        waitGone("history:a")
+        tag("history:new").assertIsDisplayed()
+        assertEquals(listOf(listOf("a")), runs.deletedHistory.toList())
+        assertTrue("the pass is outside the search", schedules.deletedHistory.all { it.isEmpty() })
+        assertEquals(listOf("new", "b"), runs.history.map { it.id })
+    }
+
+    @Test fun deleteOlderCountsPassesAndRunsPlural() {
+        val old = at("2026-10-01T08:00:00Z")
+        runs.history = listOf(summary("a", "Alpha", finishedAt = old), summary("b", "Beta", finishedAt = old))
+        schedules.history = listOf(pass("p1", old))
+        show()
+        waitFor("history:a")
+        tag("delete-older").performClick()
+        waitFor("older-dialog")
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Delete 3 records finished before 18 Oct 2026? This cannot be undone."), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        tag("older-confirm").performClick()
+        waitGone("older-dialog")
+        assertEquals(listOf(listOf("a", "b")), runs.deletedHistory.toList())
+        assertEquals(listOf(listOf("p1")), schedules.deletedHistory.toList())
+    }
+
+    @Test fun deleteOlderWithNothingDisablesDelete() {
+        runs.history = listOf(summary("1", "A"))
+        show()
+        waitFor("history:1")
+        tag("delete-older").performClick()
+        waitFor("older-dialog")
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("No records finished before 18 Oct 2026 match the current search."), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        tag("older-confirm").assertIsNotEnabled()
+        tag("older-cancel").performClick()
+        waitGone("older-dialog")
+        assertTrue(runs.deletedHistory.isEmpty())
+    }
+
+    @Test fun aFailedReadForDeleteOlderSaysSo() {
+        runs.history = listOf(summary("a", "Alpha", finishedAt = at("2026-10-01T08:00:00Z")))
+        show()
+        waitFor("history:a")
+        tag("delete-older").performClick()
+        waitFor("older-dialog")
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Delete 1 record finished before 18 Oct 2026? This cannot be undone."), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        runs.failure = IllegalStateException("read failed")
+        tag("older-confirm").performClick()
+        waitFor("delete-error")
+        tag("delete-error").assertTextEquals("Could not delete. Nothing was removed.")
+        assertTrue(runs.deletedHistory.isEmpty())
+    }
+
+    @Test fun deleteOlderReachesPastTheNewest500() {
+        val newer = (1..HISTORY_CAP + 1).map { summary("n$it", "N") }
+        runs.history = newer + summary("old", "Old", finishedAt = at("2026-10-01T08:00:00Z"))
+        schedules.history = listOf(pass("p1", at("2026-10-01T08:00:00Z")))
+        show()
+        waitFor("history:n1")
+        tag("delete-older").performClick()
+        waitFor("older-dialog")
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Delete 2 records finished before 18 Oct 2026? This cannot be undone."), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        tag("older-confirm").performClick()
+        waitGone("older-dialog")
+        assertEquals(listOf(listOf("old")), runs.deletedHistory.toList())
+        assertTrue("passes are never all read with their JSON", schedules.historyLimits.none { it > HISTORY_CAP + 1 })
+    }
+
+    @Test fun aScreenReaderDeletesWithTheRowsDeleteAction() {
+        runs.history = listOf(summary("1", "A"))
+        schedules.history = listOf(pass("p1", at("2026-11-17T10:00:00Z")))
+        show()
+        waitFor("history:1")
+        for (rowTag in listOf("history:1", "history-pass:p1")) {
+            // The merged node is what a screen reader focuses.
+            val actions = compose.onNodeWithTag(rowTag).fetchSemanticsNode().config
+                .getOrElse(androidx.compose.ui.semantics.SemanticsActions.CustomActions) { emptyList() }
+            assertEquals("$rowTag has a Delete action", listOf("Delete"), actions.map { it.label })
+            compose.runOnUiThread { actions.single().action() }
+            waitFor("delete-dialog")
+            tag("delete-cancel").performClick()
+            waitGone("delete-dialog")
+        }
+    }
+
+    @Test fun theDialogIsUsableAgainWhenTheScreenIsRestoredDuringADelete() {
+        runs.history = listOf(summary("1", "A"))
+        runs.deleteGate = kotlinx.coroutines.CompletableDeferred()
+        val restore = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
+        restore.setContent {
+            val vm: HistoryViewModel = androidx.lifecycle.viewmodel.compose.viewModel(
+                factory = HistoryViewModel.Factory(runs, FakeLibrary(emptyList()), schedules, clock = { NOW }, zone = { UTC }),
+            )
+            HistoryScreen(vm, onOpen = { opened = it }, onOpenPass = { openedPass = it })
+        }
+        waitFor("history:1")
+        swipeLeft("history:1")
+        waitFor("delete-dialog")
+        tag("delete-confirm").performClick()
+        compose.waitForIdle()
+        restore.emulateSavedInstanceStateRestore() // a rotation while the write waits for the engine
+        waitFor("delete-dialog")
+        tag("delete-cancel").assertIsEnabled().performClick()
+        waitGone("delete-dialog")
+        runs.deleteGate?.complete(Unit)
     }
 }

@@ -130,6 +130,23 @@ class FakeScheduleGateway(@Volatile var zone: ZoneId = ZoneId.of("UTC")) : Sched
         return history.take(limit)
     }
     override suspend fun scheduleHistoryDetail(id: String): ScheduleHistoryRow? { check(); return historyDetails[id] }
+    override suspend fun scheduleHistoryBefore(finishedBefore: Long): List<com.trajectorypro.solo.scheduling.store.ScheduleHistoryBrief> {
+        check()
+        historyFailure?.let { throw it }
+        return history.filter { it.finishedAt < finishedBefore }
+            .map { com.trajectorypro.solo.scheduling.store.ScheduleHistoryBrief(it.id, it.label, it.scheduleName, it.finishedAt) }
+    }
+
+    /** Each [deleteScheduleHistory] call's ids; the passes leave [history] and a change is emitted. */
+    val deletedHistory = java.util.concurrent.CopyOnWriteArrayList<List<String>>()
+    override suspend fun deleteScheduleHistory(ids: Collection<String>): Int {
+        check(); failWrite("deleteScheduleHistory")
+        deletedHistory += ids.toList()
+        val before = history.size
+        history = history.filter { it.id !in ids }
+        emitChange()
+        return before - history.size
+    }
     override fun zone(): ZoneId = zone
 
     companion object {

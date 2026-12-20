@@ -86,6 +86,10 @@ interface ScheduleTx {
     /** finishedAt descending (ties in insert order), at most [limit]. */
     fun scheduleHistory(limit: Int): List<ScheduleHistoryRow>
     fun scheduleHistory(id: String): ScheduleHistoryRow?
+    /** Every pass with finishedAt < [finishedBefore], in no promised order; never reads the workflows JSON. */
+    fun scheduleHistoryBefore(finishedBefore: Long): List<ScheduleHistoryBrief>
+    /** Delete the pass [id]; false when there is none. Its occurrence stays marked as recorded, so it is not written again. */
+    fun deleteScheduleHistory(id: String): Boolean
 }
 
 /** Master names are unique and ordered under SQLite `COLLATE NOCASE`: only A-Z fold to a-z, so A-umlaut and a-umlaut differ. */
@@ -157,6 +161,7 @@ class InMemoryScheduleStore : ScheduleStore {
         override fun updateItemRun(row: ItemRunRow) = refuse()
         override fun insertEvent(row: ScheduleEventRow) = refuse()
         override fun insertScheduleHistory(row: ScheduleHistoryRow) = refuse()
+        override fun deleteScheduleHistory(id: String): Boolean = refuse()
     }
 
     private class Tx(val t: Tables) : ScheduleTx {
@@ -319,5 +324,10 @@ class InMemoryScheduleStore : ScheduleStore {
         override fun scheduleHistory(limit: Int) = t.history.values.sortedByDescending { it.finishedAt }.take(limit)
 
         override fun scheduleHistory(id: String) = t.history[id]
+
+        override fun scheduleHistoryBefore(finishedBefore: Long) =
+            t.history.values.filter { it.finishedAt < finishedBefore }.map { ScheduleHistoryBrief(it.id, it.label, it.scheduleName, it.finishedAt) }
+
+        override fun deleteScheduleHistory(id: String) = t.history.remove(id) != null
     }
 }

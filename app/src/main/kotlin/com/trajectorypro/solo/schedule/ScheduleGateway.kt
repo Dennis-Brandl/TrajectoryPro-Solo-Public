@@ -26,6 +26,7 @@ import com.trajectorypro.solo.scheduling.ports.ScheduleCatalog
 import com.trajectorypro.solo.scheduling.store.MasterChangeRow
 import com.trajectorypro.solo.scheduling.store.RuntimeScheduleRow
 import com.trajectorypro.solo.scheduling.store.RuntimeScheduleStatus
+import com.trajectorypro.solo.scheduling.store.ScheduleHistoryBrief
 import com.trajectorypro.solo.scheduling.store.ScheduleHistoryRow
 import com.trajectorypro.solo.scheduling.store.ScheduleTx
 import com.trajectorypro.solo.scheduling.views.RuntimeScheduleDetail
@@ -34,6 +35,7 @@ import com.trajectorypro.solo.scheduling.views.ScheduleHistorySummary
 import com.trajectorypro.solo.scheduling.views.getRuntimeSchedule
 import com.trajectorypro.solo.scheduling.views.listRuntimeSchedules
 import com.trajectorypro.solo.scheduling.views.scheduleHistorySummaries
+import com.trajectorypro.solo.scheduling.views.deleteScheduleHistories
 import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -72,6 +74,10 @@ interface ScheduleGateway {
     /** The newest [limit] passes, newest finished first. */
     suspend fun scheduleHistory(limit: Int): List<ScheduleHistorySummary>
     suspend fun scheduleHistoryDetail(id: String): ScheduleHistoryRow?
+    /** Every pass that finished before [finishedBefore] (epoch ms), as History's search needs it. */
+    suspend fun scheduleHistoryBefore(finishedBefore: Long): List<ScheduleHistoryBrief>
+    /** Delete these passes from History; unknown ids are ignored. Returns how many were deleted. */
+    suspend fun deleteScheduleHistory(ids: Collection<String>): Int
     /** The phone's zone the scheduler computes in (S2). */
     fun zone(): ZoneId
 }
@@ -142,6 +148,11 @@ class RuntimeScheduleGateway(
     override suspend fun needsAttentionCount(): Int = runtime.scheduleRead { needsAttentionCountTx() }
     override suspend fun scheduleHistory(limit: Int): List<ScheduleHistorySummary> = runtime.scheduleRead { scheduleHistorySummaries(limit) }
     override suspend fun scheduleHistoryDetail(id: String): ScheduleHistoryRow? = runtime.scheduleRead { scheduleHistoryDetailTx(id) }
+
+    override suspend fun scheduleHistoryBefore(finishedBefore: Long): List<ScheduleHistoryBrief> =
+        runtime.scheduleRead { scheduleHistoryBefore(finishedBefore) }
+
+    override suspend fun deleteScheduleHistory(ids: Collection<String>): Int = runtime.scheduleWrite { deleteScheduleHistories(ids) }
 
     override fun zone(): ZoneId = runtime.zone()
 

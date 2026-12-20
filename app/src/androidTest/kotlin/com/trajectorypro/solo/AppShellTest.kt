@@ -94,11 +94,24 @@ class AppShellTest {
         compose.onNodeWithTag("empty").assertIsDisplayed()
     }
 
+    /** The app's icon sits left of the title on every tab. */
+    @Test fun theAppIconSitsLeftOfEachTabTitle() {
+        show()
+        for ((tab, title) in listOf("running" to "Running", "history" to "History", "available" to "Available")) {
+            compose.onNodeWithTag("tab:$tab").performClick()
+            compose.onNodeWithTag("title", useUnmergedTree = true).assertTextEquals(title)
+            val icon = compose.onNodeWithTag("title-icon", useUnmergedTree = true).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            val text = compose.onNodeWithTag("title", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            assertTrue("icon left of the title on $tab", icon.right <= text.left)
+        }
+    }
+
     /** Home's top bar: ? opens Help, ⓘ opens About (version, copyright, licence); Back returns to Home. */
     @Test fun helpAndAboutOpenFromHome() {
         show()
         compose.onNodeWithContentDescription("Help").performClick()
         compose.onNodeWithTag("screen:help").assertIsDisplayed()
+        compose.onNodeWithTag("page-icon", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithText("Loading new workflows").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("TrajectoryPro Mission Designer", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("github.com/Dennis-Brandl/TrajectoryPro-Public", substring = true).performScrollTo().assertIsDisplayed()
@@ -109,6 +122,7 @@ class AppShellTest {
 
         compose.onNodeWithContentDescription("About").performClick()
         compose.onNodeWithTag("screen:about").assertIsDisplayed()
+        compose.onNodeWithTag("page-icon", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag("about-version").assertTextEquals("Version ${BuildConfig.VERSION_NAME}")
         compose.onNodeWithTag("about-copyright").assertTextEquals("Copyright © 2026 Dennis L. Brandl")
         compose.onNodeWithTag("about-license").assertTextContains("Apache License, Version 2.0", substring = true)

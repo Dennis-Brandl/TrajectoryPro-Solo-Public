@@ -112,7 +112,22 @@ interface StoreDao {
     @Query("SELECT $HISTORY_SUMMARY_COLUMNS FROM runtime_history WHERE instance_id = :instanceId")
     fun historyByInstance(instanceId: String): HistorySummaryView?
 
+    @Query("SELECT instance_id FROM runtime_history WHERE history_id = :id LIMIT 1")
+    fun historyInstanceId(id: String): String?
+
+    @Query("DELETE FROM runtime_history WHERE instance_id = :instanceId")
+    fun deleteHistory(instanceId: String)
+
     // ── step_run / step_signature / runtime_control_event ──
+
+    @Query("DELETE FROM step_run WHERE instance_id = :instanceId")
+    fun deleteStepRuns(instanceId: String)
+
+    @Query("DELETE FROM step_signature WHERE instance_id = :instanceId")
+    fun deleteSignatures(instanceId: String)
+
+    @Query("DELETE FROM runtime_control_event WHERE instance_id = :instanceId")
+    fun deleteControlEvents(instanceId: String)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun upsertStepRun(e: StepRunEntity)

@@ -1,5 +1,6 @@
 package com.trajectorypro.solo.data.schedule
 
+import com.trajectorypro.solo.scheduling.store.ScheduleHistoryBrief
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
@@ -179,4 +180,10 @@ interface ScheduleDao {
 
     @Query("SELECT * FROM schedule_history WHERE id = :id")
     fun scheduleHistory(id: String): ScheduleHistoryEntity?
+
+    @Query("SELECT id, label, schedule_name AS scheduleName, finished_at AS finishedAt FROM schedule_history WHERE finished_at < :finishedBefore")
+    fun scheduleHistoryBefore(finishedBefore: Long): List<ScheduleHistoryBrief>
+
+    @Query("DELETE FROM schedule_history WHERE id = :id")
+    fun deleteScheduleHistory(id: String): Int
 }

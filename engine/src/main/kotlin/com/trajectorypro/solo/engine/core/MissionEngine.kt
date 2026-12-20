@@ -370,6 +370,12 @@ class MissionEngine(
     /** The full record of the history row whose own id is [historyId] (not the instance id); null when absent. */
     fun historyRecord(historyId: String): HistoryRecord? = store.read { readHistoryRecord(this, historyId) }
 
+    /**
+     * Delete the history records whose own ids are in [historyIds] (see [StoreTx.deleteHistory]), in one transaction;
+     * ids with no record are ignored. Returns how many records were deleted. Running workflows are not touched.
+     */
+    fun deleteHistory(historyIds: Collection<String>): Int = store.transaction { historyIds.count { deleteHistory(it) } }
+
     /** The history summary of [instanceId]; null while it runs (or when it never ended). */
     fun historyOfInstance(instanceId: String): HistorySummary? = store.read { historyByInstance(instanceId) }
 

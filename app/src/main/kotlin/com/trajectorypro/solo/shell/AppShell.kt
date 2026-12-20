@@ -1,6 +1,10 @@
 package com.trajectorypro.solo.shell
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -37,7 +41,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -239,7 +245,17 @@ fun AppShell(
                 topBar = {
                     if (isTab) Column {
                         TopAppBar(
-                            title = { Text(tabs.first { it.route == route }.label, Modifier.testTag("title")) },
+                            title = {
+                                // The app's icon (the launcher's shield) left of the tab's name; the name says where you are.
+                                // The picture has its own white backdrop, so it gets the launcher's rounded corners.
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Image(
+                                        painterResource(R.drawable.ic_launcher_image), contentDescription = null,
+                                        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(6.dp)).testTag("title-icon"),
+                                    )
+                                    Text(tabs.first { it.route == route }.label, Modifier.testTag("title"))
+                                }
+                            },
                             actions = {
                                 if (route == Routes.SCHEDULES) {
                                     IconButton(
