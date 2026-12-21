@@ -88,6 +88,8 @@ class RuntimeRunGateway(private val runtime: EngineRuntime) : RunGateway {
 
     override suspend fun registry(): EnvResourceRegistry = runtime.read { resourceRegistry() }
 
+    override suspend fun runResources() = runtime.read { runResources() }
+
     override suspend fun registryVerb(verb: RegistryVerb): Result<ResourceVerbResult> = runtime.write {
         try {
             Result.success(
@@ -98,6 +100,9 @@ class RuntimeRunGateway(private val runtime: EngineRuntime) : RunGateway {
                     is RegistryVerb.ClearSync -> clearSync(verb.key, actor = ACTOR)
                     is RegistryVerb.ReleaseUntracked -> releaseUntracked(verb.key, verb.amount, verb.poolName, actor = ACTOR)
                     is RegistryVerb.SetCapacity -> setResourceCapacity(verb.key, verb.useLimit, verb.names, actor = ACTOR)
+                    is RegistryVerb.SetValue -> setEnvironmentValue(verb.envOid, verb.property, verb.entry, verb.value, actor = ACTOR)
+                    is RegistryVerb.OfRun ->
+                        runResourceVerb(verb.instanceId, verb.key, verb.verb, verb.amount, verb.poolName, verb.waiterStepOid, actor = ACTOR)
                 },
             )
         } catch (e: ResourceVerbException) {

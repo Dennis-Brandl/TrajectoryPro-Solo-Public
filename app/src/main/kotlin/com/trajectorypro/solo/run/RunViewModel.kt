@@ -188,7 +188,12 @@ class RunViewModel(
         // Nothing to do here and nothing timed: name the resources the run is queued for, if any.
         val waits = if (screen == RunUi.Working) orLogged(TAG, "resource waits read failed", emptyList()) { gateway.resourceWaits(id) } else emptyList()
         if (id != instanceId) return requestReload()
-        val places = waitingInOrder(runs, null, id, answered)
+        // Queued for a resource, the run on screen says Waiting; the list alone cannot tell (no read per other run).
+        val places = waitingInOrder(runs, null, id, answered).map {
+            if (waits.isNotEmpty() && it.instanceId == id && it.stepRowId == null && it.stepName == RunCopy.SWITCH_WORKING) {
+                it.copy(stepName = RunCopy.SWITCH_WAITING)
+            } else it
+        }
         val (previous, next) = swipeNeighbours(places, id, null)
         _places.value = SwitchPlaces(places, previous, next)
         _ui.value = if (waits.isNotEmpty()) RunUi.ResourceWait(waits) else screen
@@ -441,6 +446,11 @@ class RunViewModel(
         answeredAt = SystemClock.uptimeMillis()
         if (slot === s) {
             dropSlot()
+            // The switcher stays through the gap before the next read.
+            val shown = _ui.value as? RunUi.Step
+            _places.value = if (shown != null && shown.view.activation == s.activation) {
+                placesAfterAnswer(shown.waiting, s.activation.instanceId, s.activation.stepRowId)
+            } else SwitchPlaces()
             _ui.value = RunUi.Working
         } else if (slot != null) {
             armGuard() // the next form was already read while this answer was in flight: guard it from now
@@ -531,11 +541,12 @@ class RunViewModel(
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun diagramFlow(read: suspend (instanceId: String) -> com.trajectorypro.solo.engine.core.WorkflowDiagram?): Flow<DiagramLoad> {
         val id = instanceId
+        // A diagram that was read stays up when a later read finds none (the run is ending: the screen closes it).
+        var last: DiagramLoad? = null
         return gateway.changes.onStart { emit(Unit) }
             .mapLatest<Unit, DiagramLoad> {
-                orLogged(TAG, "diagram failed", DiagramLoad.Unavailable) {
-                    read(id)?.let { DiagramLoad.Loaded(it) } ?: DiagramLoad.Unavailable
-                }
+                val read = orLogged(TAG, "diagram failed", null) { read(id)?.let { DiagramLoad.Loaded(it) } }
+                (read ?: last ?: DiagramLoad.Unavailable).also { if (read != null) last = read }
             }
             .catch { e -> if (e is CancellationException) throw e; Log.e(TAG, "change feed failed", e); emit(DiagramLoad.Unavailable) }
             .onStart { emit(DiagramLoad.Loading) }
@@ -550,8 +561,7 @@ class RunViewModel(
      * the source of the run.
      */
     fun select(stepRowId: String) {
-        val known = (_ui.value as? RunUi.Step)?.others ?: _places.value.waiting
-        val target = known.firstOrNull { it.stepRowId == stepRowId }
+        val target = (_ui.value as? RunUi.Step)?.others?.firstOrNull { it.stepRowId == stepRowId }
         if (target != null && target.instanceId != instanceId) return
         requested = stepRowId
         preferNewest = false

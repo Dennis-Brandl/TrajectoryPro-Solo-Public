@@ -72,9 +72,15 @@ fun gateTimerText(remainingMs: Long): String {
 
 private const val TICK_MS = 1_000L
 
-/** The run's timed gates and repeating scripts (P15), each with `Continue now` and an optional reason. */
+/**
+ * The run's timed gates and repeating scripts (P15), each with `Continue now` and an optional reason.
+ */
 @Composable
-internal fun WaitingState(steps: List<ActiveStep>, onContinue: (stepRowId: String, reason: String) -> Unit) {
+internal fun WaitingState(
+    steps: List<ActiveStep>,
+    onAsking: (Boolean) -> Unit = {},
+    onContinue: (stepRowId: String, reason: String) -> Unit,
+) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -84,6 +90,9 @@ internal fun WaitingState(steps: List<ActiveStep>, onContinue: (stepRowId: Strin
     }
     // The step whose reason is open, kept across rotation.
     var asking by rememberSaveable { mutableStateOf<String?>(null) }
+    // [onAsking]: a reason is open on a step that still waits (the screen holds its swipe and its pull meanwhile).
+    val open = asking != null && steps.any { it.stepRowId == asking }
+    LaunchedEffect(open) { onAsking(open) }
     LazyColumn(
         Modifier.fillMaxSize().testTag("run-waiting"),
         contentPadding = PaddingValues(16.dp),

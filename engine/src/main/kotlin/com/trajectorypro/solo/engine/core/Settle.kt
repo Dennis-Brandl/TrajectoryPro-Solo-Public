@@ -88,6 +88,7 @@ internal fun settleTerminal(
         queueLiveCleanupActions(root)
     }
 
+    flushSharedValues(root)
     settleEnvTierAtTerminal(root)
 
     root.recordFailedActiveRuns(null, "cancelled")

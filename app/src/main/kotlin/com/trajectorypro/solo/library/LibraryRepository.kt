@@ -77,6 +77,7 @@ class LibraryRepository(
         },
         clock = clock,
         scheduled = { masterId -> runtime.scheduleRead { liveScheduleUsing(masterId) } },
+        workflowEnvs = { key, oids -> runtime.write { recordWorkflowEnvironments(key.oid, key.version, key.state, oids) } },
     )
 
     /** Completes (never fails) once the start-up sweep of orphaned and staged blobs is done. */

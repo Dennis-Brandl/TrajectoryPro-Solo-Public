@@ -32,6 +32,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * Imports environment definitions into the engine (L8); returns one result per input, in order.
@@ -39,6 +40,16 @@ import kotlinx.serialization.json.JsonObject
  */
 fun interface EnvironmentPort {
     suspend fun import(envs: List<JsonObject>): List<EnvImportResult>
+}
+
+/**
+ * Told, for each workflow version a load stored, the oids of the environments that came with it (inline ones and
+ * those from the package's environment files, in order). The stored workflow keeps only the inline ones, so this is
+ * how the engine knows which environments' value properties a run of that version sees. The key is `runKeyOf` of
+ * the stored workflow: what the engine stores on a run of it.
+ */
+fun interface WorkflowEnvironmentsPort {
+    suspend fun record(key: EntryKey, envOids: List<String>)
 }
 
 /** Live (non-terminal) run counts keyed by `runKeyOf` of the run's spec (engine row master oid/version/state). */
@@ -79,6 +90,7 @@ class ImportService(
     private val limits: ZipLimits = ZipLimits(),
     /** Where blocking store, blob and parse work runs. */
     private val io: CoroutineContext = Dispatchers.IO,
+    private val workflowEnvs: WorkflowEnvironmentsPort = WorkflowEnvironmentsPort { _, _ -> },
 ) {
     private val writeLock = Mutex()
 
@@ -209,7 +221,8 @@ class ImportService(
      * run) that changed since [plan] is honoured. Written: every [Decision.New], and every
      * [Decision.ReplaceOffered] whose key is in [replace] and still has no live runs.
      *
-     * Order: environments of every workflow that will be written are imported first, in ONE
+     * Order: environments of every workflow that will be written, and of every one that is already stored unchanged
+     * (so loading a file again brings in what an older app version did not keep), are imported first, in ONE
      * [EnvironmentPort.import] call (deduplicated by canonical JSON), before any library transaction
      * (L8; a later library failure leaves them imported, which is harmless). Then, per workflow, its
      * image blobs are committed and ONE store transaction writes the row, its images and, for a new
@@ -231,6 +244,7 @@ class ImportService(
         val liveKeys = live.liveRunKeys()
         val out = arrayOfNulls<SummaryItem>(plan.items.size)
         val writes = ArrayList<Write>()
+        val identical = ArrayList<ParsedWorkflow>() // already stored, unchanged: their environments are still (re)loaded
         val selected = HashMap<EntryKey, String>() // key -> content hash of the item written for it
         plan.items.forEachIndexed { i, item ->
             val hash = item.contentHash
@@ -246,7 +260,10 @@ class ImportService(
             val stored = store.transaction { byKey(key) }
             when (val d = decide(stored, hash, liveKeys)) {
                 Decision.New -> { writes += Write(i, item, null); selected[key] = hash }
-                Decision.Identical -> out[i] = summary(item, ImportStatus.ALREADY_PRESENT, Messages.IDENTICAL)
+                Decision.Identical -> {
+                    out[i] = summary(item, ImportStatus.ALREADY_PRESENT, Messages.IDENTICAL)
+                    item.workflow?.let { identical += it }
+                }
                 is Decision.ReplaceOffered -> when {
                     d.liveRuns > 0 -> out[i] = summary(item, ImportStatus.REFUSED, Messages.replaceBlocked(d.liveRuns))
                     key in replace -> { writes += Write(i, item, stored); selected[key] = hash }
@@ -256,7 +273,8 @@ class ImportService(
             }
         }
 
-        val envResults = importEnvironments(writes)
+        val envResults = importEnvironments(writes.map { it.item.workflow!! } + identical)
+        if (envResults != null) for (wf in identical) recordEnvironments(wf)
         for (w in writes) {
             val wf = w.item.workflow!!
             val results = envResults?.let { r -> wf.environments.map { r.getValue(canonicalJson(it)) } }
@@ -266,6 +284,7 @@ class ImportService(
             out[w.index] = try {
                 for (b in wf.images.values) { blobs.commit(b); committed += b }
                 writeRow(w, categories)
+                recordEnvironments(wf)
                 summary(w.item, if (w.existing == null) ImportStatus.LOADED else ImportStatus.REPLACED, null).copy(
                     envWarnings = results.orEmpty().flatMap { it.warnings },
                     envConflicts = results.orEmpty().flatMap { it.conflicts },
@@ -279,10 +298,23 @@ class ImportService(
         return ImportSummary(out.map { it!! })
     }
 
+    /** Best effort: the workflow is stored either way, and a failure only leaves its run with the inline environments. */
+    private suspend fun recordEnvironments(wf: ParsedWorkflow) {
+        val key = runKeyOf(wf.root) // the identity the engine gives a run of it, not the library key
+        val oids = wf.environments.mapNotNull { (it["oid"] as? JsonPrimitive)?.takeIf { p -> p.isString }?.content }.distinct()
+        try {
+            workflowEnvs.record(key, oids)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // nothing to undo
+        }
+    }
+
     /** Canonical env JSON -> result, or null when the port failed (those workflows are FAILED, nothing else is). */
-    private suspend fun importEnvironments(writes: List<Write>): Map<String, EnvImportResult>? {
+    private suspend fun importEnvironments(workflows: List<ParsedWorkflow>): Map<String, EnvImportResult>? {
         val unique = LinkedHashMap<String, JsonObject>()
-        for (w in writes) for (e in w.item.workflow!!.environments) unique.putIfAbsent(canonicalJson(e), e)
+        for (wf in workflows) for (e in wf.environments) unique.putIfAbsent(canonicalJson(e), e)
         if (unique.isEmpty()) return emptyMap()
         return try {
             val results = envs.import(unique.values.toList())

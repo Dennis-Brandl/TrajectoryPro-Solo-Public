@@ -13,6 +13,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.trajectorypro.solo.library.LibraryGateway
 import com.trajectorypro.solo.library.store.Category
 import com.trajectorypro.solo.library.store.CategoryNameException
 import com.trajectorypro.solo.library.store.MAX_CATEGORY_NAME
@@ -159,6 +162,34 @@ fun CategoriesDialog(
                 ) { Text("Delete") }
             },
             dismissButton = { TextButton(onClick = { deletingId = null }) { Text("Cancel") } },
+        )
+    }
+}
+
+/**
+ * [CategoriesDialog] on its own, for a screen that does not otherwise hold the category list (Settings):
+ * it reads the categories from [gateway], reads them again after every change, and reports a failed
+ * read ([LOAD_ERROR]) or delete ([SAVE_ERROR]) in a dialog of its own.
+ */
+@Composable
+fun CategoriesManager(gateway: LibraryGateway, onDismiss: () -> Unit) {
+    var rev by remember { mutableIntStateOf(0) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+    val categories by produceState(emptyList<Category>(), gateway, rev) {
+        guarded(onError = { errorMessage = LOAD_ERROR }) { value = gateway.categories() }
+    }
+    CategoriesDialog(
+        categories = categories,
+        onCreate = { gateway.createCategory(it); rev++ },
+        onRename = { id, name -> gateway.renameCategory(id, name); rev++ },
+        onDelete = { id -> guarded(onError = { errorMessage = SAVE_ERROR }) { gateway.deleteCategory(id); rev++ } },
+        onDismiss = onDismiss,
+    )
+    errorMessage?.let { msg ->
+        AlertDialog(
+            onDismissRequest = { errorMessage = null },
+            text = { Text(msg) },
+            confirmButton = { TextButton(onClick = { errorMessage = null }) { Text("OK") } },
         )
     }
 }

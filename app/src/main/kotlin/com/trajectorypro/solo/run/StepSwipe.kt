@@ -18,7 +18,8 @@ import kotlinx.coroutines.launch
 private val SWIPE_DISTANCE = 96.dp
 
 /**
- * Swipe between waiting steps (phone pass): a drag left opens [next], a drag right opens [previous], like the tabs.
+ * Swipe between waiting steps and running workflows (phone pass): a drag left opens [next], a drag right opens
+ * [previous], like the tabs.
  * The content follows the finger (half the distance; a fifth towards a side with no step) and springs back. A drag
  * that is mostly vertical is the form's scroll, never this. Off while [enabled] is false.
  */

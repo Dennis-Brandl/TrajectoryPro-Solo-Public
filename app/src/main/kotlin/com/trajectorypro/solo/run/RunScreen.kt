@@ -152,12 +152,18 @@ fun RunScreen(
                     }
                     // Pull down for the diagram, as on a form: the waiting list scrolls, the centred messages are dragged.
                     val pull = rememberPullToDiagram { diagram = true }
+                    // A Continue-now reason is open: no swipe and no pull, so what was typed cannot be lost to one.
+                    var reasonOpen by remember { mutableStateOf(false) }
+                    if (u !is RunUi.Waiting) reasonOpen = false
+                    // A pull left half done when the screen under it changed is over.
+                    LaunchedEffect(u is RunUi.Waiting, live, reasonOpen) { pull.cancel() }
                     val pullable = when {
+                        reasonOpen -> Modifier
                         u is RunUi.Waiting -> Modifier.nestedScroll(pull.connection)
                         live -> Modifier.pullToDiagramDrag(pull)
                         else -> Modifier
                     }
-                    val swipeable = if (live) Modifier.testTag("state-swipe").stepSwipe(places.previous, places.next, true, open) else Modifier
+                    val swipeable = if (live) Modifier.testTag("state-swipe").stepSwipe(places.previous, places.next, !reasonOpen, open) else Modifier
                     Box(Modifier.weight(1f).fillMaxWidth().then(swipeable).then(pullable)) {
                         when (u) {
                             RunUi.Loading -> StateMessage(RunCopy.LOADING, "run-loading")
@@ -165,7 +171,7 @@ fun RunScreen(
                             RunUi.Working -> StateMessage(RunCopy.WORKING, "run-working")
                             is RunUi.ResourceWait -> StateMessage(RunCopy.waitingFor(u.resources), "run-resource-wait")
                             RunUi.Gone -> StateMessage(RunCopy.GONE, "run-gone")
-                            is RunUi.Waiting -> WaitingState(u.steps) { row, reason -> vm.continueNow(row, reason) }
+                            is RunUi.Waiting -> WaitingState(u.steps, onAsking = { reasonOpen = it }) { row, reason -> vm.continueNow(row, reason) }
                             is RunUi.Finished -> FinishedState(u, onHistory)
                             is RunUi.Step -> Unit
                         }

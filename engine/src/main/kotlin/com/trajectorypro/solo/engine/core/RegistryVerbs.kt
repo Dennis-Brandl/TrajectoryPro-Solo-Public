@@ -7,9 +7,11 @@ import com.trajectorypro.solo.engine.store.EnvHolderRow
 import com.trajectorypro.solo.engine.store.EnvRegistryLogEntry
 import com.trajectorypro.solo.engine.store.EnvResourceRegistry
 import com.trajectorypro.solo.engine.store.EnvResourceRow
+import com.trajectorypro.solo.engine.store.EnvValueRow
 import com.trajectorypro.solo.engine.store.EnvWaiterRow
 import com.trajectorypro.solo.engine.store.StoreTx
 import com.trajectorypro.solo.engine.store.TraceRow
+import com.trajectorypro.solo.engine.store.workflowEnvKey
 
 // Port of core/registry-verbs.ts (the operator verbs' pure core, D.4.5) and the work-center half
 // of core/operator-verbs.ts (lock one resource, hydrate, apply, write back as the operator), plus
@@ -315,8 +317,53 @@ internal fun importEnvironment(tx: StoreTx, env: EnvironmentSpecification, now: 
             )
         }
     }
-    val def = EnvDefinition(env.oid, env.localId, env.version, now, (env.resourcePropertySpecifications ?: emptyList()).map { it.raw })
-    reg = reg.copy(resources = resources, definitions = reg.definitions + (env.oid to def))
+    val def = EnvDefinition(
+        env.oid, env.localId, env.version, now, (env.resourcePropertySpecifications ?: emptyList()).map { it.raw },
+        valueProperties = (env.valuePropertySpecifications ?: emptyList()).map { it.raw },
+        actionProperties = (env.actionPropertySpecifications ?: emptyList()).map { it.raw },
+        propertiesLoaded = true,
+    )
+    reg = reg.copy(resources = resources, definitions = reg.definitions + (env.oid to def), values = seedValues(reg.values, env, warnings))
     tx.saveEnvResources(reg)
     return EnvImportResult(warnings, conflicts)
+}
+
+/** Longest value-property or entry name loaded (the limit resource names already have on Solo). */
+const val MAX_VALUE_NAME_LENGTH = 255
+
+/**
+ * work-center-runtime.ts `materializeEnvironmentRegistry`, value-property part: an entry that has no row yet is
+ * added with its loaded value; an existing row is left alone, so a load never resets a value a workflow or the
+ * user changed. `Description` is seeded like any other entry, and a property without entries adds nothing. (The
+ * reference's malformed-`entries` warnings have no counterpart: such a file does not decode on Solo.)
+ */
+private fun seedValues(current: List<EnvValueRow>, env: EnvironmentSpecification, warnings: MutableList<String>): List<EnvValueRow> {
+    val out = ArrayList(current)
+    val have = current.filter { it.envOid == env.oid }.mapTo(HashSet()) { it.propertyName to it.entryName }
+    for (p in env.valuePropertySpecifications ?: emptyList()) {
+        if (p.name.length > MAX_VALUE_NAME_LENGTH) {
+            warnings.add("Value property was not loaded: name exceeds $MAX_VALUE_NAME_LENGTH characters.")
+            continue
+        }
+        for (e in p.entries) {
+            if (e.name.length > MAX_VALUE_NAME_LENGTH) {
+                warnings.add("Value property \"${p.name}\" entry was not loaded: name exceeds $MAX_VALUE_NAME_LENGTH characters.")
+                continue
+            }
+            if ((p.name to e.name) in have) continue
+            if (e.value.length > MAX_STORED_VALUE_LENGTH) {
+                warnings.add("Value property \"${p.name}\" entry \"${e.name}\" was not loaded: value exceeds $MAX_STORED_VALUE_LENGTH characters.")
+                continue
+            }
+            have.add(p.name to e.name)
+            out.add(EnvValueRow(env.oid, p.name, e.name, e.value))
+        }
+    }
+    return out
+}
+
+/** [MissionEngine.recordWorkflowEnvironments]. */
+internal fun recordWorkflowEnvs(tx: StoreTx, masterOid: String, version: String, state: String, envOids: List<String>) {
+    val reg = tx.envResources()
+    tx.saveEnvResources(reg.copy(workflowEnvs = reg.workflowEnvs + (workflowEnvKey(masterOid, version, state) to envOids.distinct())))
 }

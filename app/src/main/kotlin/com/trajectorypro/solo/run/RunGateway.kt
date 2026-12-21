@@ -59,6 +59,9 @@ interface RunGateway {
 
     suspend fun registry(): EnvResourceRegistry
 
+    /** Every unfinished run's workflow-level resources (the Environments screen's Running workflows group). */
+    suspend fun runResources(): List<com.trajectorypro.solo.engine.core.RunResources> = emptyList()
+
     /** One Resources verb; the engine's `ResourceVerbException` comes back as [Result.failure]. */
     suspend fun registryVerb(verb: RegistryVerb): Result<ResourceVerbResult>
 }
@@ -69,7 +72,7 @@ data class StartResult(val instanceId: String, val runtimeLabel: String)
 /** The run-level controls. [STOP_NOW] / [ABORT_NOW] skip the cleanup ("Stop now" / "Abort now"). Only Stop and Abort take a reason. */
 enum class ControlVerb { PAUSE, RESUME, STOP, ABORT, STOP_NOW, ABORT_NOW }
 
-/** The Resources verbs (D.4.5). */
+/** The Environments screen's verbs (D.4.5, and the value change). */
 sealed class RegistryVerb {
     abstract val key: String
 
@@ -81,4 +84,17 @@ sealed class RegistryVerb {
     data class ReleaseUntracked(override val key: String, val amount: Int?, val poolName: String?) : RegistryVerb()
     /** Reference `set-capacity`: new shares or count ([useLimit]) or names ([names]); the new room goes to waiting runs. */
     data class SetCapacity(override val key: String, val useLimit: Int?, val names: List<String>?) : RegistryVerb()
+    /** Change one live value of an environment value property ([property].[entry] of environment [envOid]). */
+    data class SetValue(val envOid: String, val property: String, val entry: String, val value: String) : RegistryVerb() {
+        override val key: String get() = "$envOid:$property.$entry"
+    }
+    /**
+     * A workflow-level resource [key] of the ONE run [instanceId]. [verb]: `release` (one unit, [amount] units of a
+     * countable resource, or the held [poolName] of a named pool), `reset`, `clear-sync`, or `cancel-waiter` for the
+     * queued step [waiterStepOid] (shown as [stepName]).
+     */
+    data class OfRun(
+        val instanceId: String, override val key: String, val verb: String,
+        val amount: Int? = null, val poolName: String? = null, val waiterStepOid: String? = null, val stepName: String? = null,
+    ) : RegistryVerb()
 }

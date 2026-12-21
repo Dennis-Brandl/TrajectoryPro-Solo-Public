@@ -36,9 +36,10 @@ internal const val RUN_ENTRY = "run"
 fun switchLabel(t: SwitchTarget): String = "${t.stepName} · ${t.runtimeLabel}"
 
 /**
- * The waiting-step switcher (second phone pass): always the step on screen, `‹` and `›` either side for the step
- * before and after it in [waiting] (wrapping round, the same as a swipe), and `n of m`. A tap on the middle lists
- * every waiting step to jump to one. Draws nothing while this is the only waiting step.
+ * The switcher (second phone pass): always the place on screen (a waiting step, or a run with none: [stepRowId]
+ * null), `‹` and `›` either side for the place before and after it in [waiting] (wrapping round, the same as a
+ * swipe), and `n of m`. A tap on the middle lists every place to jump to one. Draws nothing while this is the only
+ * place.
  *
  * [onSelect] decides what an entry does: a step of the same run is selected in place, another run's is navigated to
  * (Task 7 ruling — the route stays the source of the run).

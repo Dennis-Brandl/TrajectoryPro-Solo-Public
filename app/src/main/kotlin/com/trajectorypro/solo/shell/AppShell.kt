@@ -479,7 +479,7 @@ private fun Graph(
             val store = settingsStore ?: remember(context) { SettingsStore(context) }
             val status = device ?: remember(context) { AndroidDeviceStatus(context) }
             val vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory(store, status))
-            SettingsScreen(vm, onResources = { nav.navigate(Routes.RESOURCES) }, onBack = { nav.popBackStack() })
+            SettingsScreen(vm, onResources = { nav.navigate(Routes.RESOURCES) }, onBack = { nav.popBackStack() }, library = library)
         }
         composable(Routes.HELP) { HelpScreen(onBack = { nav.popBackStack() }) }
         composable(Routes.ABOUT) { AboutScreen(AppInfo.versionLine(), onBack = { nav.popBackStack() }) }

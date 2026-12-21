@@ -161,6 +161,8 @@ class FakeRunGateway : RunGateway {
     }
 
     override suspend fun registry(): EnvResourceRegistry { check(); return registry }
+    @Volatile var runResources: List<com.trajectorypro.solo.engine.core.RunResources> = emptyList()
+    override suspend fun runResources() = runResources
     override suspend fun registryVerb(verb: RegistryVerb): Result<ResourceVerbResult> {
         check(); registryVerbs += verb
         failNextRegistryVerb?.let { failNextRegistryVerb = null; throw it }

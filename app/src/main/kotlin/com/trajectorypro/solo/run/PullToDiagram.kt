@@ -29,7 +29,8 @@ private val PULL_DISTANCE = 96.dp
 
 /**
  * Pull down to see the diagram (phone pass): a drag down that the form cannot scroll (it is at its top) is counted
- * here instead; let go past [PULL_DISTANCE] and [onOpen] runs. Dragging back up first takes the pull back.
+ * here instead; let go past [PULL_DISTANCE] and [onOpen] runs. Dragging back up first takes the pull back. A drag
+ * that first scrolls the form back to its top stays a scroll: the pull starts with the form already at its top.
  */
 internal class PullToDiagram(private val threshold: Float, private val open: () -> Unit) {
     var pulled by mutableFloatStateOf(0f)
@@ -38,6 +39,12 @@ internal class PullToDiagram(private val threshold: Float, private val open: () 
 
     /** A drag of [dy] px on a body that does not scroll: down adds to the pull, up takes it back. */
     fun drag(dy: Float) { pulled = (pulled + dy).coerceAtLeast(0f) }
+
+    /** Give the pull up without opening (the screen under the finger changed). */
+    fun cancel() { pulled = 0f; scrolledBack = false }
+
+    /** This drag first scrolled the list back to its top: it is a scroll to the end, never a pull. */
+    private var scrolledBack = false
 
     /** The finger left: open when pulled far enough; the pull is over either way. */
     fun release() {
@@ -57,7 +64,8 @@ internal class PullToDiagram(private val threshold: Float, private val open: () 
         }
 
         override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-            if (source == NestedScrollSource.UserInput && available.y > 0f) {
+            if (source == NestedScrollSource.UserInput && consumed.y > 0f && pulled <= 0f) scrolledBack = true
+            if (source == NestedScrollSource.UserInput && available.y > 0f && !scrolledBack) {
                 pulled += available.y
                 return Offset(0f, available.y)
             }
@@ -65,6 +73,7 @@ internal class PullToDiagram(private val threshold: Float, private val open: () 
         }
 
         override suspend fun onPreFling(available: Velocity): Velocity {
+            scrolledBack = false // the drag is over
             if (pulled <= 0f) return Velocity.Zero
             val go = armed
             pulled = 0f

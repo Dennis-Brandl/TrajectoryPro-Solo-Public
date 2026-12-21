@@ -411,7 +411,11 @@ private fun DiagramNodeBox(b: NodeBox, x: Float, y: Float, markActive: Boolean) 
                     textAlign = TextAlign.Center, fontWeight = if (marked) FontWeight.Bold else FontWeight.Medium,
                     modifier = Modifier.width((b.drawnW - 8).dp),
                 )
-                if (marked) Text(word, color = text, fontSize = 8.sp, lineHeight = 10.sp, maxLines = 1)
+                if (marked) {
+                    // The box is narrow: the longest state word has a short form here (the full one is still spoken).
+                    val shown = if (n.state == StepState.WAITING_PROPERTIES && !n.current) RunCopy.DIAGRAM_READING else word
+                    Text(shown, color = text, fontSize = 8.sp, lineHeight = 10.sp, maxLines = 1, softWrap = false)
+                }
             }
             b.shape == NodeShape.GATE -> Text("GATE", color = text, fontSize = 8.sp, lineHeight = 10.sp, maxLines = 1)
         }

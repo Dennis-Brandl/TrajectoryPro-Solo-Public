@@ -4,7 +4,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.trajectorypro.solo.engine.core.StepState
 import com.trajectorypro.solo.engine.spec.StepType
 import com.trajectorypro.solo.run.Activation
+import com.trajectorypro.solo.run.SwitchPlaces
 import com.trajectorypro.solo.run.SwitchTarget
+import com.trajectorypro.solo.run.placesAfterAnswer
 import com.trajectorypro.solo.run.swipeNeighbours
 import com.trajectorypro.solo.run.waitingInOrder
 import org.junit.Assert.assertEquals
@@ -47,6 +49,28 @@ class RunSwitchOrderTest {
     fun aShownRunWhoseStepIsStillListedHasNoNeighbours() {
         val list = waitingInOrder(runs, null, "i1", emptySet())
         assertEquals(null to null, swipeNeighbours(list, "i1", null))
+    }
+
+    @Test
+    fun aPausedRunWithNoUserStepIsNamedPaused() {
+        val paused = liveRun("i5", "paused", activeStep("g1", state = StepState.PAUSED, type = StepType.GATE))
+        assertEquals(listOf(s1, SwitchTarget("i5", null, "Paused", "RW-i5")), waitingInOrder(listOf(runs[0], paused), null, "i5", emptySet()))
+    }
+
+    @Test
+    fun afterAnAnswerTheRunsLastStepBecomesItsRunEntryInPlace() {
+        val t1 = SwitchTarget("i0", "t1", "Step t1", "RW-i0")
+        val after = placesAfterAnswer(listOf(t1, s1, i2), "i1", "s1")
+        assertEquals(listOf(t1, SwitchTarget("i1", null, "Working", "RW-i1"), i2), after.waiting)
+        assertEquals(t1, after.previous)
+        assertEquals(i2, after.next)
+    }
+
+    @Test
+    fun afterAnAnswerWithAnotherStepOfTheRunWaitingThereAreNoPlaces() {
+        val s2 = SwitchTarget("i1", "s2", "Step s2", "RW-i1")
+        assertEquals(SwitchPlaces(), placesAfterAnswer(listOf(s1, s2, i2), "i1", "s1"))
+        assertEquals(SwitchPlaces(), placesAfterAnswer(listOf(s1), "i1", "s1"))
     }
 
     @Test

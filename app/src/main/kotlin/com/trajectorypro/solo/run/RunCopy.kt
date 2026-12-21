@@ -35,8 +35,11 @@ object RunCopy {
     /** A run with no waiting user step, in the switcher: `Waiting · {runtimeLabel}` / `Working · {runtimeLabel}`. */
     const val SWITCH_WAITING = "Waiting"
     const val SWITCH_WORKING = "Working"
+    const val SWITCH_PAUSED = "Paused"
+    /** The words of a step that reads its action's properties, short enough for a diagram box. */
+    const val DIAGRAM_READING = "Reading properties"
     fun switcherPosition(index: Int, count: Int): String = "$index of $count"
-    fun switcherDescription(label: String, index: Int, count: Int): String = "$label, $index of $count. Show all"
+    fun switcherDescription(label: String, index: Int, count: Int): String = "$label, $index of $count. Show all steps and workflows"
 
     /** The workflow diagram (phone pass). */
     const val DIAGRAM = "Diagram"

@@ -428,6 +428,15 @@ class MissionEngine(
     fun importEnvironmentDefinition(env: EnvironmentSpecification): EnvImportResult =
         store.transaction { importEnvironment(this, env, clock.nowMs()) }
 
+    /**
+     * Remember which environments were loaded with one stored workflow version ([envOids], in order: inline ones and
+     * those from the package's environment files). A run of that version sees the value properties of these
+     * environments; the stored workflow itself carries only the inline ones.
+     */
+    fun recordWorkflowEnvironments(masterOid: String, version: String, state: String, envOids: List<String>) {
+        store.transaction { recordWorkflowEnvs(this, masterOid, version, state, envOids) }
+    }
+
     /** D.4.5 `release-holder`: release one holder row's units and delete the row. */
     fun releaseHolder(resourceKey: String, holder: Long, actor: String? = null): ResourceVerbResult =
         resourceVerb(ResourceVerbInput("release-holder", resourceKey, holderId = holder), actor)
@@ -460,6 +469,44 @@ class MissionEngine(
      */
     fun setResourceCapacity(resourceKey: String, useLimit: Int? = null, names: List<String>? = null, actor: String? = null): ResourceVerbResult =
         store.transaction { runSetCapacity(this, clock.nowMs(), resourceKey, useLimit, names, actor) }
+
+    /**
+     * Change one live value of an environment value property on the device. Running workflows that include the
+     * environment see it at their next unit of work; their waiting gates and repeating scripts re-check now. Never
+     * adds an entry. Throws [ResourceVerbException] (`VALUE_NOT_FOUND`, `VALIDATION`) without writing anything.
+     */
+    fun setEnvironmentValue(envOid: String, property: String, entry: String, value: String, actor: String? = null): ResourceVerbResult {
+        val result = store.transaction { runSetEnvValue(this, clock.nowMs(), envOid, property, entry, value, actor) }
+        if (result.affectedInstanceIds.isNotEmpty()) {
+            try { onWake?.invoke() } catch (e: Exception) { log.log(Level.WARNING, "onWake hook failed", e) }
+        }
+        return result
+    }
+
+    /** Every unfinished run's workflow-level resources ([RunResources]); a run without any is left out. */
+    fun runResources(): List<RunResources> = store.read { readRunResources(this) }
+
+    /**
+     * Free a workflow-level resource of ONE run by hand. [verb]: `release` (one unit; [amount] units of a countable
+     * resource; the held [poolName] of a named pool), `reset`, `clear-sync`, or `cancel-waiter` for the step
+     * [waiterStepOid] queued on it, which then fails catchably. Steps the change grants run at once; the run's step
+     * log gets an `OPERATOR` line. Throws [ResourceVerbException] without writing anything: `RUNTIME_NOT_FOUND`,
+     * `INSTANCE_PAUSED`, `RUNTIME_INVALID_STATE` (the run is finished or halting), `INSTANCE_BUSY`, `RESOURCE_NOT_FOUND`, `NOTHING_TO_RELEASE`,
+     * `WAITER_NOT_FOUND`, `NOT_A_SYNC_RESOURCE`, `NOT_SUPPORTED`, `VALIDATION`.
+     */
+    fun runResourceVerb(
+        instanceId: String, key: String, verb: String,
+        amount: Int? = null, poolName: String? = null, waiterStepOid: String? = null, actor: String? = null,
+    ): ResourceVerbResult {
+        val deps = deps()
+        return try {
+            withInstanceLock(instanceId) {
+                store.transaction { runInstanceResourceVerb(this, deps, instanceId, key, verb, amount, poolName, waiterStepOid, actor) }
+            } ?: throw ResourceVerbException("INSTANCE_BUSY", "the engine is working this runtime workflow — try again")
+        } finally {
+            fireWake(deps)
+        }
+    }
 
     /** Every verb runs as ONE store transaction (no instance lock: the store serializes it with every unit). */
     internal fun resourceVerb(input: ResourceVerbInput, actor: String?): ResourceVerbResult =

@@ -4,11 +4,13 @@ import com.trajectorypro.solo.engine.core.EnvImportResult
 import com.trajectorypro.solo.library.blob.BlobStore
 import com.trajectorypro.solo.library.blob.InMemoryBlobStore
 import com.trajectorypro.solo.library.pkg.EntryKey
+import com.trajectorypro.solo.library.pkg.runKeyOf
 import com.trajectorypro.solo.library.store.InMemoryLibraryStore
 import com.trajectorypro.solo.library.zip.Refusal
 import com.trajectorypro.solo.library.zip.StagedBlob
 import com.trajectorypro.solo.library.zip.TestZips
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -26,12 +28,15 @@ class ImportServiceTest {
     private val scheduledBy = HashMap<Long, String>()
     private var now = 1_000L
 
+    private val envRecords = ArrayList<Pair<EntryKey, List<String>>>()
+
     private fun service(b: BlobStore = blobs) = ImportService(
         store, b,
         envs = { list -> envCalls += list; list.map { EnvImportResult(listOf("env ${(it["oid"] as JsonPrimitive).content}"), emptyList()) } },
         live = { HashMap(liveRuns) },
         clock = { now++ },
         scheduled = { id -> scheduledBy[id] },
+        workflowEnvs = { key, oids -> envRecords += key to oids },
     )
 
     private val svc = service()
@@ -77,6 +82,31 @@ class ImportServiceTest {
 
     // ── cases ──
 
+    @Test fun aLoadedWorkflowsEnvironmentsAreRecordedInOrderUnderItsRunKey() {
+        val zip = TestZips.zip {
+            entry("flow.WFmaster", spec(envs = listOf(env("e1"), env("e2"))))
+            entry("environments/x.WFenvir", """{"environment_specifications":[${env("e2")},${env("e3")}]}""")
+        }
+
+        assertEquals(ImportStatus.LOADED, load("flow.WFmasterX", zip).items.single().status)
+
+        val (key, oids) = envRecords.single()
+        assertEquals(runKeyOf(Json.parseToJsonElement(store.transaction { byKey(key1) }!!.specJson) as JsonObject), key)
+        assertEquals(listOf("e1", "e2", "e3"), oids)
+    }
+
+    /** Loading the same file again is how an environment loaded before properties were kept gets them. */
+    @Test fun loadingAnIdenticalWorkflowAgainStillLoadsItsEnvironmentsAndRecordsThem() {
+        val zip = TestZips.zip { entry("flow.WFmaster", spec(envs = listOf(env("e1")))) }
+        load("flow.WFmasterX", zip)
+        envCalls.clear(); envRecords.clear()
+
+        assertEquals(ImportStatus.ALREADY_PRESENT, load("flow.WFmasterX", zip).items.single().status)
+
+        assertEquals(listOf("e1"), envCalls.single().map { (it["oid"] as JsonPrimitive).content })
+        assertEquals(listOf(listOf("e1")), envRecords.map { it.second })
+    }
+
     @Test fun newImportLoadsAndCallsTheEnvPortOnceWithTheMergedEnvs() {
         val zip = TestZips.zip {
             entry("flow.WFmaster", spec(image = "a.png", envs = listOf(env("e1"), env("e2"))))
@@ -111,7 +141,7 @@ class ImportServiceTest {
         assertEquals(0, blobs.staged, "nothing left staged")
     }
 
-    @Test fun reimportingTheSameBytesIsAlreadyPresentAndImportsNoEnvs() {
+    @Test fun reimportingTheSameBytesIsAlreadyPresentAndLoadsItsEnvsAgainWithoutWarnings() {
         val zip = masterX(spec(image = "a.png", envs = listOf(env("e1"))), "a.png" to png1)
         load("flow.WFmasterX", zip)
         envCalls.clear()
@@ -120,7 +150,8 @@ class ImportServiceTest {
         val s = commit(p).items.single()
         assertEquals(ImportStatus.ALREADY_PRESENT, s.status)
         assertEquals("No changes since the last load.", s.message)
-        assertEquals(0, envCalls.size)
+        assertEquals(1, envCalls.size, "environments are loaded again, so one kept by an older version gets its properties")
+        assertEquals(emptyList<String>(), s.envWarnings)
         assertEquals(1, store.transaction { allMasters() }.size)
         assertEquals(0, blobs.staged, "the unused staged image is discarded")
     }

@@ -373,6 +373,8 @@ internal class ResourceRuntime {
     var envKnownKeys: Set<String> = emptySet()
     /** The keys locked at hydration (re-read after each write-back). */
     var envLockKeys: List<String> = emptyList()
+    /** The environment value properties this run sees (EnvValues.kt); null when its environments have none. */
+    var sharedValues: SharedValues? = null
     /** transition.ts outcome 5: environment Releases by an instance that held none (applied at write-back). */
     val foreignReleases = ArrayList<ForeignRelease>()
 }

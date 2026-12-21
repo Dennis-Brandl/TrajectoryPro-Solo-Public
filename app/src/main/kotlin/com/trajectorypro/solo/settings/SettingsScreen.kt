@@ -28,6 +28,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -35,6 +38,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.trajectorypro.solo.library.LibraryGateway
+import com.trajectorypro.solo.library.ui.CategoriesManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 private class Choice<T>(val tag: String, val label: String, val value: T)
@@ -59,11 +64,12 @@ private fun allowedWord(allowed: Boolean) = if (allowed) "Allowed" else "Not all
 /**
  * Settings (spec §5.2): your name, theme, text size, the late start tolerance (Plan 6), the notification and exact-alarm statuses (re-read on every
  * resume, so a change made in system settings shows on return), the fallback line while exact alarms are off (B5),
- * storage, and the way to Resources ([onResources]).
+ * storage, the way to Environments ([onResources]), and Categories (the Library's category manager; shown when [library] is given).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(vm: SettingsViewModel, onResources: () -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(vm: SettingsViewModel, onResources: () -> Unit, onBack: () -> Unit, library: LibraryGateway? = null) {
+    var showCategories by rememberSaveable { mutableStateOf(false) }
     val settings by vm.settings.collectAsStateWithLifecycle()
     val name by vm.name.collectAsStateWithLifecycle()
     val device by vm.deviceLines.collectAsStateWithLifecycle()
@@ -131,9 +137,13 @@ fun SettingsScreen(vm: SettingsViewModel, onResources: () -> Unit, onBack: () ->
             Text("Drafts ${s?.let { sizeText(it.drafts) } ?: "…"}", Modifier.testTag("storage-drafts"))
 
             HorizontalDivider()
-            OutlinedButton(onClick = onResources, modifier = Modifier.testTag("open-resources")) { Text("Resources") }
+            OutlinedButton(onClick = onResources, modifier = Modifier.testTag("open-resources")) { Text("Environments") }
+            if (library != null) {
+                OutlinedButton(onClick = { showCategories = true }, modifier = Modifier.testTag("open-categories")) { Text("Categories") }
+            }
         }
     }
+    if (showCategories && library != null) CategoriesManager(library, onDismiss = { showCategories = false })
 }
 
 @Composable

@@ -144,7 +144,8 @@ internal fun diagramAnchor(steps: List<ActiveStep>): String? =
 
 /**
  * Every place the switcher moves between, in its order (every live run, oldest first). A run gives its waiting user
- * steps ([shown] included, the other answered ones left out); a run with none gives one entry for its state screen.
+ * steps ([shown] included, the other answered ones left out); a run with none gives one entry for its state screen,
+ * named Paused, Waiting (a timed gate or a repeating script) or Working.
  * [shown] is null while the run on screen ([shownInstanceId]) shows its state screen.
  */
 internal fun waitingInOrder(runs: List<LiveRun>, shown: Activation?, shownInstanceId: String, answered: Set<Activation>): List<SwitchTarget> =
@@ -156,7 +157,11 @@ internal fun waitingInOrder(runs: List<LiveRun>, shown: Activation?, shownInstan
             }
             .map { SwitchTarget(r.instanceId, it.stepRowId, it.stepName, r.runtimeLabel) }
         steps.ifEmpty {
-            val word = if (stateScreen(r.activeSteps) is RunUi.Waiting) RunCopy.SWITCH_WAITING else RunCopy.SWITCH_WORKING
+            val word = when {
+                r.status in PAUSED_STATUSES -> RunCopy.SWITCH_PAUSED
+                stateScreen(r.activeSteps) is RunUi.Waiting -> RunCopy.SWITCH_WAITING
+                else -> RunCopy.SWITCH_WORKING
+            }
             listOf(SwitchTarget(r.instanceId, null, word, r.runtimeLabel))
         }
     }
@@ -191,3 +196,17 @@ internal fun switchTargets(runs: List<LiveRun>, shown: Activation, answered: Set
 internal fun sameActivation(formRow: Activation, wasPaused: Boolean, view: StepView): Boolean =
     formRow.instanceId == view.instanceId && formRow.stepRowId == view.stepRowId &&
         (formRow.startedAt == view.startedAt || wasPaused)
+
+/**
+ * The state screen's switcher right after the step [stepRowId] of [instanceId] was answered, from the list the form
+ * showed ([waiting]): the run's last waiting step gives way to its run entry, in place, so the switcher does not
+ * drop out until the next read. Empty when the run has another step waiting (its form comes next) or nowhere else
+ * to go.
+ */
+internal fun placesAfterAnswer(waiting: List<SwitchTarget>, instanceId: String, stepRowId: String): SwitchPlaces {
+    val i = waiting.indexOfFirst { it.instanceId == instanceId && it.stepRowId == stepRowId }
+    if (i < 0 || waiting.size < 2 || waiting.count { it.instanceId == instanceId } != 1) return SwitchPlaces()
+    val places = waiting.toMutableList().also { it[i] = SwitchTarget(instanceId, null, RunCopy.SWITCH_WORKING, waiting[i].runtimeLabel) }
+    val (previous, next) = swipeNeighbours(places, instanceId, null)
+    return SwitchPlaces(places, previous, next)
+}

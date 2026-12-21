@@ -465,6 +465,92 @@ class RunScreenTest {
         assertTrue(titleIs("RW-i2"))
     }
 
+    // ── review minors ──
+
+    @Test
+    fun whileAContinueNowReasonIsOpenASwipeStaysOnTheRunAndKeepsTheText() {
+        formAndStateRun()
+        show(400.dp, instance = "i2")
+        waitFor("switcher")
+        click("continue:g1")
+        waitFor("reason")
+        tag("reason").performTextInput("ready early")
+        Espresso.closeSoftKeyboard()
+        tag("state-swipe").performTouchInput { swipeRight() }
+        compose.waitForIdle()
+        assertTrue(titleIs("RW-i2"))
+        assertEquals("ready early", tag("reason").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text)
+    }
+
+    @Test
+    fun whileAContinueNowReasonIsOpenAPullDoesNotOpenTheDiagram() {
+        formAndStateRun()
+        runs.diagrams["i2" to "g1"] = diagramOfG1()
+        show(400.dp, instance = "i2")
+        waitFor("switcher")
+        click("continue:g1")
+        waitFor("reason")
+        Espresso.closeSoftKeyboard()
+        tag("run-waiting").performTouchInput {
+            down(Offset(centerX, 20f)); moveBy(Offset(0f, 150.dp.toPx()), delayMillis = 200); moveBy(Offset(0f, 100.dp.toPx()), delayMillis = 200); up()
+        }
+        compose.waitForIdle()
+        assertEquals(0, count("diagram"))
+        assertEquals(1, count("reason"))
+    }
+
+    @Test
+    fun aLongDragThatFirstScrollsTheWaitingListBackDoesNotOpenTheDiagram() {
+        val gates = (1..14).map { activeStep("g$it", startedAt = 100L + it, state = StepState.WAITING_GATE, type = StepType.GATE) }
+        runs.liveRuns = listOf(liveRun("i1", "running", *gates.toTypedArray()))
+        runs.diagrams["i1" to "g1"] = diagramOfG1()
+        show(400.dp)
+        waitFor("run-waiting")
+        tag("run-waiting").performTouchInput { down(center); moveBy(Offset(0f, -200.dp.toPx()), delayMillis = 200); up() }
+        compose.waitForIdle()
+        tag("run-waiting").performTouchInput {
+            down(Offset(centerX, 20f))
+            repeat(4) { moveBy(Offset(0f, 130.dp.toPx()), delayMillis = 200) }
+            up()
+        }
+        compose.waitForIdle()
+        assertEquals(0, count("diagram"))
+        assertEquals(1, count("waiting:g1")) // the list is back at its top; a second pull from there opens it
+        tag("run-waiting").performTouchInput {
+            down(Offset(centerX, 20f)); moveBy(Offset(0f, 150.dp.toPx()), delayMillis = 200); moveBy(Offset(0f, 100.dp.toPx()), delayMillis = 200); up()
+        }
+        waitFor("diagram-node:oid-sc")
+    }
+
+    @Test
+    fun aPullLeftHalfDoneWhenTheScreenChangesTakesItsBannerAway() {
+        runs.liveRuns = listOf(liveRun("i1", "running"))
+        show(400.dp)
+        waitFor("run-working")
+        tag("state-swipe").performTouchInput { down(center); moveBy(Offset(0f, 60.dp.toPx()), delayMillis = 200) }
+        waitFor("diagram-pull")
+        gateRun()
+        runs.emitChange()
+        waitFor("run-waiting")
+        compose.waitUntil(5_000) { count("diagram-pull") == 0 }
+        assertEquals(0, count("diagram"))
+    }
+
+    @Test
+    fun anActiveStepReadingItsPropertiesShowsWordsThatFitItsBox() {
+        runs.liveRuns = listOf(liveRun("i1", "running"))
+        runs.diagrams["i1" to null] = com.trajectorypro.solo.engine.core.WorkflowDiagram(
+            "Master",
+            listOf(com.trajectorypro.solo.engine.core.DiagramNode("oid-p", "Mix", "USER_INTERACTION", 100.0, 0.0, StepState.WAITING_PROPERTIES, false)),
+            emptyList(),
+        )
+        show(400.dp)
+        openRunDiagram()
+        waitFor("diagram-node:oid-p")
+        assertEquals(1, textCount("Reading properties"))
+        assertEquals(0, textCount("Reading action properties"))
+    }
+
     @Test
     fun aLoneStepDoesNotSwipe() {
         twoRuns()

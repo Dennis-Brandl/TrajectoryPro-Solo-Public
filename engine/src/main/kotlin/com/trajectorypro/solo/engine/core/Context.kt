@@ -193,6 +193,7 @@ internal class WorkflowContext private constructor(
             ?: error("engine v1: no spec found for node \"$nodeOid\" in instance $id")
         val childProps = PropertyStore.fromJson(root.state.childProperties[nodeOid] as? JsonObject)
         val view = WorkflowContext(tx, deps, id, childSpec, false, root, childProps, EngineState(), root.res)
+        childProps.attachShared(root.res.sharedValues?.tier) // context.ts: a view shares the root's tier by reference
         root.viewCache[nodeOid] = view
         return view
     }
@@ -238,6 +239,7 @@ internal class WorkflowContext private constructor(
     fun persist() {
         check(isRoot) { "WorkflowContext.persist() must only be called on the root context — call syncChildProps() on a child view instead" }
         for (v in viewCache.values) v.syncChildProps()
+        flushSharedValues(this)
         writeBackEnvTier(this)
         updateState { copy(resources = res.resources?.toJson()) }
         val row = instanceRow()
@@ -263,6 +265,7 @@ internal class WorkflowContext private constructor(
             ctx.res.resources = ctx.state.resources?.let { InMemoryResourceManager.fromJson(it) }
             ctx.res.envScope = collectEnvironmentScope(spec)
             hydrateEnvTier(ctx)
+            hydrateSharedValues(ctx, row)
             return ctx
         }
     }

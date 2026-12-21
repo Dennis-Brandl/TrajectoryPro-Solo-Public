@@ -1,6 +1,7 @@
 package com.trajectorypro.solo.resources
 
 import android.widget.Toast
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,9 +20,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,11 +51,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.trajectorypro.solo.engine.core.CapacityKind
 import com.trajectorypro.solo.run.RegistryVerb
 
-const val EMPTY_RESOURCES = "No shared resources yet."
+const val EMPTY_RESOURCES = "No environments loaded yet."
+private const val NONE = "None"
+private const val RELOAD_HINT = "Load the workflow again to see its properties."
 private const val LOAD_FAILED = "Could not load this screen."
 
 /**
- * Resources (opened from Settings): every shared resource with its holders and waiters, the verbs that apply
+ * Environments (opened from Settings): every loaded environment with its resources, its live value properties
+ * (tap an entry to change it) and its action properties (as loaded). Each shared resource shows its holders and waiters, the verbs that apply
  * (Release per holder, Release of untracked capacity, Change shares… / count… / names…, Reset unless sync, Clear for
  * sync, Cancel wait per waiter), each behind a confirmation or its own dialog, and
  * the registry log. [toast] shows a verb's result (a platform toast unless a test passes its own).
@@ -63,6 +70,8 @@ fun ResourcesScreen(vm: ResourcesViewModel, onBack: () -> Unit, toast: ((String)
     val pending by vm.pending.collectAsStateWithLifecycle()
     val untracked by vm.untracked.collectAsStateWithLifecycle()
     val capacity by vm.capacity.collectAsStateWithLifecycle()
+    val editing by vm.editing.collectAsStateWithLifecycle()
+    val runRelease by vm.runRelease.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val show by rememberUpdatedState(toast ?: { msg: String -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() })
 
@@ -76,7 +85,7 @@ fun ResourcesScreen(vm: ResourcesViewModel, onBack: () -> Unit, toast: ((String)
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                 }
             },
-            title = { Text("Resources") },
+            title = { Text("Environments") },
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (val l = load) {
@@ -87,10 +96,38 @@ fun ResourcesScreen(vm: ResourcesViewModel, onBack: () -> Unit, toast: ((String)
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     contentPadding = PaddingValues(16.dp),
                 ) {
-                    if (l.resources.isEmpty()) item(key = "empty") {
+                    if (l.environments.isEmpty()) item(key = "empty") {
                         Text(EMPTY_RESOURCES, Modifier.padding(vertical = 8.dp).testTag("resources-empty"))
                     }
-                    items(l.resources, key = { "r:${it.key}" }) { r -> ResourceCard(r, vm) }
+                    l.environments.forEachIndexed { i, e ->
+                        item(key = "e:${e.oid}") { EnvironmentHeader(e, first = i == 0) }
+                        item(key = "e:${e.oid}:resources") { SectionTitle("Resources") }
+                        if (e.resources.isEmpty()) item(key = "e:${e.oid}:no-resources") { None("none:${e.oid}:resources") }
+                        items(e.resources, key = { "r:${it.key}" }) { r -> ResourceCard(r, vm) }
+                        item(key = "e:${e.oid}:values") {
+                            PropertySection("Value properties", "values", e, e.valueProperties, "value") { p, entry -> vm.askValue(e.oid, p.name, entry) }
+                        }
+                        item(key = "e:${e.oid}:actions") {
+                            PropertySection("Action properties", "actions", e, e.actionProperties, "action", onEntry = null)
+                        }
+                    }
+                    if (l.runs.isNotEmpty()) {
+                        item(key = "runs-title") {
+                            Column(Modifier.padding(top = 16.dp)) {
+                                Text("Running workflows", Modifier.testTag("runs-title"), style = MaterialTheme.typography.titleLarge)
+                                Text(
+                                    "Each running workflow has its own copy of the resources it declares. The copy goes when the workflow ends.",
+                                    Modifier.testTag("runs-note"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        l.runs.forEach { run ->
+                            item(key = "run:${run.instanceId}") {
+                                Text(run.label, Modifier.padding(top = 8.dp).testTag("run:${run.instanceId}"), style = MaterialTheme.typography.titleMedium)
+                            }
+                            items(run.resources, key = { "rr:${it.instanceId}:${it.key}" }) { r -> RunResourceCard(r, vm) }
+                        }
+                    }
                     if (l.log.isNotEmpty()) {
                         item(key = "log-title") {
                             Text("Log", Modifier.padding(top = 16.dp).testTag("log-title"), style = MaterialTheme.typography.titleSmall)
@@ -114,6 +151,214 @@ fun ResourcesScreen(vm: ResourcesViewModel, onBack: () -> Unit, toast: ((String)
     }
     untracked?.let { UntrackedDialog(it.resource, vm) }
     capacity?.let { r -> r.capacity?.let { CapacityDialog(r, it, vm) } }
+    editing?.let { ValueDialog(it, vm) }
+    runRelease?.let { RunReleaseDialog(it, vm) }
+}
+
+/** One workflow-level resource of one run: its state, the names in use, the steps waiting for it, and the buttons. */
+@Composable
+private fun RunResourceCard(r: RunResourceView, vm: ResourcesViewModel) {
+    val id = "${r.instanceId}:${r.key}"
+    Card(Modifier.fillMaxWidth().testTag("run-resource:$id")) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(r.name, Modifier.testTag("run-name:$id"), style = MaterialTheme.typography.titleMedium)
+            Text(r.type, Modifier.testTag("run-type:$id"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(r.state, Modifier.testTag("run-state:$id"), style = MaterialTheme.typography.bodyMedium)
+            if (r.heldNames.isNotEmpty()) {
+                Text("In use: ${r.heldNames.joinToString(", ")}", Modifier.testTag("run-held:$id"), style = MaterialTheme.typography.bodyMedium)
+            }
+            Text("Waiting", Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (r.waiters.isEmpty()) Text("—", style = MaterialTheme.typography.bodyMedium)
+            r.waiters.forEach { w ->
+                ChipRow(w.label, "run-waiter:$id:${w.stepOid}", "Cancel wait", "run-cancel-wait:$id:${w.stepOid}") {
+                    vm.ask(RegistryVerb.OfRun(r.instanceId, r.key, "cancel-waiter", waiterStepOid = w.stepOid, stepName = w.stepName), r.name, r.runLabel)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                if (r.isSync) {
+                    TextButton(
+                        onClick = { vm.ask(RegistryVerb.OfRun(r.instanceId, r.key, "clear-sync"), r.name, r.runLabel) },
+                        modifier = Modifier.testTag("run-clear:$id"),
+                    ) { Text("Clear") }
+                } else {
+                    TextButton(onClick = { vm.askRunRelease(r) }, enabled = r.inUse > 0, modifier = Modifier.testTag("run-release:$id")) { Text("Release") }
+                    TextButton(
+                        onClick = { vm.ask(RegistryVerb.OfRun(r.instanceId, r.key, "reset"), r.name, r.runLabel) },
+                        modifier = Modifier.testTag("run-reset:$id"),
+                    ) { Text("Reset") }
+                }
+            }
+        }
+    }
+}
+
+/** Release on a run's countable resource (how many units, 1 to the number in use) or named pool (which name in use). */
+@Composable
+private fun RunReleaseDialog(r: RunResourceView, vm: ResourcesViewModel) {
+    var amountText by remember(r.instanceId, r.key) { mutableStateOf("1") }
+    var name by remember(r.instanceId, r.key) { mutableStateOf(r.heldNames.firstOrNull()) }
+    val amount = amountText.toIntOrNull()?.takeIf { it in 1..r.inUse }
+    val verb = if (r.isNamedPool) name?.let { RegistryVerb.OfRun(r.instanceId, r.key, "release", poolName = it) }
+        else amount?.let { RegistryVerb.OfRun(r.instanceId, r.key, "release", amount = it) }
+    AlertDialog(
+        onDismissRequest = vm::dismissRunRelease,
+        title = { Text("Release “${r.name}”", Modifier.testTag("run-release-title")) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (r.isNamedPool) {
+                    r.heldNames.forEach { n ->
+                        Row(
+                            Modifier.fillMaxWidth().selectable(selected = n == name, role = Role.RadioButton, onClick = { name = n })
+                                .testTag("run-release-name:$n"),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = n == name, onClick = null)
+                            Text(n, Modifier.padding(start = 8.dp))
+                        }
+                    }
+                } else {
+                    OutlinedTextField(
+                        value = amountText,
+                        onValueChange = { t -> amountText = t.filter(Char::isDigit).take(6) },
+                        label = { Text("Units (1 to ${r.inUse})") },
+                        isError = amount == null,
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.fillMaxWidth().testTag("run-release-amount"),
+                    )
+                }
+                verb?.let { Text(confirmText(it, r.name, r.runLabel), Modifier.testTag("confirm-text")) }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { verb?.let { vm.confirmRunRelease(it.amount, it.poolName) } },
+                enabled = verb != null,
+                modifier = Modifier.testTag("confirm"),
+            ) { Text("Confirm") }
+        },
+        dismissButton = { TextButton(onClick = vm::dismissRunRelease, modifier = Modifier.testTag("dismiss")) { Text("Cancel") } },
+    )
+}
+
+@Composable
+private fun EnvironmentHeader(e: EnvironmentView, first: Boolean) {
+    Column(Modifier.fillMaxWidth().padding(top = if (first) 0.dp else 16.dp).testTag("env:${e.oid}")) {
+        if (!first) HorizontalDivider(Modifier.padding(bottom = 16.dp))
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(e.name, Modifier.weight(1f, fill = false).testTag("env-title:${e.oid}"), style = MaterialTheme.typography.titleLarge)
+            if (e.version.isNotBlank()) {
+                Text(
+                    "v${e.version}", Modifier.testTag("env-version:${e.oid}"),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(text, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+}
+
+@Composable
+private fun None(tag: String, text: String = NONE) {
+    Text(text, Modifier.testTag(tag), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/**
+ * One environment's value or action properties: each property's name, its `Description` as a note, and an entry per
+ * row. With [onEntry] an entry is a button that opens its change dialog; without, it is plain text. An environment
+ * loaded before properties were kept says how to get them instead of `None`.
+ */
+@Composable
+private fun PropertySection(
+    title: String, kind: String, e: EnvironmentView, properties: List<PropertyView>, entryTag: String,
+    onEntry: ((PropertyView, EntryView) -> Unit)?,
+) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionTitle(title)
+        when {
+            properties.isNotEmpty() -> properties.forEach { p -> PropertyCard(e.oid, p, entryTag, onEntry) }
+            e.needsReload && kind == "values" -> None("env-reload:${e.oid}", RELOAD_HINT)
+            else -> None("none:${e.oid}:$kind")
+        }
+    }
+}
+
+@Composable
+private fun PropertyCard(oid: String, p: PropertyView, entryTag: String, onEntry: ((PropertyView, EntryView) -> Unit)?) {
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(vertical = 12.dp)) {
+            Text(p.name, Modifier.padding(horizontal = 16.dp).testTag("property:$oid:${p.name}"), style = MaterialTheme.typography.titleMedium)
+            p.description?.let {
+                Text(it, Modifier.padding(horizontal = 16.dp).testTag("property-note:$oid:${p.name}"), style = MaterialTheme.typography.bodySmall, color = muted)
+            }
+            p.entries.forEach { entry ->
+                val id = "$oid:${p.name}.${entry.name}"
+                val row = Modifier.fillMaxWidth().testTag("$entryTag:$id")
+                    .then(
+                        if (onEntry == null) Modifier
+                        else Modifier.clickable(onClickLabel = "Change", role = Role.Button) { onEntry(p, entry) }.heightIn(min = 48.dp),
+                    )
+                    .padding(horizontal = 16.dp, vertical = 4.dp)
+                Row(row, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(entry.name, Modifier.weight(0.4f), style = MaterialTheme.typography.bodyMedium, color = muted)
+                    Text(
+                        entry.value.ifEmpty { "—" }, Modifier.weight(0.6f).testTag("$entryTag-text:$id"),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    if (onEntry != null) Icon(Icons.Filled.Edit, contentDescription = null, tint = muted)
+                }
+            }
+            p.changedLine?.let {
+                Text(it, Modifier.padding(horizontal = 16.dp).testTag("value-changed:$oid:${p.name}"), style = MaterialTheme.typography.bodySmall, color = muted)
+            }
+        }
+    }
+}
+
+/**
+ * Change one live value. The text starts as the value the dialog was opened with and is the user's from then on,
+ * whatever a refresh brings. Running workflows that use the environment see the saved value at their next step.
+ */
+@Composable
+private fun ValueDialog(edit: ValueEdit, vm: ResourcesViewModel) {
+    var text by remember(edit.envOid, edit.property, edit.entry.name) { mutableStateOf(edit.entry.value) }
+    val tooLong = text.length > VALUE_MAX
+    AlertDialog(
+        onDismissRequest = vm::dismissValue,
+        title = { Text("${edit.property}.${edit.entry.name}", Modifier.testTag("value-title")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    label = { Text("Value") },
+                    isError = tooLong,
+                    maxLines = 6,
+                    modifier = Modifier.fillMaxWidth().testTag("value-input"),
+                )
+                edit.entry.loadedValue?.takeIf { it != edit.entry.value }?.let {
+                    Text(
+                        "Designer’s value: ${it.ifEmpty { "(empty)" }}", Modifier.testTag("value-designer"),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (tooLong) Text("At most $VALUE_MAX characters", Modifier.testTag("value-problem"), color = MaterialTheme.colorScheme.error)
+                Text(
+                    "Running workflows that use this environment see the new value at their next step.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { vm.saveValue(text) }, enabled = !tooLong, modifier = Modifier.testTag("value-save")) { Text("Save") }
+        },
+        dismissButton = { TextButton(onClick = vm::dismissValue, modifier = Modifier.testTag("dismiss")) { Text("Cancel") } },
+    )
 }
 
 /**

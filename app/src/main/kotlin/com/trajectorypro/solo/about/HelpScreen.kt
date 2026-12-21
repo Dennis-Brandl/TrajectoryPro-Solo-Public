@@ -21,7 +21,7 @@ internal val HELP = listOf(
             "?  This help.",
             "ⓘ  About: the version, copyright and licence.",
             "⚙  Settings: your name for signatures, theme, text size, late start tolerance, notifications, " +
-                "alarms, storage and Resources.",
+                "alarms, storage, Environments and Categories (create, rename or delete the categories you file workflows under).",
             "+  On Schedules only: a new schedule.",
         ),
     ),
@@ -77,13 +77,21 @@ internal val HELP = listOf(
             "A new version is added beside the older ones, each with its own Start. A workflow already running " +
                 "keeps the version it started with.",
             "Some workflows use shared resources (equipment, rooms, counts). They are loaded with the workflow " +
-                "and shown under Settings → Resources.",
-            "On Resources, Change count…, Change shares… or Change names… sets a resource to match the equipment " +
+                "and shown under Settings → Environments, grouped by the environment they belong to.",
+            "An environment can also carry value properties: values its workflows share and can change. On " +
+                "Environments, tap a value to change it. Running workflows that use the environment see the new " +
+                "value at their next step, and a waiting gate checks again at once. Loading the workflow again " +
+                "keeps your values. Action properties are listed as loaded.",
+            "On Environments, Change count…, Change shares… or Change names… sets a resource to match the equipment " +
                 "you really have. Waiting workflows get any new room at once. Loading the workflow again keeps " +
                 "your change; Mission Designer's value is shown for reference.",
+            "A workflow can also have resources of its own. Each running workflow has its own copy of them, " +
+                "listed on Environments under Running workflows until it ends. If a workflow is stuck because " +
+                "a resource was never given back, Release or Reset frees it, Clear empties a synchronize point, " +
+                "and Cancel wait ends one step's wait (that step then fails, and the workflow can catch it).",
             "A Synchronize step can wait for more than two partners: the workflow says how many. They all " +
                 "continue together once that many have arrived. If a partner is stopped or aborted, the rest " +
-                "keep waiting; Clear on Resources ends their wait.",
+                "keep waiting; Clear on Environments ends their wait.",
             "Mission Designer and the rest of TrajectoryPro are free and open source, at " +
                 "${AppInfo.PUBLIC_REPO_URL.removePrefix("https://")}.",
         ),

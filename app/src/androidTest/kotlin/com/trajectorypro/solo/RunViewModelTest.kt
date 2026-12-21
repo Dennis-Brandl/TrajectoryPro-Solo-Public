@@ -191,6 +191,34 @@ class RunViewModelTest {
     }
 
     @Test
+    fun aRunQueuedForAResourceIsNamedWaitingInItsOwnSwitcher() {
+        runs.liveRuns = listOf(liveRun("i1", "running"), liveRun("i2", "running", activeStep("t1")))
+        runs.resourceWaits["i1"] = listOf("Oven")
+        val vm = vm()
+        waitUntil("resource wait") { vm.ui.value is RunUi.ResourceWait && vm.places.value.waiting.size == 2 }
+        assertEquals(SwitchTarget("i1", null, "Waiting", "RW-i1"), vm.places.value.waiting.first())
+    }
+
+    @Test
+    fun aDiagramReadThatComesBackEmptyKeepsTheOneShown() {
+        runs.liveRuns = listOf(liveRun("i1", "running"))
+        val first = com.trajectorypro.solo.engine.core.WorkflowDiagram("Master", emptyList(), emptyList())
+        val second = first.copy(name = "Later")
+        runs.diagrams["i1" to null] = first
+        val vm = vm()
+        val seen = CopyOnWriteArrayList<com.trajectorypro.solo.run.DiagramLoad>()
+        scope.launch { vm.runDiagram().collect { seen += it } }
+        waitUntil("first") { seen.any { it == com.trajectorypro.solo.run.DiagramLoad.Loaded(first) } }
+        runs.diagrams.remove("i1" to null)
+        runs.emitChange()
+        Thread.sleep(500)
+        runs.diagrams["i1" to null] = second
+        runs.emitChange()
+        waitUntil("second") { seen.any { it == com.trajectorypro.solo.run.DiagramLoad.Loaded(second) } }
+        org.junit.Assert.assertFalse(seen.toString(), com.trajectorypro.solo.run.DiagramLoad.Unavailable in seen)
+    }
+
+    @Test
     fun aStepScreenPublishesNoPlaces() {
         waiting(stepView("i1", "s1"))
         runs.liveRuns = runs.liveRuns + liveRun("i2", "running", activeStep("g1", state = StepState.WAITING_GATE, type = StepType.GATE))

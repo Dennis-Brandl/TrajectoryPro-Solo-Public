@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.trajectorypro.solo.library.store.Category
 import com.trajectorypro.solo.settings.DeviceStatus
 import com.trajectorypro.solo.settings.Settings
 import com.trajectorypro.solo.settings.SettingsScreen
@@ -64,6 +65,7 @@ class SettingsScreenTest {
     private val device = FakeDevice()
     private val runs = FakeRunGateway()
     private var resourcesOpened = 0
+    private var library: FakeLibrary? = FakeLibrary(emptyList(), listOf(Category(1, "Dinner")))
 
     @Volatile private var dark: Boolean? = null
     @Volatile private var fontScale: Float? = null
@@ -83,7 +85,7 @@ class SettingsScreenTest {
                 val vm: SettingsViewModel = androidx.lifecycle.viewmodel.compose.viewModel(
                     factory = SettingsViewModel.Factory(store, device),
                 )
-                SettingsScreen(vm, onResources = { resourcesOpened++ }, onBack = {})
+                SettingsScreen(vm, onResources = { resourcesOpened++ }, onBack = {}, library = library)
             }
         }
     }
@@ -143,6 +145,7 @@ class SettingsScreenTest {
         tag("storage-workflows").performScrollTo().assertTextEquals("Workflows and images 2.0 KB")
         tag("storage-runs").assertTextEquals("Runs and history 3.5 MB")
         tag("storage-drafts").assertTextEquals("Drafts 0 B")
+        compose.onNodeWithTag("open-resources").performScrollTo().assertTextEquals("Environments")
         tag("open-resources").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, resourcesOpened) }
     }
@@ -179,6 +182,48 @@ class SettingsScreenTest {
         val intent = notificationSettingsIntent(ctx)
         assertEquals(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS, intent.action)
         assertEquals(ctx.packageName, intent.getStringExtra(android.provider.Settings.EXTRA_APP_PACKAGE))
+    }
+
+    @Test fun theCategoriesButtonCreatesRenamesAndDeletesCategories() {
+        show()
+        waitFor("open-categories")
+        compose.onNodeWithTag("open-categories").performScrollTo().assertTextEquals("Categories").performClick()
+        waitFor("rename:1")
+        compose.onNodeWithText("Dinner").assertExists()
+
+        compose.onNodeWithTag("new-category").performClick()
+        compose.onNodeWithTag("category-name").performTextInput("Lunch")
+        compose.onNodeWithTag("category-confirm").performClick()
+        waitFor("rename:2")
+        compose.onNodeWithText("Lunch").assertExists()
+
+        compose.onNodeWithTag("rename:1").performClick()
+        compose.onNodeWithTag("category-name").performTextInput("Late ")
+        compose.onNodeWithTag("category-confirm").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Late Dinner").fetchSemanticsNodes().isNotEmpty() }
+
+        compose.onNodeWithTag("delete-category:2").performClick()
+        compose.onNodeWithTag("confirm-delete-category").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("rename:2")).fetchSemanticsNodes().isEmpty() }
+        assertEquals(listOf("Late Dinner"), runBlocking { library!!.categories() }.map { it.name })
+
+        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithTag("new-category").assertDoesNotExist()
+    }
+
+    @Test fun aCategoryListThatCannotBeReadSaysSo() {
+        library = FakeLibrary(emptyList(), categoriesError = IllegalStateException("disk"))
+        show()
+        waitFor("open-categories")
+        tag("open-categories").performScrollTo().performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Could not load the library.").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test fun withoutALibraryThereIsNoCategoriesButton() {
+        library = null
+        show()
+        waitFor("open-resources")
+        compose.onNodeWithTag("open-categories").assertDoesNotExist()
     }
 
     @Test fun sizes() {

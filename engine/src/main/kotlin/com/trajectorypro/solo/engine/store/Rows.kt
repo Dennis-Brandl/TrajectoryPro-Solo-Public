@@ -277,7 +277,34 @@ data class EnvDefinition(
     val importedAt: Long = 0,
     /** The environment's `resource_property_specifications`, as imported. */
     val resources: List<JsonObject> = emptyList(),
+    /** The environment's `value_property_specifications`, as imported (the loaded values, for reference). */
+    val valueProperties: List<JsonObject> = emptyList(),
+    /** The environment's `action_property_specifications`, as imported. */
+    val actionProperties: List<JsonObject> = emptyList(),
+    /** False for a definition stored before properties were kept: its workflow has to be loaded again to show them. */
+    val propertiesLoaded: Boolean = false,
 )
+
+/**
+ * One live value of an environment value property (reference `wc_value_property`, keyed per environment on Solo:
+ * a run sees only the values of the environments its workflow includes). [changedBy] is [VALUE_BY_DEVICE] or
+ * [VALUE_BY_WORKFLOW]; null with a null [changedAt] while the value is still the loaded one.
+ */
+@kotlinx.serialization.Serializable
+data class EnvValueRow(
+    val envOid: String,
+    val propertyName: String,
+    val entryName: String,
+    val value: String,
+    val changedAt: Long? = null,
+    val changedBy: String? = null,
+)
+
+const val VALUE_BY_DEVICE = "device"
+const val VALUE_BY_WORKFLOW = "workflow"
+
+/** The [EnvResourceRegistry.workflowEnvs] key of one stored workflow version. */
+fun workflowEnvKey(masterOid: String, version: String, state: String): String = "$masterOid|$version|$state"
 
 /** One operator registry verb (D.4.5), confirmed and logged. */
 @kotlinx.serialization.Serializable
@@ -300,6 +327,10 @@ data class EnvResourceRegistry(
     val nextWaiterId: Long = 1,
     val nextHolderId: Long = 1,
     val log: List<EnvRegistryLogEntry> = emptyList(),
+    /** Live value-property entries, in load order. */
+    val values: List<EnvValueRow> = emptyList(),
+    /** [workflowEnvKey] -> the oids of every environment loaded with that workflow version (inline or package file), in order. */
+    val workflowEnvs: Map<String, List<String>> = emptyMap(),
 )
 
 /**
